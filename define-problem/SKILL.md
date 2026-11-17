@@ -57,7 +57,7 @@ orchestrator loads them.
 | `dp-verify-citations` | Cross-cutting: literal citation verification. |
 | `dp-verify-consistency` | Cross-cutting: classification, magnitude and contradiction audit. |
 
-Formats shared across skills live in `references/record-schema.md`; the JSON shape lives in `references/baseline-schema.md`.
+Formats shared across skills live in `references/record-schema.md`; the JSON shape lives in `references/baseline-schema.md`; the source snapshot rules live in `references/source-registry-schema.md`. Two advisory guides support the skills: `references/elicitation-guide.md` (an empty category becomes a question, never an invented item) and `references/sufficiency-checklist-s00.md` (walked once, in step 6).
 
 ## Base flow
 
@@ -96,7 +96,7 @@ the working document, execution state and event history.
 
 1. Do not move to the next step while a verification is `FAIL`. Correct it and repeat the same verification.
 2. Never relax a rule to make a verification pass, and never edit `results/ctx00/intake.md`.
-3. Three correction attempts per verification. If it still fails, present the document with the unresolved failure stated in a box at the top, and the person decides.
+3. Three correction attempts per verification. If it still fails, present the document with the unresolved failure stated in a notice above section 1 (not a twelfth section; remove it once the failure is cleared), and tell the person that `APROBAR` cannot freeze a document with an unresolved failure. The person chooses: request adjustments, which counts as one feedback round and re-runs the failed verification on the next presentation, or `DETENER`, which declares the stage not approved. The person cannot waive a failed verification; Stop rule 2 forbids relaxing it.
 4. Each verification leaves its verdict in section 10. A step is not finished while its report is missing.
 5. Run the two verification skills in an independent context when the environment offers subagents; otherwise run them in the same context with the evidence table.
 

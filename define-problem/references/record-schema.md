@@ -36,7 +36,7 @@ step 1; never truncate them when resuming. `state.json` is the current snapshot:
 | `current_step` | Step 1–7 being executed, or `null` after closure. |
 | `feedback_rounds_used` | Completed feedback rounds, 0–3; matches section 10 when present. |
 | `gap_search_reruns_used` | Completed gap-search re-runs, 0–2; matches section 10 when present. |
-| `decision` | `pending`, `APROBAR` or `DETENER`; only a person's decision is recorded. |
+| `decision` | `pending`, `APROBAR` or `DETENER`; only a person's decision is recorded. `DETENER` is recorded when the person stops the stage or chooses to stop after an unresolved verification failure, together with `STAGE_STOPPED`. |
 | `blocked_by` | Open question ids and unresolved verification failures, or an empty list. |
 | `next_action` | Next step and skill, or the human response awaited; `null` after closure. |
 
@@ -93,8 +93,10 @@ Assigned in order, no gaps, no reuse, when the section is written. Two digits; t
 
 ## Item lines
 
-Each element of sections 2 to 9 is one line starting with `- ` and its
-identifier (the problem has none). Fields after the text are separated by ` · `;
+Each element of sections 2 to 7 and 9 is one line starting with `- ` and its
+identifier (the problem has none). Section 8 elements are blocks (see
+**Open-question block**) and section 10 follows the **Section 10 form**; neither
+carries a provenance mark. Fields after the text are separated by ` · `;
 an empty field is omitted. `<mark>` is a **Provenance marks** letter, `<cites>`
 follows **Citation grammar**.
 
@@ -107,11 +109,22 @@ follows **Citation grammar**.
 - SCP-nn [<mark>] <text> · side: in · traces to: OBJ-nn, … <cites>
 - SCP-nn [<mark>] <text> · side: out · reason: <why excluded> <cites>
 - EXT-nn [<mark>] <text> · direction: in | out | both <cites>
-- SRC-nn [<mark>] <what it is> · issuer: <…> · identifier: <…> · version: <…> · snapshot: results/ctx00/sources/SRC-nn.md · sha256: <hex> · status: verified | unverified <cites>
+- SRC-nn [<mark>] <what it is> · issuer: <…> · identifier: <…> · version: <…> · origin: <URL | input path> · retrieved: <YYYY-MM-DD> · snapshot: results/ctx00/sources/SRC-nn.md · sha256: <hex> · status: verified | unverified <cites>
 - OBL-nn [<mark>] <text> · source: SRC-nn · status: verified | suggested · active: true | false <cites>
 - SOL-nn [<mark>] <text> <cites>
 - ASM-nn [<mark>] <text> · owner: <who> · closure criterion: <what closes it> <cites>
 ```
+
+**Source capture.** A `verified` source records where its snapshot came from:
+`origin` is the exact URL opened, or the input path when the source came with the
+material; `retrieved` is the capture date from `date -I`. An `unverified` source
+omits `origin`, `retrieved`, `snapshot` and `sha256`, since nothing was captured.
+
+**Measure fields.** A measure field the material does not supply is written
+`unspecified (OQ-nn)` and its question is raised; it is never marked `[P]` and
+never filled from domain memory. The answer to that question replaces the text.
+A field closed by forced closure stays `unspecified (OQ-nn)` and is listed in
+`CONTEXT-ctx00.md` under forced closure.
 
 Section 1 lines: `- STM-nn · <category>` or `- STM-nn · discard: <reason>`.
 **Obligation `active`.** `true` only if its source is `verified` and it applies
@@ -137,6 +150,16 @@ becomes `status: verified`, `active: true`.
 
 Section 11 form, pending then approved: `- Decision: <pending | APROBAR>`,
 `- Approved by: <pending | name written by the person>`, `- Date: <pending | YYYY-MM-DD>`.
+The pending value is written literally as `<pending>`; `dp-freeze-handoff` checks for it.
+
+**Section 10 form.** Each round is a `### Round n` heading, never a bullet. Each
+answer is one top-level bullet
+`- FB-n/OQ-nn · type: content | forced · <the answer as received>`; the freeze
+extracts them with `^- FB-`, so never indent or wrap them. The other facts of a
+round (requested changes, gap-search outcome, verification verdicts) are bullets
+that do not start with `FB-`. The counters are top-level bullets
+`- Feedback rounds used: n of 3` and `- Gap search re-runs used: n of 2`. The
+"Freeze checks" heading is added by `dp-freeze-handoff`.
 
 ## Categories and types
 
@@ -183,7 +206,9 @@ Four fields plus a state; a question missing any field is not written:
 - **State:** open | closed (answered) | closed (forced)
 ```
 
-Criteria for raising a question: `dp-gap-search`.
+An open question is not a claim: it carries no provenance mark and no citation.
+Its `Origin` field is its evidence. Criteria for raising a question:
+`dp-gap-search`.
 
 ## CONTEXT template
 

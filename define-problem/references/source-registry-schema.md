@@ -25,6 +25,8 @@ Written as one `SRC-nn` line of section 6 (see **Item lines** in
 | `issuer` | Who issued it. |
 | `identifier` | A resolvable id (document number or title slug). |
 | `version` | Version, date or snapshot tag. |
+| `origin` | The exact URL the passage was copied from, or the input path when the source came with the material. |
+| `retrieved` | Capture date from `date -I`. |
 | `snapshot` | `results/ctx00/sources/SRC-nn.md`. |
 | `sha256` | SHA-256 of the snapshot's bytes, computed by the agent with `sha256sum`. |
 | `status` | `verified` (snapshot exists and citations match it) or `unverified` (no snapshot, no hash). |
@@ -32,9 +34,14 @@ Written as one `SRC-nn` line of section 6 (see **Item lines** in
 ## Steps to make a snapshot
 
 1. Find the source in the material or, if absent, on the web; confirm issuer and identifier.
-2. Save the governing passage as plain text in `results/ctx00/sources/SRC-nn.md`.
+2. Open the page or file and copy the governing passage verbatim, as plain text, into `results/ctx00/sources/SRC-nn.md`; never retype it from memory. Write the `origin` and `retrieved` fields on the `SRC-nn` line.
 3. Run `sha256sum results/ctx00/sources/SRC-nn.md` and write the hash on the `SRC-nn` line.
 4. Every `"<text>" [cite: SRC-nn]` is checked literally against that file by `dp-verify-citations`, under the **Matching rule**.
+
+**What the check proves.** The hash proves the copy has not changed; `dp-verify-citations`
+proves the quotes are inside the copy. Neither proves the copy is authentic. `origin`
+and `retrieved` are what let the person re-open the source and check it, which is why a
+snapshot without them is not accepted.
 
 A value that a person merely declares does not satisfy this: a source needs a
 snapshot, not a spoken number. A declared value without a snapshot becomes an
@@ -42,6 +49,6 @@ snapshot, not a spoken number. A declared value without a snapshot becomes an
 
 ## Do not
 
-- Do not create an `SRC` without a snapshot file and a hash computed by `sha256sum`.
+- Do not create an `SRC` without a snapshot file, a hash computed by `sha256sum`, and its `origin` and `retrieved`.
 - Do not mark a source `verified` from memory.
 - Do not edit a snapshot after its hash is written; make a new one and recompute.

@@ -48,7 +48,10 @@ The JSON carries no hash of itself: that hash lives in
 
 ## Item
 
-Every item of every array, and `problem`, has:
+Every item of every array has the fields below; `problem` has the same fields
+without `id`. Three kinds are exempt from `provenance` and `cite`: `statements`
+(see **Extras by key**), `open_questions` (a question is not a claim; its
+evidence is `origin`) and `feedback_summary.answers[]`.
 
 ```json
 { "id": "<ID>", "text": "<text>", "provenance": "D|R|P", "cite": ["<cite>", "…"], "section": 0 }
@@ -64,15 +67,15 @@ added to the item.
 | Key | Extra fields |
 |---|---|
 | `statements` | Only `id`, `section` (1) and exactly one of `category` or `discard` (the reason). A range line is expanded to one entry per `STM`. No `text`: the literal text lives in `intake.md`. |
-| `objectives` | `decision`; `measure` = `{ "what", "definition", "unit", "reference_point", "sense" }`. No threshold key, ever. |
+| `objectives` | `decision`; `measure` = `{ "what", "definition", "unit", "reference_point", "sense" }`, each value copied as written in the `.md` (a field may read `unspecified (OQ-nn)` only if that question is closed). No threshold key, ever. |
 | `stakeholders` | `type`; `use` (only for type `user`). |
 | `environment` | `type`. |
 | `scope` | `side` (`in`\|`out`); `traces_to` (list of `OBJ`, for `in`); `reason` (for `out`). |
 | `external_entities` | `direction` (`in`\|`out`\|`both`). |
-| `sources` | `issuer`, `identifier`, `version`, `snapshot_file`, `snapshot_sha256`, `status` (`verified`\|`unverified`). |
+| `sources` | `issuer`, `identifier`, `version`, `status` (`verified`\|`unverified`); for `verified` also `origin`, `retrieved`, `snapshot_file`, `snapshot_sha256`. An `unverified` source omits those four. |
 | `obligations` | `source` (an `SRC`), `status` (`verified`\|`suggested`), `active` (boolean). |
 | `solutions` | none. |
-| `open_questions` | `affected_section`, `origin`, `impact`, `type`, `state` (`closed (answered)` or `closed (forced)` only), `fb` (the `FB-n/OQ-nn` that closed it). `text` is the question. |
+| `open_questions` | `affected_section`, `origin`, `impact`, `type`, `state` (`closed (answered)` or `closed (forced)` only), `fb` (the `FB-n/OQ-nn` that closed it). `text` is the question. No `provenance`, no `cite`. |
 | `assumptions` | `owner`, `closure_criterion`. |
 | `feedback_summary.answers[]` | `id` (`FB-n/OQ-nn`), `type` (`content`\|`forced`), `text`, `section` (10). |
 

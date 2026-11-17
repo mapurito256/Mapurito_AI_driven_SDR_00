@@ -27,7 +27,7 @@ open question (`OQ`); it never fills the gap from its own knowledge.
 | Situation | Do | Not |
 |---|---|---|
 | A stakeholder category is empty | `OQ`: "who is the …?" | invent a plausible stakeholder |
-| An objective has no success measure | `OQ` about that `OBJ-nn` | assign a unit from domain memory |
+| An objective has no success measure, or a measure field (unit, definition, reference point, sense) is missing | `OQ` about that `OBJ-nn`; write the field as `unspecified (OQ-nn)` | assign a unit from domain memory, or mark it `[P]` |
 | An applicability trigger fires but no governing source is available | `OQ`, or an `ASM` with owner and criterion | cite a regulation from memory |
 | The intake names a solution | `SOL-nn` in section 7, with its citation | write it into the problem or an objective |
 | A number is needed but the intake gives none | `OQ` | write a `[P]` number as if it were `[D]` |

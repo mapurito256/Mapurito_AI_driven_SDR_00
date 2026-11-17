@@ -46,7 +46,7 @@ shortfall on your part.
 ### Client gap vs source-resolvable gap
 
 - **Client gap** — the answer depends on a client decision (what they want, how far it goes, who it is for). Only the person can answer it. Write the open question with its four fields.
-- **Source-resolvable gap** — the answer is in a public normative or technical source. Find it, verify it, and write it into the document as a statement marked `[R]` (derived from a verified source) with its citation. Do not raise an open question for it.
+- **Source-resolvable gap** — the answer is the content of a public normative or technical source (what a norm says, its identifier, a datasheet value). Find it, verify it, and write it into the document as a statement marked `[R]` (derived from a verified source) with its citation. Do not raise an open question for it. Whether a norm applies to the project is never source-resolvable: that is a client gap, and an obligation not named in the material stays `suggested` per `dp-normative-sources`.
 
 ## Procedure
 

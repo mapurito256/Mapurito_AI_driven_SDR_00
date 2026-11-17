@@ -14,13 +14,13 @@ the stage's output. This is the only human review of the base flow.
 ## Inputs
 
 - Sections 1 to 8 of `results/ctx00/problem-definition.md`, and the person's answers during feedback.
-- `../../references/record-schema.md` for the **Final document layout**, **Item lines**, the **Open-question block**, **Provenance marks** and the **CONTEXT template**.
+- `../../references/record-schema.md` for the **Final document layout**, **Item lines**, the **Open-question block**, **Provenance marks**, the **Section 10 form** and the **CONTEXT template**.
 - `../dp-gap-search/SKILL.md`, `../dp-verify-citations/SKILL.md`, `../dp-verify-consistency/SKILL.md`.
 
 ## Procedure
 
 1. Write section 9: each assumption as the next `ASM-nn` line (from 01, no gaps, no reuse) with its `owner` and `closure criterion`. If you cannot name both, it is not an assumption yet: raise a question instead. Then consolidate sections 1 to 9 into `results/ctx00/problem-definition.md` in the order of the **Final document layout**.
-2. Run `dp-gap-search` in full mode (initial pass) to compile section 8 from the candidate lists.
+2. Walk `../../references/sufficiency-checklist-s00.md` once and add each uncovered dimension to the candidate lists, if it meets the `dp-gap-search` criteria. Then run `dp-gap-search` in full mode (initial pass) to compile section 8 from the candidate lists.
 3. Run `dp-verify-citations` and `dp-verify-consistency` (parts A, B and C) over the whole document.
 4. Run the **Structural checklist** below.
 5. Write section 11 in its pending form (`Decision: <pending>`, name and date pending), ask the person to write `APROBAR` with their name, or to request adjustments, and present the document.
@@ -36,7 +36,8 @@ Before every presentation, confirm:
 - The exclusion list is not empty and each exclusion has a reason.
 - Neither the problem nor any objective names a solution.
 - The two counters in section 10 are present as `- Feedback rounds used: n of 3` and `- Gap search re-runs used: n of 2`, consistent with the log entries.
-- Every element of sections 3 to 7 and 9 has its identifier and mark.
+- Every element of sections 3 to 7 and 9 has its identifier and mark. Section 8 blocks carry no mark (see **Open-question block**).
+- Any unresolved verification failure is stated in the notice above section 1, and no notice remains for a failure already cleared.
 - Section 11 is in pending form.
 
 A failing item is fixed before the document is presented.
@@ -81,7 +82,9 @@ the orchestrator records `STAGE_STOPPED` and updates execution state. Then stop.
 
 Section 10 holds one detailed entry per round and two counters. The orchestrator
 also records feedback events and current counters in the execution files defined
-in `record-schema.md`; those records do not replace the detailed log. Each entry records:
+in `record-schema.md`; those records do not replace the detailed log. Write the
+section in the **Section 10 form** of `record-schema.md`: the freeze extracts the
+answers by their top-level `- FB-n/OQ-nn` bullets. Each entry records:
 
 - the round number (1, 2 or 3);
 - the questions presented (`OQ-nn`);

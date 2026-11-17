@@ -60,8 +60,9 @@ Correct the classification or the scope in the document so part A passes:
 reclassify the statement, remove the duplicate entry, or move the item to one
 side of the scope. Never edit `results/ctx00/intake.md` and never relax part A to
 pass. Re-run part A. The orchestrator allows three correction attempts; if it
-still fails, the document is presented with the failure stated at the top and
-the person decides.
+still fails, the document is presented with the failure stated as the
+orchestrator's Stop rule 3 directs; the person can request adjustments or
+`DETENER`, not waive it.
 
 ## Do not
 

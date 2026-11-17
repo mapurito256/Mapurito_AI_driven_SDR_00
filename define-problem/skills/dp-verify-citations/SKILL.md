@@ -49,8 +49,8 @@ location to the statement or source that actually contains it, or withdraw the
 assertion and re-mark it `[R]` or `[P]`. Never edit `results/ctx00/intake.md` and
 never relax the **Matching rule** to make a citation pass. Re-run the same
 verification. The orchestrator allows three correction attempts; if it still
-fails, the document is presented with the failure stated at the top and the
-person decides.
+fails, the document is presented with the failure stated as the orchestrator's
+Stop rule 3 directs; the person can request adjustments or `DETENER`, not waive it.
 
 ## Do not
 

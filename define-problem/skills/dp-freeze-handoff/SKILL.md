@@ -49,7 +49,8 @@ All commands run from the root.
 7. **Hash checks.** Run and keep command and output:
    - `sha256sum -c results/ctx00/problem-baseline.sha256` says `OK`.
    - `jq -r '.document.sha256' results/ctx00/problem-baseline.json` equals the first field of `sha256sum results/ctx00/problem-definition.md`; same for `.intake.sha256` and `results/ctx00/intake.md`.
-   - For each source, `jq -r '.sources[]|.snapshot_file+" "+.snapshot_sha256'` matches `sha256sum` of that file.
+   - For each verified source, `jq -r '.sources[]|select(.status=="verified")|.snapshot_file+" "+.snapshot_sha256'` matches `sha256sum` of that file, and `jq -e '[.sources[]|select(.status=="verified")|(.origin|length>0) and (.retrieved|length>0)]|all' results/ctx00/problem-baseline.json` prints `true`.
+   - No unverified source claims a snapshot: `jq -e '[.sources[]|select(.status=="unverified")|has("snapshot_file")]|any|not' results/ctx00/problem-baseline.json` prints `true`.
    If one fails, correct the JSON and redo steps 6 and 7. These outputs go to the CONTEXT file, not to the `.md`, because writing them into the `.md` would change its hash.
 8. **Hand-off note.** Write `results/ctx00/CONTEXT-ctx00.md` with the **CONTEXT template** of `record-schema.md`: status `frozen`, paths and hashes, the hash checks of step 7, the questions closed by forced closure, the assumptions with their closure criterion, and the reading order.
 9. **Record and stop.** Return the signer, baseline path and hash to the
