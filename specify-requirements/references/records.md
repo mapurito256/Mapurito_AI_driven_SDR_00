@@ -39,6 +39,23 @@ Top-level keys: `stage` (`Ctx01`), `upstream_baseline_hash` (the JSON's hash fro
 (`{id, anchor_id, category, cita, disposition}`), `not_asked`
 (question candidates not raised this run, with their discard note).
 
+## results/ctx01/requirements-baseline.json
+
+Written once, on human `APROBAR`. Top-level keys: `stage` (`Ctx01`), `status`
+(`frozen`), `decision` (`APROBAR`), `signer` (the person's name as written),
+`date` (`date -I`), `upstream_baseline_hash` (as in `record.json`),
+`guardrails_sha256`, `items` (the `REQ`/`LIM`/`AC`/`DFR`/`OQ` objects; every `OQ`
+closed), `exclusions`, `discards`, `downgrades`, `open_dfr`,
+`not_acceptable_until_closure`. It carries no hash of itself; that lives in
+`results/ctx01/requirements-baseline.sha256`. Downstream admission checks it with:
+
+```
+jq -e '.status=="frozen" and .decision=="APROBAR" and (.signer|type=="string" and length>0)' results/ctx01/requirements-baseline.json
+```
+
+(Ctx 00 nests the same approval as `approved.{by,at,decision}`; Ctx 01 to Ctx 03
+use the flat `decision`/`signer`/`date` form. See `pipeline-layout/SKILL.md`.)
+
 ## results/ctx01/state.json
 
 | Field | Meaning |
@@ -91,7 +108,7 @@ not-measured`).
 
 | # | `event` | Emitted by | Carries |
 |---|---|---|---|
-| 1 | `admission_checked` | orchestrator (01.1) | hash/frozen/closed-OQ/seeded verdict |
+| 1 | `admission_checked` | orchestrator (01.1) | hash/frozen/closed-OQ/seeded verdict; `guardrail_rows` count, with `empty-catalog` when it is 0 |
 | 2 | `items_drafted` | `sr-draft-items` | ids written or edited, with provenance |
 | 3 | `questions_raised` | `sr-gap-questions` | `OQ` ids asked; count in `not_asked` |
 | 4 | `coverage_contrasted` | `sr-coverage-contrast` | coverage table; independent-pass mode |

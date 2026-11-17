@@ -33,6 +33,8 @@ V1 evaluates G02-1 to G02-6 only; G02-7 and G02-8 are evaluated at V2.
 ```
 # G02-1: repeat the admission hashes and status of ra-admit-inputs
 sha256sum -c results/ctx01/requirements-baseline.sha256
+sha256sum -c results/ctx00/problem-baseline.sha256
+jq -r '.upstream_baseline_hash' results/ctx01/requirements-baseline.json; cut -d' ' -f1 results/ctx00/problem-baseline.sha256   # equal
 # G02-2: each criteria file hash equals results/ctx02/state.json and is quoted by its comparison file; written first
 sha256sum results/ctx02/substages/02.*-criteria.md; jq -r '.criteria_sha256' results/ctx02/state.json
 test results/ctx02/substages/02.4-criteria.md -ot results/ctx02/substages/02.4.md && echo order-ok

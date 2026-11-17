@@ -32,6 +32,12 @@ dropped silently (invariant 5).
    sha256sum -c results/ctx02/architecture-baseline.sha256
    sha256sum -c results/ctx01/requirements-baseline.sha256
    test -s results/ctx00/problem-definition.md && sha256sum results/ctx00/problem-definition.md
+   # Ctx 00 link of the chain (neither Ctx 01 nor Ctx 02 vouches for it here)
+   sha256sum -c results/ctx00/problem-baseline.sha256
+   jq -e '.status=="frozen" and .approved.decision=="APROBAR"' results/ctx00/problem-baseline.json
+   jq -r '.document.sha256' results/ctx00/problem-baseline.json   # equals the sha256sum of problem-definition.md above
+   cut -d' ' -f1 results/ctx00/problem-baseline.sha256            # equals the next line
+   jq -r '.upstream_baseline_hash' results/ctx01/requirements-baseline.json
    grep -n -i 'open question' results/ctx00/problem-definition.md   # read section 8 by eye
    jq -r '.items[] | select(.type=="REQ" or .type=="LIM" or .type=="AC" or .type=="DFR") | .id' results/ctx01/requirements-baseline.json
    jq -r '.items[] | select(.type=="DEC" or .type=="CMP" or .type=="DEP") | "\(.type) \(.id)"' results/ctx02/architecture-baseline.json
@@ -40,12 +46,15 @@ dropped silently (invariant 5).
    shape found. Current ctx01 status must be `frozen` and ctx02 status `approved`;
    human approvals, closure events and handoffs must agree, including ctx02 V1/V2.
    Apply `.agents/mapurito/contracts/handoff.md` for older records without changing
-   their files. Missing or contradictory approval evidence blocks entry. Both `sha256sum -c`
-   must say `OK`; section 8 of the Ctx 00 document must hold no open question. A
+   their files. Missing or contradictory approval evidence blocks entry. All three `sha256sum -c`
+   must say `OK`; the Ctx 00 document hash must equal `document.sha256`, and the Ctx 00
+   baseline hash must equal the Ctx 01 `upstream_baseline_hash`; section 8 of the Ctx 00
+   document must hold no open question. Record the Ctx 00 baseline hash as
+   `inputs.ctx00_baseline_sha256`. A
    check that cannot be evaluated is `NOT_EVALUABLE`, never a pass.
 3. **On failure** do not start. A Ctx 02 baseline that is not approved or whose
    hash differs: `ESCALATION` `R2`. The same for Ctx 01: `R1`. An open question in
-   Ctx 00: `R0`. Set `status: returned_upstream` and hand to `cb-feedback-cycle`
+   Ctx 00, or a Ctx 00 hash or approval that does not verify: `R0`. Set `status: returned_upstream` and hand to `cb-feedback-cycle`
    for `results/ctx03/CONTEXT-ctx03.md`.
 4. **On success** create `results/ctx03/` as in `references/records.md`, write
    `results/ctx03/state.json` with the input hashes, `status: running`,

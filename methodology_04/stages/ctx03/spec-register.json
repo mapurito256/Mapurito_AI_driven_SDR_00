@@ -1,0 +1,922 @@
+{
+  "stage": "Ctx03",
+  "specs": [
+    {
+      "id": "SPEC-01",
+      "title": "SDR receiver: fixed reference HackRF One, operating limits",
+      "kind": "hardware",
+      "class": "hw-fixed-reference",
+      "phase": "A",
+      "closes": [
+        "CMP-05",
+        "LIM-01",
+        "LIM-02",
+        "LIM-03",
+        "LIM-04",
+        "LIM-05",
+        "OP-03",
+        "OP-06",
+        "REQ-54"
+      ],
+      "ctx02_refs": [
+        "DEC-13",
+        "CMP-05"
+      ],
+      "depends_on": [],
+      "dep_reasons": {},
+      "status": "done",
+      "file": "stages/ctx03/substages/03.2.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-02",
+      "title": "Compute board: fixed reference Raspberry Pi 5 8 GB, storage medium, operating limits",
+      "kind": "hardware",
+      "class": "hw-fixed-reference",
+      "phase": "A",
+      "closes": [
+        "CMP-06",
+        "LIM-10",
+        "OP-01",
+        "OP-02",
+        "OP-05",
+        "REQ-53",
+        "REQ-66"
+      ],
+      "ctx02_refs": [
+        "DEC-14",
+        "CMP-06"
+      ],
+      "depends_on": [
+        "SPEC-01"
+      ],
+      "dep_reasons": {
+        "SPEC-01": "the board must provide the USB port and link rate the SDR needs"
+      },
+      "status": "done",
+      "file": "stages/ctx03/substages/03.2.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-03",
+      "title": "Antenna and RF cabling",
+      "kind": "hardware",
+      "class": "hw-component",
+      "phase": "A",
+      "closes": [
+        "CMP-01",
+        "OP-12",
+        "REQ-02",
+        "REQ-64",
+        "REQ-65",
+        "REQ-66"
+      ],
+      "ctx02_refs": [
+        "DEC-03",
+        "CMP-01"
+      ],
+      "depends_on": [
+        "SPEC-01"
+      ],
+      "dep_reasons": {
+        "SPEC-01": "antenna connector, impedance and maximum input power must match the SDR antenna port"
+      },
+      "status": "done",
+      "file": "stages/ctx03/substages/03.2.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-04",
+      "title": "Mains power supply 120 V / 60 Hz to 5 V / 5 A",
+      "kind": "hardware",
+      "class": "hw-component",
+      "phase": "A",
+      "closes": [
+        "CMP-03",
+        "REQ-63",
+        "REQ-72"
+      ],
+      "ctx02_refs": [
+        "DEC-10",
+        "CMP-03"
+      ],
+      "depends_on": [
+        "SPEC-02"
+      ],
+      "dep_reasons": {
+        "SPEC-02": "output must meet the board input 5 V / 5 A USB-C PD"
+      },
+      "status": "done",
+      "file": "stages/ctx03/substages/03.2.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-05",
+      "title": "Enclosure, cooling and cable entries",
+      "kind": "hardware",
+      "class": "hw-component",
+      "phase": "A",
+      "closes": [
+        "CMP-04",
+        "DFR-05",
+        "LIM-10",
+        "OP-01",
+        "OP-04",
+        "OP-08",
+        "OP-12",
+        "REQ-64",
+        "REQ-65",
+        "REQ-66"
+      ],
+      "ctx02_refs": [
+        "DEC-11",
+        "CMP-04"
+      ],
+      "depends_on": [
+        "SPEC-01",
+        "SPEC-02",
+        "SPEC-03",
+        "SPEC-04"
+      ],
+      "dep_reasons": {
+        "SPEC-01": "heat and size of the SDR",
+        "SPEC-02": "heat and size of the board; thermal limit",
+        "SPEC-03": "antenna cable entry and mounting",
+        "SPEC-04": "heat and size of the power supply"
+      },
+      "status": "done",
+      "file": "stages/ctx03/substages/03.2.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-06",
+      "title": "Site configuration as declarative data",
+      "kind": "interface",
+      "class": "storage",
+      "phase": "B",
+      "closes": [
+        "CMP-17",
+        "DFR-01",
+        "DFR-03",
+        "REQ-16",
+        "REQ-52",
+        "REQ-70",
+        "REQ-74",
+        "REQ-75"
+      ],
+      "ctx02_refs": [
+        "DEC-21",
+        "CMP-17"
+      ],
+      "depends_on": [
+        "SPEC-02"
+      ],
+      "dep_reasons": {
+        "SPEC-02": "configuration files live on the board storage medium"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-06.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-07",
+      "title": "Time service: UTC stamping from network time",
+      "kind": "nfr",
+      "class": "nfr-performance",
+      "phase": "B",
+      "closes": [
+        "CMP-18",
+        "REQ-28",
+        "REQ-71"
+      ],
+      "ctx02_refs": [
+        "DEC-12",
+        "CMP-18"
+      ],
+      "depends_on": [
+        "SPEC-02"
+      ],
+      "dep_reasons": {
+        "SPEC-02": "uses the board network interface and clock"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-07.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-08",
+      "title": "Sweep strategy and acquisition service (stepped captures, gains, loss detection)",
+      "kind": "algorithm",
+      "class": "sweep-strategy",
+      "phase": "B",
+      "closes": [
+        "CMP-07",
+        "LIM-03",
+        "LIM-06",
+        "LIM-07",
+        "REQ-01",
+        "REQ-02",
+        "REQ-22",
+        "REQ-23",
+        "REQ-24",
+        "REQ-25",
+        "REQ-26",
+        "REQ-57",
+        "OP-13"
+      ],
+      "ctx02_refs": [
+        "DEC-18",
+        "DEC-20",
+        "CMP-07"
+      ],
+      "depends_on": [
+        "SPEC-01",
+        "SPEC-02",
+        "SPEC-03",
+        "SPEC-06",
+        "SPEC-07"
+      ],
+      "dep_reasons": {
+        "SPEC-01": "sample-rate limits, gain stages, retune time",
+        "SPEC-02": "USB throughput and CPU",
+        "SPEC-03": "antenna port and received level range",
+        "SPEC-06": "channel list and run time come from configuration",
+        "SPEC-07": "each scan is stamped in UTC"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-08.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-09",
+      "title": "Spectral estimator and channel power over 256 kHz",
+      "kind": "algorithm",
+      "class": "spectral-estimator",
+      "phase": "B",
+      "closes": [
+        "CMP-08",
+        "LIM-08",
+        "OP-07",
+        "OP-09",
+        "REQ-09",
+        "REQ-50",
+        "REQ-56",
+        "REQ-69"
+      ],
+      "ctx02_refs": [
+        "DEC-15",
+        "CMP-08"
+      ],
+      "depends_on": [
+        "SPEC-08"
+      ],
+      "dep_reasons": {
+        "SPEC-08": "consumes the I/Q captures, their sample rate, dwell and loss flags"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-09.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-10",
+      "title": "On-site amplitude calibration, uncertainty and dynamic-range characterization",
+      "kind": "procedure",
+      "class": "calibration",
+      "phase": "B",
+      "closes": [
+        "CMP-09",
+        "REQ-09",
+        "REQ-10",
+        "REQ-11",
+        "REQ-17",
+        "REQ-18",
+        "REQ-21",
+        "REQ-55",
+        "REQ-58",
+        "OP-13"
+      ],
+      "ctx02_refs": [
+        "DEC-17",
+        "DEC-20",
+        "CMP-09"
+      ],
+      "depends_on": [
+        "SPEC-01",
+        "SPEC-08",
+        "SPEC-09"
+      ],
+      "dep_reasons": {
+        "SPEC-01": "gain stages and input limit of the SDR",
+        "SPEC-08": "calibration uses the deployed acquisition configuration",
+        "SPEC-09": "the correction is applied to the estimator channel power"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-10.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-11",
+      "title": "Periodic verification of the amplitude correction with an independent reference",
+      "kind": "procedure",
+      "class": "verification",
+      "phase": "B",
+      "closes": [
+        "DFR-02",
+        "REQ-19",
+        "REQ-20",
+        "REQ-60"
+      ],
+      "ctx02_refs": [
+        "DEC-17"
+      ],
+      "depends_on": [
+        "SPEC-10"
+      ],
+      "dep_reasons": {
+        "SPEC-10": "verifies the correction and the calibration record that SPEC-10 produces"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-11.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-12",
+      "title": "Occupancy detector: energy detection, noise-floor reference, Uncertain band",
+      "kind": "algorithm",
+      "class": "detector",
+      "phase": "B",
+      "closes": [
+        "CMP-10",
+        "DFR-01",
+        "LIM-09",
+        "OP-06",
+        "OP-09",
+        "REQ-03",
+        "REQ-04",
+        "REQ-05",
+        "REQ-06",
+        "REQ-07",
+        "REQ-08",
+        "REQ-14"
+      ],
+      "ctx02_refs": [
+        "DEC-16",
+        "DEC-20",
+        "CMP-10"
+      ],
+      "depends_on": [
+        "SPEC-06",
+        "SPEC-08",
+        "SPEC-09",
+        "SPEC-10"
+      ],
+      "dep_reasons": {
+        "SPEC-06": "declared minimum received power per channel comes from configuration (DFR-01)",
+        "SPEC-08": "scan flags and frame period",
+        "SPEC-09": "channel power and noise estimate",
+        "SPEC-10": "calibrated power and validity state"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-12.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-13",
+      "title": "Assignment comparator: occupancy against the station-assignment reference",
+      "kind": "algorithm",
+      "class": "detector",
+      "phase": "B",
+      "closes": [
+        "CMP-11",
+        "REQ-15",
+        "REQ-16"
+      ],
+      "ctx02_refs": [
+        "DEC-19",
+        "CMP-11"
+      ],
+      "depends_on": [
+        "SPEC-06",
+        "SPEC-12"
+      ],
+      "dep_reasons": {
+        "SPEC-06": "the station-assignment reference is a configuration input",
+        "SPEC-12": "consumes the released occupancy states"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-13.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-14",
+      "title": "Channel-scan record, health record and screening-evidence labelling",
+      "kind": "interface",
+      "class": "inter-block-representation",
+      "phase": "B",
+      "closes": [
+        "CMP-12",
+        "REQ-11",
+        "REQ-12",
+        "REQ-13",
+        "REQ-14",
+        "REQ-23",
+        "REQ-27",
+        "REQ-29",
+        "REQ-30",
+        "REQ-32",
+        "REQ-33",
+        "REQ-59"
+      ],
+      "ctx02_refs": [
+        "DEC-19",
+        "CMP-12"
+      ],
+      "depends_on": [
+        "SPEC-07",
+        "SPEC-08",
+        "SPEC-09",
+        "SPEC-10",
+        "SPEC-12",
+        "SPEC-13"
+      ],
+      "dep_reasons": {
+        "SPEC-07": "UTC stamp field",
+        "SPEC-08": "gain state, loss counts, flags",
+        "SPEC-09": "channel power, frequency-mapping fields",
+        "SPEC-10": "uncertainty, calibration record id, validity",
+        "SPEC-12": "released state and its inputs",
+        "SPEC-13": "comparison result field"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-14.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-15",
+      "title": "Screening report writer and calibration-record files on disk",
+      "kind": "interface",
+      "class": "storage",
+      "phase": "B",
+      "closes": [
+        "CMP-14",
+        "REQ-18",
+        "REQ-31",
+        "REQ-62",
+        "REQ-70",
+        "REQ-73",
+        "REQ-74"
+      ],
+      "ctx02_refs": [
+        "DEC-21",
+        "CMP-14"
+      ],
+      "depends_on": [
+        "SPEC-02",
+        "SPEC-06",
+        "SPEC-14"
+      ],
+      "dep_reasons": {
+        "SPEC-02": "storage medium capacity and endurance",
+        "SPEC-06": "location and run time come from configuration",
+        "SPEC-14": "the report content is the record schema"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-15.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-16",
+      "title": "Volatile history store",
+      "kind": "interface",
+      "class": "storage",
+      "phase": "B",
+      "closes": [
+        "CMP-13",
+        "OP-11",
+        "REQ-31",
+        "REQ-39",
+        "REQ-41",
+        "REQ-43"
+      ],
+      "ctx02_refs": [
+        "DEC-21",
+        "CMP-13"
+      ],
+      "depends_on": [
+        "SPEC-02",
+        "SPEC-14"
+      ],
+      "dep_reasons": {
+        "SPEC-02": "memory capacity",
+        "SPEC-14": "stores records of this schema"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-16.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-17",
+      "title": "Alert engine: rules, thresholds, configuration",
+      "kind": "interface",
+      "class": "reporting",
+      "phase": "B",
+      "closes": [
+        "CMP-15",
+        "DFR-03",
+        "REQ-34",
+        "REQ-35",
+        "REQ-36",
+        "REQ-37",
+        "REQ-38",
+        "REQ-39",
+        "REQ-40"
+      ],
+      "ctx02_refs": [
+        "DEC-22",
+        "CMP-15"
+      ],
+      "depends_on": [
+        "SPEC-06",
+        "SPEC-14",
+        "SPEC-16"
+      ],
+      "dep_reasons": {
+        "SPEC-06": "alert settings come from configuration",
+        "SPEC-14": "reads records and health records",
+        "SPEC-16": "reads recent history for silence and drift"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-17.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-18",
+      "title": "Web service: four views, alert presentation, report download, no login",
+      "kind": "interface",
+      "class": "reporting",
+      "phase": "B",
+      "closes": [
+        "CMP-16",
+        "OP-10",
+        "REQ-32",
+        "REQ-41",
+        "REQ-42",
+        "REQ-43",
+        "REQ-44",
+        "REQ-45",
+        "REQ-46",
+        "REQ-47",
+        "REQ-67"
+      ],
+      "ctx02_refs": [
+        "DEC-22",
+        "CMP-16"
+      ],
+      "depends_on": [
+        "SPEC-15",
+        "SPEC-16",
+        "SPEC-17",
+        "SPEC-19"
+      ],
+      "dep_reasons": {
+        "SPEC-15": "report download",
+        "SPEC-16": "history for the views",
+        "SPEC-17": "alerts to present",
+        "SPEC-19": "supervisor status for the node-status view"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-18.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-19",
+      "title": "Error handling and supervision: state table, error codes, restart",
+      "kind": "interface",
+      "class": "error-handling",
+      "phase": "B",
+      "closes": [
+        "CMP-19",
+        "REQ-21",
+        "REQ-24",
+        "REQ-25",
+        "REQ-26",
+        "REQ-27",
+        "REQ-37",
+        "REQ-48"
+      ],
+      "ctx02_refs": [
+        "DEC-20",
+        "CMP-19"
+      ],
+      "depends_on": [
+        "SPEC-08",
+        "SPEC-10",
+        "SPEC-14",
+        "SPEC-15",
+        "SPEC-16"
+      ],
+      "dep_reasons": {
+        "SPEC-08": "capture-boundary failures",
+        "SPEC-10": "calibration-not-demonstrated state",
+        "SPEC-14": "errors are reported through records",
+        "SPEC-15": "disk failure",
+        "SPEC-16": "memory failure"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-19.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-20",
+      "title": "Cross-site reproducibility procedure and agreement rule",
+      "kind": "procedure",
+      "class": "cross-site-reproducibility",
+      "phase": "B",
+      "closes": [
+        "DFR-04",
+        "REQ-51"
+      ],
+      "ctx02_refs": [
+        "DEC-23"
+      ],
+      "depends_on": [
+        "SPEC-10",
+        "SPEC-11",
+        "SPEC-12",
+        "SPEC-14",
+        "SPEC-15"
+      ],
+      "dep_reasons": {
+        "SPEC-10": "same calibration method at both sites",
+        "SPEC-11": "same verification at both sites",
+        "SPEC-12": "occupancy rule met at each site",
+        "SPEC-14": "fields that must be identical",
+        "SPEC-15": "reports that are compared"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-20.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-21",
+      "title": "Performance allocation: scan period and processing time budget",
+      "kind": "nfr",
+      "class": "nfr-performance",
+      "phase": "B",
+      "closes": [
+        "REQ-01",
+        "REQ-37",
+        "REQ-57"
+      ],
+      "ctx02_refs": [
+        "DEC-18"
+      ],
+      "depends_on": [
+        "SPEC-08",
+        "SPEC-09",
+        "SPEC-12",
+        "SPEC-14",
+        "SPEC-18"
+      ],
+      "dep_reasons": {
+        "SPEC-08": "capture and retune time",
+        "SPEC-09": "estimator time",
+        "SPEC-12": "detector time",
+        "SPEC-14": "record build time",
+        "SPEC-18": "view refresh time"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-21.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-22",
+      "title": "Resource allocation: memory, storage, thermal and power limits; final compute load",
+      "kind": "nfr",
+      "class": "nfr-resources",
+      "phase": "B",
+      "closes": [
+        "OP-01",
+        "OP-02",
+        "OP-04",
+        "REQ-31",
+        "REQ-57",
+        "REQ-62",
+        "REQ-66"
+      ],
+      "ctx02_refs": [
+        "DEC-14",
+        "DEC-21"
+      ],
+      "depends_on": [
+        "SPEC-02",
+        "SPEC-05",
+        "SPEC-08",
+        "SPEC-09",
+        "SPEC-15",
+        "SPEC-16",
+        "SPEC-18",
+        "SPEC-19"
+      ],
+      "dep_reasons": {
+        "SPEC-02": "capacities",
+        "SPEC-05": "thermal solution",
+        "SPEC-08": "throughput",
+        "SPEC-09": "estimator load",
+        "SPEC-15": "disk write volume",
+        "SPEC-16": "memory held",
+        "SPEC-18": "web service load",
+        "SPEC-19": "executor of the temperature flag and the start-time limits"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-22.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-23",
+      "title": "Reliability allocation: availability, watchdog and recovery values",
+      "kind": "nfr",
+      "class": "nfr-reliability",
+      "phase": "B",
+      "closes": [
+        "OP-11",
+        "REQ-48",
+        "REQ-49",
+        "REQ-61",
+        "REQ-73"
+      ],
+      "ctx02_refs": [
+        "DEC-20"
+      ],
+      "depends_on": [
+        "SPEC-07",
+        "SPEC-19",
+        "SPEC-21"
+      ],
+      "dep_reasons": {
+        "SPEC-07": "clock recovery",
+        "SPEC-19": "restart and recovery behaviour",
+        "SPEC-21": "scan period defines the availability window"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-23.md",
+      "questions": []
+    },
+    {
+      "id": "SPEC-24",
+      "title": "Acceptance, qualification and procedure tests",
+      "kind": "test",
+      "class": "acceptance-tests",
+      "phase": "B",
+      "closes": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "AC-13",
+        "AC-14",
+        "AC-15",
+        "AC-16",
+        "AC-17",
+        "AC-18",
+        "AC-19",
+        "AC-20",
+        "AC-21",
+        "AC-22",
+        "AC-23",
+        "AC-24",
+        "AC-25",
+        "AC-26",
+        "AC-27",
+        "AC-28",
+        "AC-29",
+        "AC-30",
+        "AC-31",
+        "AC-32",
+        "AC-33",
+        "AC-34",
+        "AC-35",
+        "AC-36",
+        "AC-37",
+        "AC-38",
+        "AC-39",
+        "AC-40",
+        "AC-41",
+        "AC-42",
+        "AC-43",
+        "AC-44",
+        "AC-45",
+        "AC-46",
+        "AC-47",
+        "AC-48",
+        "AC-49",
+        "AC-50",
+        "AC-51",
+        "AC-52",
+        "AC-53",
+        "AC-54",
+        "AC-55",
+        "AC-56",
+        "AC-57",
+        "AC-58",
+        "AC-59",
+        "AC-60",
+        "AC-61",
+        "AC-62",
+        "AC-63",
+        "AC-64",
+        "AC-65",
+        "AC-66",
+        "AC-67",
+        "AC-69",
+        "AC-70",
+        "AC-71",
+        "AC-72",
+        "AC-73",
+        "AC-74",
+        "AC-75"
+      ],
+      "ctx02_refs": [
+        "DEC-02"
+      ],
+      "depends_on": [
+        "SPEC-01",
+        "SPEC-02",
+        "SPEC-03",
+        "SPEC-04",
+        "SPEC-05",
+        "SPEC-06",
+        "SPEC-07",
+        "SPEC-08",
+        "SPEC-09",
+        "SPEC-10",
+        "SPEC-11",
+        "SPEC-12",
+        "SPEC-13",
+        "SPEC-14",
+        "SPEC-15",
+        "SPEC-16",
+        "SPEC-17",
+        "SPEC-18",
+        "SPEC-19",
+        "SPEC-20",
+        "SPEC-21",
+        "SPEC-22",
+        "SPEC-23"
+      ],
+      "dep_reasons": {
+        "all": "every specification feeds the test spec"
+      },
+      "status": "done",
+      "file": "stages/ctx03/specs/SPEC-24.md",
+      "questions": []
+    }
+  ],
+  "order": [
+    "SPEC-01",
+    "SPEC-03",
+    "SPEC-02",
+    "SPEC-07",
+    "SPEC-06",
+    "SPEC-04",
+    "SPEC-08",
+    "SPEC-05",
+    "SPEC-09",
+    "SPEC-10",
+    "SPEC-12",
+    "SPEC-11",
+    "SPEC-13",
+    "SPEC-14",
+    "SPEC-16",
+    "SPEC-15",
+    "SPEC-17",
+    "SPEC-20",
+    "SPEC-19",
+    "SPEC-18",
+    "SPEC-22",
+    "SPEC-21",
+    "SPEC-23",
+    "SPEC-24"
+  ],
+  "grouping_notes": [
+    "SPEC-08 merges CMP-07 (acquisition service) with DEC-18 (sweep strategy): both share sample rate, dwell, retune-settle time and gain parameters.",
+    "SPEC-10 and SPEC-11 are split: calibration and verification are different procedures with different parameters (reference level and averaging time versus interval and tolerance); SPEC-11 depends on SPEC-10.",
+    "SPEC-12 and SPEC-13 are split: the detector owns thresholds and the noise-floor method, the comparator owns the station-assignment rules; they share no parameter.",
+    "SPEC-13 uses class detector: the comparison is a decision rule over released states and no other class fits; no separate class is invented.",
+    "SPEC-15 and SPEC-16 are split: disk report and volatile history have different retention and different sizing (REQ-31).",
+    "SPEC-07 uses class nfr-performance: the only time-bound requirement of the time service is REQ-28 (UTC resolution); no procedure or schema class fits.",
+    "SPEC-19 owns the state table and the boundary errors not owned by a module; modules own their local ERR and SCH where a boundary belongs to them.",
+    "SPEC-24 closes no REQ by itself: it carries one TST per AC (every AC id is closed there at 03.4).",
+    "Class learned-model-need: not-applicable, Ctx 02 recorded it inactive (no REQ demands inference beyond a normalised measurement).",
+    "Class sweep-strategy and spectral-estimator each have one instance; REQ-69 and LIM-08 belong to SPEC-09 and the bandwidth overlap warning of Ctx 01 is carried there.",
+    "SPEC-18 depends on SPEC-19 (added when SPEC-18 was reopened): the web status view reads the supervisor status; the order puts SPEC-19 before SPEC-18."
+  ]
+}

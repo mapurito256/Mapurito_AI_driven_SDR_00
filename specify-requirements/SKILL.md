@@ -112,6 +112,8 @@ sha256sum pipeline-layout/guardrails.md      # equals the next line
 jq -r '.guardrails_sha256' results/ctx01/record.json
 # after 01.2, then at every G01-1: every guardrail is seeded, and only those
 diff <(grep -oE '^\| *GRD-[0-9]+' pipeline-layout/guardrails.md | tr -d '| ' | sort) <(jq -r '.items[]|select(.sembrado==true)|.guardrail_id' results/ctx01/record.json | sort)   # empty
+# catalog size: 0 rows means an empty catalog, which is reported, never silently passed
+grep -cE '^\| *GRD-[0-9]+' pipeline-layout/guardrails.md
 # every open question closed; every verified source has a snapshot
 jq -r '.open_questions[] | select(.state|startswith("closed")|not) | .id' results/ctx00/problem-baseline.json
 jq -r '.sources[] | select(.status=="verified" and (.snapshot_file==null or .snapshot_file=="")) | .id' results/ctx00/problem-baseline.json
@@ -120,6 +122,10 @@ The non-empty-output checks must be interpreted as checks, not merely run: hashe
 and links must equal, closed-question and missing-snapshot lists must be empty,
 and catalog comparison must be empty after 01.2. Each seeded item's `text` must
 contain its catalog `modality_marker` (judgement, cited in G01-1 evidence).
+An empty guardrail catalog (count `0`) makes the seeded-requirement check vacuous:
+record `guardrail_rows: 0` and `empty-catalog` in `admission_checked`, and state it
+in the DEE so the person sees that no guardrail was seeded. The agent never invents
+catalog rows; only the person changes `pipeline-layout/guardrails.md`.
 A judgement about the baseline (is the frozen content actually complete?) is not
 mechanical and is not Ctx 01's to make; a content defect returns to Ctx 00.
 

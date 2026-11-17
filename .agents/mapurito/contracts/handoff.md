@@ -10,6 +10,9 @@ necessary but not sufficient: gates, artifacts, event and state must also agree.
 Current ctx00 uses baseline/handoff `frozen` and execution state `approved`.
 ctx01 baseline uses `frozen`; ctx02/03 use `approved` for baseline/execution state.
 These are stage-specific codes for completed approval, not interchangeable fields.
+Approval fields: ctx00 nests `approved.{by,at,decision}`; ctx01–ctx03 baselines carry
+flat `decision`, `signer` and `date`. The full table is in `pipeline-layout/SKILL.md`.
+Ctx02 and ctx03 also re-verify the ctx00 baseline hash at admission and at G02-1/G03-1.
 Never label any unapproved baseline frozen. Approval with an unresolved blocking
 question, failed or unevaluable required check cannot complete closure.
 

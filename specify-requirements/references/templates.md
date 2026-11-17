@@ -84,6 +84,7 @@ Date: <YYYY-MM-DD>
 
 ```markdown
 # Ctx 01 context — frozen Requirements Baseline
+- Stage: Ctx01 · Status: frozen
 - Gate-1 human decision: APROBAR signed by <name> on <date>
 - Computed verdict: SEGUIR; all gates pass and no OQ is open
 - Frozen hash: <hash>

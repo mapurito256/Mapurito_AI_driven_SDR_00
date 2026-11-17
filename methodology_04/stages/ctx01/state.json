@@ -1,0 +1,36 @@
+{
+ "stage": "Ctx01",
+ "upstream_baseline_hash": "752a1dc6cba1eec790f2f8955ce394af8a94de1bc74d01dcddf7d78a9faa8f68",
+ "round": 4,
+ "question_runs_used": 2,
+ "decision": "APROBAR_CON_APLAZAMIENTO",
+ "open_dfr": [
+  "DFR-01",
+  "DFR-02",
+  "DFR-03",
+  "DFR-04",
+  "DFR-05"
+ ],
+ "not_acceptable_until_closure": [
+  "AC-06",
+  "AC-19",
+  "AC-34",
+  "AC-38",
+  "AC-51",
+  "AC-65",
+  "REQ-06",
+  "REQ-19",
+  "REQ-34",
+  "REQ-38",
+  "REQ-51",
+  "REQ-65"
+ ],
+ "frozen_hash": "a0a196b77bb4776155e4923384b3809ca7a6ec220f6b6ea856dd91d1cc8dbca0",
+ "approved": {
+  "status": "frozen",
+  "decision": "APROBAR_CON_APLAZAMIENTO",
+  "baseline_path": "stages/ctx01/baseline/requirements-baseline.json",
+  "baseline_sha256": "f9a753c6951f51daae85950566ac60c77318e4abaa4b4bad50a24885a90e72e7",
+  "note": "baseline_sha256 is the sha256 of the whole file, as stage Ctx 02 checks it; the field \"hash\" inside the file is the Ctx 01 content hash (file without hash and status) and is kept unchanged."
+ }
+}

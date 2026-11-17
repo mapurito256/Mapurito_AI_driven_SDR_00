@@ -1,0 +1,235 @@
+{
+  "content_sha256": "afa524b55254e35f305789919ab08ef684864af974a6503af17ebc2a3a2818f1",
+  "frozen_sha256": "9e34f642f50b0163178827629468d54a71d75e3c3762a9be0def6e52b6349b1a",
+  "items": {
+    "AC": [
+      {
+        "condition": "20 FM channels present in the test vector",
+        "id": "AC-01",
+        "method": "test",
+        "metric": "channels_classified",
+        "obligatory": true,
+        "operator": ">=",
+        "threshold": 20,
+        "unit": "count",
+        "verifies": "REQ-01"
+      },
+      {
+        "condition": "SNR >= 10 dB, 1000 trials",
+        "id": "AC-02",
+        "method": "test",
+        "metric": "probability_of_detection",
+        "obligatory": true,
+        "operator": ">=",
+        "threshold": 0.9,
+        "unit": "probability",
+        "verifies": "REQ-02"
+      },
+      {
+        "condition": "noise-only input, 1000 trials",
+        "id": "AC-03",
+        "method": "test",
+        "metric": "probability_of_false_alarm",
+        "obligatory": true,
+        "operator": "<=",
+        "threshold": 0.05,
+        "unit": "probability",
+        "verifies": "REQ-03"
+      },
+      {
+        "condition": "any processing stage",
+        "id": "AC-04",
+        "method": "inspection",
+        "metric": "demodulated_output_present",
+        "obligatory": true,
+        "operator": "==",
+        "threshold": 0,
+        "unit": "boolean",
+        "verifies": "REQ-04"
+      },
+      {
+        "condition": "SNR < 10 dB",
+        "id": "AC-05",
+        "method": "test",
+        "metric": "reports_uncertain_below_threshold",
+        "obligatory": true,
+        "operator": "==",
+        "threshold": 1,
+        "unit": "boolean",
+        "verifies": "REQ-05"
+      },
+      {
+        "condition": "full 88-108 MHz band",
+        "id": "AC-06",
+        "method": "test",
+        "metric": "scan_period",
+        "obligatory": true,
+        "operator": "<=",
+        "threshold": 1,
+        "unit": "s",
+        "verifies": "REQ-06"
+      }
+    ],
+    "DFR": [],
+    "LIM": [
+      {
+        "cita": "SRC-01",
+        "id": "LIM-01",
+        "magnitude": "sample_rate",
+        "operator": "<=",
+        "origin": "declared",
+        "sense": "ceiling",
+        "subtype": "sdr",
+        "unit": "Msps",
+        "value": 20
+      },
+      {
+        "cita": "SRC-01",
+        "id": "LIM-02",
+        "magnitude": "frequency_range",
+        "operator": "in",
+        "origin": "declared",
+        "sense": "ceiling",
+        "subtype": "sdr",
+        "unit": "MHz",
+        "value": [
+          1,
+          6000
+        ]
+      },
+      {
+        "cita": "SRC-01",
+        "id": "LIM-03",
+        "magnitude": "ram",
+        "operator": "<=",
+        "origin": "declared",
+        "sense": "ceiling",
+        "subtype": "platform",
+        "unit": "GB",
+        "value": 4
+      },
+      {
+        "cita": "SRC-01",
+        "id": "LIM-04",
+        "magnitude": "noise_floor",
+        "operator": ">=",
+        "origin": "declared",
+        "sense": "floor",
+        "subtype": "environment",
+        "unit": "dBm",
+        "value": -95
+      }
+    ],
+    "OBJ": [
+      {
+        "id": "OBJ-01",
+        "text": "Know which FM broadcast channels are occupied so an operator can decide where to place a new link."
+      }
+    ],
+    "REQ": [
+      {
+        "architecture_relevant": false,
+        "assignable": true,
+        "cita": "OBJ-01",
+        "derives_from": "OBJ-01",
+        "id": "REQ-01",
+        "obligatory": true,
+        "origin": "declared",
+        "seeded": false,
+        "text": "Classify each of the 20 FM channels as Occupied, Free or Uncertain on every scan.",
+        "type": "functional"
+      },
+      {
+        "architecture_relevant": true,
+        "assignable": true,
+        "cita": "OBJ-01",
+        "derives_from": "OBJ-01",
+        "id": "REQ-02",
+        "obligatory": true,
+        "origin": "declared",
+        "seeded": false,
+        "text": "Probability of detection at least 0.90 at SNR >= 10 dB.",
+        "type": "non_functional"
+      },
+      {
+        "architecture_relevant": true,
+        "assignable": true,
+        "cita": "OBJ-01",
+        "derives_from": "OBJ-01",
+        "id": "REQ-03",
+        "obligatory": true,
+        "origin": "declared",
+        "seeded": false,
+        "text": "Probability of false alarm at most 0.05.",
+        "type": "non_functional"
+      },
+      {
+        "architecture_relevant": true,
+        "assignable": true,
+        "cita": "SRC-02",
+        "derives_from": "SRC-02",
+        "id": "REQ-04",
+        "obligatory": true,
+        "origin": "declared",
+        "seeded": true,
+        "subtype": "data",
+        "text": "The system shall use only non-demodulated spectral features; it shall not demodulate or record audio content.",
+        "type": "constraint"
+      },
+      {
+        "architecture_relevant": true,
+        "assignable": true,
+        "cita": "SRC-02",
+        "derives_from": "SRC-02",
+        "id": "REQ-05",
+        "obligatory": true,
+        "origin": "declared",
+        "seeded": true,
+        "subtype": "guardrail",
+        "text": "Below the SNR threshold the system shall report a band as Uncertain, not Free.",
+        "type": "constraint"
+      },
+      {
+        "architecture_relevant": true,
+        "assignable": true,
+        "cita": "OBJ-01",
+        "derives_from": "OBJ-01",
+        "id": "REQ-06",
+        "obligatory": true,
+        "origin": "declared",
+        "seeded": false,
+        "text": "Process the full 88-108 MHz band within a scan period of at most 1 s.",
+        "type": "non_functional"
+      }
+    ],
+    "SCP": [
+      {
+        "id": "SCP-IN-01",
+        "side": "in",
+        "text": "Detect FM broadcast occupancy across 88-108 MHz.",
+        "traces_to": "OBJ-01"
+      },
+      {
+        "id": "SCP-OUT-01",
+        "reason": "Out of scope; the sensor reports occupancy only.",
+        "side": "out",
+        "text": "Demodulating or recording audio content."
+      }
+    ],
+    "SRC": [
+      {
+        "id": "SRC-01",
+        "issuer": "Great Scott Gadgets",
+        "text": "HackRF One datasheet"
+      },
+      {
+        "id": "SRC-02",
+        "issuer": "regulator",
+        "text": "National spectrum-use reference"
+      }
+    ]
+  },
+  "project": "fm-spectrum-sensor",
+  "stage": "Ctx01",
+  "status": "frozen"
+}

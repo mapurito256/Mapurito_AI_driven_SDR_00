@@ -1,0 +1,163 @@
+{
+ "independent_pass": "subagent",
+ "questions": [
+  {
+   "id": "Q-02-01",
+   "kind": "decision",
+   "category": "G-INTERFACE",
+   "gate": "V1",
+   "state": "answered",
+   "question": "The node has no GPS (REQ-71) and must stamp each scan in UTC with 1 ms resolution (REQ-28). Is a network path to an NTP time source available at every installation, or must the node keep time without network (battery-backed clock, no external sync)?",
+   "search": [
+    "grep 'NTP|chrony|RTC|holdover|time source' in CONTEXT-ctx01, baseline, Ctx00 s4/5/7/9, SRC: only SOL-09 (suggestion) and SOL-10",
+    "grep 'Ethernet|Wi-Fi|LAN|internet|network|uplink': only ENV-03 and AC-67 'users of the network to which the node is connected' (a LAN is implied, reachability of a time server is not stated)"
+   ],
+   "impact": "Decides the time-source element of the RF/host chain and the host choice (real-time clock required or not) before V1; REQ-28, REQ-71.",
+   "origin": "02.1",
+   "answer": "feedback.md line 5: 'El nodo debe contar con una red con la que pueda ajustar la fuente de tiempo.'"
+  },
+  {
+   "id": "Q-02-02",
+   "kind": "decision",
+   "category": "G-CONFLICT",
+   "gate": "V2",
+   "state": "answered",
+   "question": "REQ-31 forbids saving real-time monitoring records to disk, while REQ-41, REQ-43 and REQ-39 need history (up to 24 h) for the web views and the drift alert. May the node keep that history only in volatile memory (lost on restart) and persist only the screening report (REQ-62, REQ-73), or is a bounded on-disk rolling store of monitoring records an accepted reading of REQ-31?",
+   "search": [
+    "grep 'REQ-31|not save|real-time monitoring records' in CONTEXT-ctx01 and baseline: REQ-31, AC-31, and the warning that OBJ-01 recording is met by REQ-62/REQ-73",
+    "grep '24 h|history|retention' : REQ-43, REQ-39; no statement reconciles them with REQ-31"
+   ],
+   "impact": "Decides the storage and web-backend architecture (volatile store vs rolling disk store); REQ-31, REQ-39, REQ-41, REQ-43.",
+   "origin": "02.1",
+   "answer": "feedback.md line 6: 'Si, Puede el historial vivir solo en memoria vol\u00e1til y persistirse solo el informe de cribado'"
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "text": "Compute host class",
+   "result": "derivable",
+   "evidence": "chosen by the 02.4 comparison and mvp-criteria; no human value needed"
+  },
+  {
+   "n": 2,
+   "text": "Antenna, cabling, filter, attenuation",
+   "result": "derivable",
+   "evidence": "decided as rf-element DEC with characteristic cards; values TBD-Ctx03"
+  },
+  {
+   "n": 3,
+   "text": "Site characteristics (signal level, humidity, lightning, lowest temperature)",
+   "result": "no-impact",
+   "evidence": "only affect gain plan and values, which are Ctx 03; REQ-64..66 fix the architectural bounds"
+  },
+  {
+   "n": 4,
+   "text": "IP rating and thermal approach",
+   "result": "derivable",
+   "evidence": "DFR-05 closed in Ctx 02 by a DEC proposed as propuesto from REQ-64/65/66; the person approves it at V2"
+  },
+  {
+   "n": 5,
+   "text": "Network and users",
+   "result": "survived-merged-into-Q-02-01",
+   "evidence": "AC-67 states the network is where users are; reachability of a time server is the missing part"
+  },
+  {
+   "n": 6,
+   "text": "UTC time source without GPS",
+   "result": "survived",
+   "evidence": "Q-02-01"
+  },
+  {
+   "n": 7,
+   "text": "REQ-31 against 24 h views",
+   "result": "survived",
+   "evidence": "Q-02-02"
+  },
+  {
+   "n": 8,
+   "text": "Storage capacity, retention, run length",
+   "result": "no-impact",
+   "evidence": "sizing values belong to Ctx 03; REQ-48 and REQ-74 bound the run"
+  },
+  {
+   "n": 9,
+   "text": "Power budget, UPS, mains protection",
+   "result": "already-stated",
+   "evidence": "AS-01 'The user guarantees a continuous mains supply'; REQ-73 covers abrupt stop; budget is read from datasheets"
+  },
+  {
+   "n": 10,
+   "text": "Built-in calibration hardware",
+   "result": "derivable",
+   "evidence": "STK-04 'on the bench or in place', REQ-53 excludes calibration references; MVP criterion 2 gives no built-in hardware"
+  },
+  {
+   "n": 11,
+   "text": "What the 3200 USD counts",
+   "result": "derivable",
+   "evidence": "REQ-53 'one complete monitoring node ... not counting calibration references or licences'; BOM counts every required component, rule stated in 02.4 criteria"
+  },
+  {
+   "n": 12,
+   "text": "Maintenance provisions (watchdog, remote reboot)",
+   "result": "derivable",
+   "evidence": "REQ-48 and AC-01 'recorded watchdog restart'; decided in software architecture"
+  }
+ ],
+ "not_asked": [],
+ "design_run_V1": {
+  "mode": "design",
+  "independent_pass": "inline",
+  "reason": "the independent pass of 02.1 already covered the admitted inputs; a design-mode pass may not see the design, so a second subagent would return the same candidates",
+  "candidates": [
+   {
+    "text": "Raspberry Pi 5 operating temperature not stated",
+    "result": "derivable",
+    "evidence": "shown as E4 unverified in 02.4; the person decides at V1; not a datum the agent can ask for beyond what V1 already shows"
+   },
+   {
+    "text": "HackRF Hi-Speed link near practical limit at 20 Msps",
+    "result": "derivable",
+    "evidence": "deployed sample rate is chosen in Ctx 03 (REQ-01, REQ-57); warning W1"
+   },
+   {
+    "text": "Acceptance of the proposed RF protection and IP65",
+    "result": "no-impact-as-question",
+    "evidence": "listed as propuesto in the V1 document 'What the agent decided'; the person answers in the form"
+   }
+  ],
+  "raised": [],
+  "conclusion": "No new gaps"
+ },
+ "design_run_V2": {
+  "mode": "design",
+  "independent_pass": "inline",
+  "reason": "a design-mode pass may not see the design and the admitted inputs were already covered by the subagent pass of 02.1",
+  "candidates": [
+   {
+    "text": "Raspberry Pi 5 RAM variant (2, 4, 8, 16 GB) and sizing of the 24 h in-memory history",
+    "result": "no-impact",
+    "evidence": "sizing is Ctx 03; option A is the 8 GB reference of the snapshot"
+   },
+   {
+    "text": "Agreement rule of DEC-23 for reproducibility",
+    "result": "not a question",
+    "evidence": "shown as propuesto in the V2 document; DFR-04 asks the person to approve it, which is the V2 decision"
+   },
+   {
+    "text": "Web access with no login on a network-reachable node (REQ-67)",
+    "result": "already-stated",
+    "evidence": "REQ-67 'shall not restrict that access by role or by any other means'; listed as a warning"
+   },
+   {
+    "text": "Loss of history on restart",
+    "result": "already-stated",
+    "evidence": "answered in Q-02-02"
+   }
+  ],
+  "raised": [],
+  "conclusion": "No new gaps"
+ }
+}

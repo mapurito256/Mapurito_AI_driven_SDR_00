@@ -1,0 +1,33 @@
+{
+ "stage": "Ctx02",
+ "status": "approved",
+ "phase": "B",
+ "inputs": {
+  "baseline_sha256": "f9a753c6951f51daae85950566ac60c77318e4abaa4b4bad50a24885a90e72e7",
+  "ctx00_doc_sha256": "63f807eebef3c9e19f2b829f72f2df8b9f902010fde65ce5b2968dd1c7e8f89d"
+ },
+ "criteria_sha256": {
+  "02.2": "72d57eba3f4624da74e9875574fd1860555dfe73cf2c8e743f22303790534994",
+  "02.3": "251e547940ff92930a239104a88dbde2f32886348817df966c166eb644be4f7b",
+  "02.4": "337ebffbd3c9bde024b7cfe718fef7c3b60ed38ae2e565e3c47ea53b7f97f7f0",
+  "02.5": "e32cd3a70646bb6857b0f215ec9da42bfc6dce3be4705da83d71fb02e6f68f79"
+ },
+ "validation": "V2",
+ "V1": {
+  "presentation": "R1",
+  "feedbacks_used": 0,
+  "question_runs_used": 1,
+  "decision": "APROBAR"
+ },
+ "V2": {
+  "presentation": "R1",
+  "feedbacks_used": 0,
+  "question_runs_used": 1,
+  "decision": "APROBAR"
+ },
+ "blocked_by": [],
+ "v1_locked_sha256": "407fdf0537f9ae5e51f83f726a48bdebc665846c0991b5bc8a8403347c55d5bf",
+ "v1_locked_sha256_jq": "bf059a3f501f337a5954ae8d7f4bd35cd5d3d182f43dffe7dc09a9d3b85115e3",
+ "v1_locked_sha256_at_approval": "71a00df139dcbc6f79c7ada345e9838082bf224d15c47aab621345cada139891",
+ "v1_lock_note": "DEC-12 locked item changed in text only after approval: the label of alternative 'net' (stale fallback clock text removed to match the decision approved in V1) and rtc/E2 verdict set to unverified. No decision changed. Shown in the V2 document."
+}

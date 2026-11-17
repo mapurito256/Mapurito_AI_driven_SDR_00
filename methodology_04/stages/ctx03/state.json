@@ -1,0 +1,75 @@
+{
+  "stage": "Ctx03",
+  "status": "approved",
+  "phase": "B",
+  "layout_note": "Skill paths results/ctxNN/ map to stages/ctxNN/ (baselines in stages/ctx01/output and stages/ctx02/output); Ctx00 document is output/problem-definition.md (symlink to define-problem/output). No .sha256 files exist upstream: hashes were compared with the ones recorded in CONTEXT-ctx02.md and in the Ctx02 baseline inputs.",
+  "inputs": {
+    "ctx02_baseline_sha256": "c01bcc54e58ca4853496bb18b5d45dcd710f572303136c5fc0a49eee75bff278",
+    "ctx01_baseline_sha256": "f9a753c6951f51daae85950566ac60c77318e4abaa4b4bad50a24885a90e72e7",
+    "ctx00_doc_sha256": "63f807eebef3c9e19f2b829f72f2df8b9f902010fde65ce5b2968dd1c7e8f89d"
+  },
+  "criteria_sha256": {
+    "03.2": "30364e4fda5a6d84b56a15ee55375fcfb9caea062172c1d967ca223e0baf8f15"
+  },
+  "validation": "V2",
+  "V1": {
+    "presentation": "R3",
+    "feedbacks_used": 2,
+    "question_runs_used": 2,
+    "decision": "APROBAR"
+  },
+  "V2": {
+    "presentation": "R1",
+    "feedbacks_used": 0,
+    "question_runs_used": 1,
+    "decision": "APROBAR"
+  },
+  "blocked_by": [],
+  "v1_locked_sha256": "a3ff42cac5f81b9f2b52d1064cc77561686d7f9d53c605d47bb31c1ba3e32cc9",
+  "current_spec": null,
+  "register_progress": {
+    "done": 24,
+    "total": 24
+  },
+  "feedback_history": [
+    {
+      "validation": "V1",
+      "presentation": "R1",
+      "decision": "APROBAR",
+      "accepted": false,
+      "ts": "2026-11-11T22:04:16Z"
+    },
+    {
+      "validation": "V1",
+      "presentation": "R1",
+      "decision": "AJUSTAR",
+      "accepted": true,
+      "ts": "2026-11-12T13:10:14Z"
+    },
+    {
+      "validation": "V1",
+      "presentation": "R2",
+      "decision": "AJUSTAR",
+      "accepted": true,
+      "ts": "2026-11-12T13:52:48Z"
+    },
+    {
+      "validation": "V1",
+      "presentation": "R3",
+      "decision": "APROBAR",
+      "accepted": true,
+      "ts": "2026-11-12T14:23:13Z"
+    },
+    {
+      "validation": "V2",
+      "presentation": "R1",
+      "decision": "APROBAR",
+      "accepted": true,
+      "ts": "2026-11-12T18:52:15Z"
+    }
+  ],
+  "next_action": "Stage approved. The build stage reads stages/ctx03/output/CONTEXT-ctx03.md first, then build-package-baseline.json.",
+  "order_note": "SPEC-18 and SPEC-19 were run before SPEC-20 although the register order lists SPEC-20 first; their dependencies were done and SPEC-20 reads none of their outputs, so no content is affected; SPEC-18 now depends on SPEC-19 and the order was updated",
+  "baseline_sha256": "f59acdb3e381cf4af06372061f201b6985538fafd5692f4a8f58ff6aa6e506d2",
+  "final_spec_sha256": "68a81c250b75baec18b971639a0e2e5661664be0a00ae40c4edb3f160bd90221"
+}

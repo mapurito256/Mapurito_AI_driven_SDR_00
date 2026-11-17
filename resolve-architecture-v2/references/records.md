@@ -28,7 +28,8 @@ results/ctx02/
 
 Inputs (read-only, owned by earlier stages), read in this order:
 `results/ctx01/CONTEXT-ctx01.md`, `results/ctx01/requirements-baseline.json`,
-`results/ctx01/record.json`, `results/ctx01/state.json`,
+`results/ctx01/record.json`, `results/ctx00/problem-baseline.json` with
+`results/ctx00/problem-baseline.sha256` (integrity checks only),
 `results/ctx00/problem-definition.md`, `results/ctx00/sources/SRC-nn.md`.
 This stage writes only under `results/ctx02/`.
 
@@ -39,6 +40,20 @@ Top-level keys: `stage` (`Ctx02`), `items` (`DEC`/`CMP`/`DEP` of
 `REQ`, `LIM`), `dfr` (`{dfr_id, etapa_responsable, action}`; `action` is the
 closing `DEC` id, or `travels-intact`), `beyond_mvp` (`{text, reason}`),
 `blind_review` (`{upstream_id, proposed, agrees}`), `plan` (ordered `CMP` ids).
+
+## architecture-baseline.json
+
+Written only after human `APROBAR` in V2. Top-level keys: `stage` (`Ctx02`),
+`status` (`approved`), `decision` (`APROBAR`), `signer` (the person's name as
+written), `date` (`date -I`), `inputs` (as in `state.json`), `items` (the
+`DEC`/`CMP`/`DEP` of `items.json`), `dispositions`, `dfr`, `beyond_mvp`, `plan`.
+Process material (`blind_review`, criteria matrices) stays in `substages/`. It
+carries no hash of itself; that lives in
+`results/ctx02/architecture-baseline.sha256`. Downstream admission checks it with:
+
+```
+jq -e '.status=="approved" and .decision=="APROBAR" and (.signer|type=="string" and length>0)' results/ctx02/architecture-baseline.json
+```
 
 ## questions.json
 
@@ -51,7 +66,7 @@ beyond the cap, ranked).
 | Field | Meaning |
 |---|---|
 | `stage`, `status`, `phase` | `Ctx02`; stage status and phase from `item-schema.md` |
-| `inputs` | `{baseline_sha256, ctx00_doc_sha256}` admitted at 02.1 |
+| `inputs` | `{baseline_sha256, ctx00_baseline_sha256, ctx00_doc_sha256}` admitted at 02.1 (`baseline_sha256` is the Ctx 01 baseline) |
 | `criteria_sha256` | map `substage -> sha256` of each criteria file, saved before comparing |
 | `validation` | current validation, `V1` or `V2` |
 | `V1`, `V2` | each `{presentation, feedbacks_used, question_runs_used, decision}`; `decision` is `pending` or a human decision |

@@ -1,0 +1,19 @@
+% =====================================================================
+% Format_tikz.tex - TikZ libraries and shared styles for the figures
+% loaded by 00_sdr_sensor_design.tex line 3 (after Format.tex)
+% =====================================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,shadows}
+
+\tikzset{
+  block/.style={rectangle, draw=light-azul!70!black, fill=light-azul!10,
+    rounded corners=3pt, align=center, font=\small, text width=2.4cm,
+    minimum height=1.1cm, inner sep=4pt},
+  hw/.style={block, fill=light-azul!14},
+  sw/.style={block, draw=light-olive!80!black, fill=light-olive!14},
+  db/.style={block, draw=light-red!65!black, fill=light-red!10,
+    text width=2.6cm},
+  flow/.style={draw=gray, dashed, rounded corners=4pt, inner sep=8pt},
+  arr/.style={->, >=Stealth, thick, gray!70!black},
+  note/.style={font=\scriptsize\sffamily, text=gray}
+}

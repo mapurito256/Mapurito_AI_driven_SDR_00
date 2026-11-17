@@ -39,6 +39,8 @@ eight gates. V2 evaluates all twelve.
 # G03-1
 sha256sum -c results/ctx02/architecture-baseline.sha256
 sha256sum -c results/ctx01/requirements-baseline.sha256
+sha256sum -c results/ctx00/problem-baseline.sha256
+jq -r '.upstream_baseline_hash' results/ctx01/requirements-baseline.json; cut -d' ' -f1 results/ctx00/problem-baseline.sha256   # equal
 # G03-2: criteria hash equals state and was written before the comparison file
 sha256sum results/ctx03/substages/03.2-criteria.md; jq -r '.criteria_sha256' results/ctx03/state.json
 test results/ctx03/substages/03.2-criteria.md -ot results/ctx03/substages/03.2.md && echo order-ok

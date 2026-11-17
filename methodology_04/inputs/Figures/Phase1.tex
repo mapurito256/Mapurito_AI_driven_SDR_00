@@ -1,0 +1,29 @@
+% =====================================================================
+% Phase1.tex - capture-based flowgraph topology (fig:flowgraph)
+% =====================================================================
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[node distance=0.55cm]
+		\node[hw] (src) {HackRF source\\ \scriptsize capture centres 93/103 MHz};
+		\node[hw, right=of src] (val) {Capture validation\\ \scriptsize $f_s$, clipping, underruns};
+		\node[hw, right=of val] (pub) {ZMQ PUB};
+		\node[sw, right=of pub] (wr) {Measurement writer\\ \scriptsize ch.\ select, filter, power $\sum$};
+		\node[db, right=of wr] (idb) {InfluxDB\\ \scriptsize line protocol};
+
+		\draw[arr] (src) -- (val);
+		\draw[arr] (val) -- (pub);
+		\draw[arr, dashed] (pub) -- (wr);
+		\draw[arr] (wr) -- (idb);
+
+		\begin{scope}[on background layer]
+			\node[flow, fit=(src)(val)(pub)] (gbox) {};
+		\end{scope}
+		\node[note, anchor=south west] at ([xshift=4pt,yshift=4pt]gbox.north west)
+			{GNU Radio flowgraph (Phase 1)};
+	\end{tikzpicture}
+	\caption{Phase~1 capture-based flowgraph block topology. The thin
+	GNU Radio flowgraph (dashed) acquires a validated instantaneous
+	bandwidth per capture and streams IQ over ZMQ; channel selection,
+	filtering, and power integration run in the writer DSP stage (Phase~2).}
+	\label{fig:flowgraph}
+\end{figure}

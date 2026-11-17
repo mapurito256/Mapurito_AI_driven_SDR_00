@@ -1,0 +1,1078 @@
+# SPEC-24 — Acceptance, qualification and procedure tests
+Kind: test · Class: acceptance-tests · Status: done
+Depends on: SPEC-01 to SPEC-23 (every module: the tests use their parameters, procedures, schemas and error codes) · Ctx 02 refs: none
+
+## 1. What this module must satisfy
+This module closes the 74 acceptance criteria of Ctx 01 (AC-01 to AC-75, without AC-68) with one test each, and the unverified budget rows and open points with hardware-qualification tests. The text of each criterion (metric, operator, threshold, unit, condition, method) is copied into its test block of section 3 and is identical to the criterion; the threshold of the three deferred criteria is the closed value of its parameter (AC-19 with DFR-02, AC-34 with DFR-03, AC-51 with DFR-04). Work list, all cleared:
+Acceptance criteria and their tests:
+- [x] AC-01 (REQ-01) -> TST-001
+- [x] AC-02 (REQ-02) -> TST-002
+- [x] AC-03 (REQ-03) -> TST-003
+- [x] AC-04 (REQ-04) -> TST-004
+- [x] AC-05 (REQ-05) -> TST-005
+- [x] AC-06 (REQ-06) -> TST-006
+- [x] AC-07 (REQ-07) -> TST-007
+- [x] AC-08 (REQ-08) -> TST-008
+- [x] AC-59 (REQ-59) -> TST-009
+- [x] AC-09 (REQ-09) -> TST-010
+- [x] AC-10 (REQ-10) -> TST-011
+- [x] AC-11 (REQ-11) -> TST-012
+- [x] AC-12 (REQ-12) -> TST-013
+- [x] AC-13 (REQ-13) -> TST-014
+- [x] AC-14 (REQ-14) -> TST-015
+- [x] AC-15 (REQ-15) -> TST-016
+- [x] AC-16 (REQ-16) -> TST-017
+- [x] AC-17 (REQ-17) -> TST-018
+- [x] AC-18 (REQ-18) -> TST-019
+- [x] AC-19 (REQ-19) -> TST-020
+- [x] AC-20 (REQ-20) -> TST-021
+- [x] AC-60 (REQ-60) -> TST-022
+- [x] AC-21 (REQ-21) -> TST-023
+- [x] AC-22 (REQ-22) -> TST-024
+- [x] AC-23 (REQ-23) -> TST-025
+- [x] AC-24 (REQ-24) -> TST-026
+- [x] AC-25 (REQ-25) -> TST-027
+- [x] AC-26 (REQ-26) -> TST-028
+- [x] AC-27 (REQ-27) -> TST-029
+- [x] AC-28 (REQ-28) -> TST-030
+- [x] AC-29 (REQ-29) -> TST-031
+- [x] AC-30 (REQ-30) -> TST-032
+- [x] AC-31 (REQ-31) -> TST-033
+- [x] AC-55 (REQ-55) -> TST-034
+- [x] AC-56 (REQ-56) -> TST-035
+- [x] AC-57 (REQ-57) -> TST-036
+- [x] AC-58 (REQ-58) -> TST-037
+- [x] AC-32 (REQ-32) -> TST-038
+- [x] AC-33 (REQ-33) -> TST-039
+- [x] AC-47 (REQ-47) -> TST-040
+- [x] AC-34 (REQ-34) -> TST-041
+- [x] AC-35 (REQ-35) -> TST-042
+- [x] AC-36 (REQ-36) -> TST-043
+- [x] AC-37 (REQ-37) -> TST-044
+- [x] AC-38 (REQ-38) -> TST-045
+- [x] AC-39 (REQ-39) -> TST-046
+- [x] AC-40 (REQ-40) -> TST-047
+- [x] AC-41 (REQ-41) -> TST-048
+- [x] AC-42 (REQ-42) -> TST-049
+- [x] AC-43 (REQ-43) -> TST-050
+- [x] AC-44 (REQ-44) -> TST-051
+- [x] AC-45 (REQ-45) -> TST-052
+- [x] AC-46 (REQ-46) -> TST-053
+- [x] AC-48 (REQ-48) -> TST-054
+- [x] AC-49 (REQ-49) -> TST-055
+- [x] AC-50 (REQ-50) -> TST-056
+- [x] AC-51 (REQ-51) -> TST-057
+- [x] AC-52 (REQ-52) -> TST-058
+- [x] AC-53 (REQ-53) -> TST-059
+- [x] AC-54 (REQ-54) -> TST-060
+- [x] AC-61 (REQ-61) -> TST-061
+- [x] AC-62 (REQ-62) -> TST-062
+- [x] AC-63 (REQ-63) -> TST-063
+- [x] AC-64 (REQ-64) -> TST-064
+- [x] AC-65 (REQ-65) -> TST-065
+- [x] AC-66 (REQ-66) -> TST-066
+- [x] AC-67 (REQ-67) -> TST-067
+- [x] AC-69 (REQ-69) -> TST-068
+- [x] AC-72 (REQ-72) -> TST-069
+- [x] AC-70 (REQ-70) -> TST-070
+- [x] AC-71 (REQ-71) -> TST-071
+- [x] AC-73 (REQ-73) -> TST-072
+- [x] AC-74 (REQ-74) -> TST-073
+- [x] AC-75 (REQ-75) -> TST-074
+Unverified budget rows and open points and their qualification tests:
+- [x] RB-10 / OP-03 -> TST-075
+- [x] RB-13 -> TST-076
+- [x] RB-14 / OP-02 -> TST-077
+- [x] RB-19 -> TST-078
+- [x] RB-31 -> TST-079
+- [x] RB-34 -> TST-080
+- [x] RB-37 / OP-02 -> TST-081
+- [x] RB-39 -> TST-082
+- [x] RB-43 -> TST-083
+- [x] RB-47 / OP-02 -> TST-084
+- [x] RB-48 / OP-04 -> TST-085
+- [x] RB-49 -> TST-086
+- [x] RB-51 -> TST-087
+- [x] RB-08 -> TST-088
+- [x] OP-06 / OP-06 -> TST-089
+- [x] OP-07 / OP-07 -> TST-090
+- [x] OP-09 / OP-09 -> TST-091
+- [x] OP-13 / OP-13 -> TST-092
+- [x] OP-12 / OP-12 -> TST-093
+- [x] OP-05 / OP-05 -> TST-094
+- [x] OP-08 / OP-08 -> TST-095
+Rows RB-01, RB-03, RB-06, RB-07 are replaced by RB-10, RB-47, RB-48, RB-49 (provisional rows superseded); RB-08 has its own test; open points OP-10 and OP-11 are closed by procedure and acceptance tests (AC-67, PRC-22, PRC-21, PRC-28) and need no qualification test.
+Limits tested: LIM-06 (TST-153), LIM-07 (TST-154), LIM-08 (TST-155), LIM-09 (TST-156); the hardware limits LIM-01 to LIM-05 and LIM-10 are met by the choice of hardware cards (disposition hardware).
+
+## 2. Inputs, outputs and boundaries
+- Inputs: all `AC` of the Ctx 01 baseline, the parameters, procedures, schemas, error codes, digests, budget rows and open points of the modules.
+- Outputs: 156 test items TST-001 to TST-156 in items.json and the blocks of section 3; the tests read the saved reports, the supervisor log and the records of the nodes.
+- What this module does not do: it contains no measured result and no executable test code; it does not change a threshold, operator or unit; it adds no parameter, schema or error code.
+
+## 3. Method
+Each acceptance test has the criterion's metric, operator, threshold, unit, condition and method (checked by a machine comparison against the baseline: no difference), three cases (nominal; error with the code and response of the module; edge at or beside the threshold or a range end), a vector with its arithmetic or generation rule, and the defect it would catch. Levels: acceptance 74, hardware-qualification 21, procedure 6, unit 22 (18 worked checks of the modules and the 4 limits), integration 33 (one per schema boundary: a conforming record is accepted, a record without a required field is rejected with the code written in the test). Pass rules of the qualification tests come from the budget rows and the cited limits, with their margins. A test never replaces an `unverified` verdict by a result: it states how the figure will be measured and the threshold.
+
+Deferred thresholds (closed values):
+| AC | Deferred through | Closed value used by the test |
+|---|---|---|
+| AC-19 | DFR-02 | the verification interval declared in the calibration record, within PAR-132 (345,600 s) to PAR-133 (3,456,000 s) |
+| AC-34 | DFR-03 | the declared silent hours H, within PAR-22 (0.1 h) to PAR-23 (720 h) |
+| AC-51 | DFR-04 | PAR-260 = 83.3 % (10 of 12 points with En <= 1, none above 6 dB), with the screening and report criteria |
+
+Long tests (duration of the measurement on the node): AC-48 and AC-49, a continuous 30-day run; AC-61, 72 h (planned 76 h); the compute qualification, a 72 h run; the chamber test, at least 6 h after the temperature settles; AC-57, 60 s on the bench and the field run; AC-01, the 72 h run; AC-51, about 76 h for the repeat site and 2 h of analysis.
+
+### Acceptance tests
+- **TST-001** (acceptance) for AC-01, requirement REQ-01. Metric: interval between consecutive full-band scan start timestamps (maximum over the run). Pass rule: <= 10 s. Condition: over a declared run in the deployment configuration; an interval interrupted by a recorded watchdog restart is excluded. Method: test. Procedure: PRC-03.
+  - nominal: 72 h run in the deployment configuration (6 s scan period PAR-40); take scan_start_utc_us of SCH-18 for every scan => maximum start-to-start interval 6 s plus timer jitter, at most 7 s (PAR-313), which is <= 10 s
+  - error: kill the measure process once (E-SUP-001); scans stop until the first scan after the restart (72 s, PAR-248) => the interval across the restart is excluded only because the supervisor log (SCH-32) holds a restart event for it; without that line it counts and the test fails
+  - edge: delay the start of one scan by 3.9 s (6 + 3.9 = 9.9 s) and then by 4.1 s (10.1 s) => 9.9 s passes (<= 10); 10.1 s fails
+  - vectors: intervals = difference of consecutive scan_start_utc_us over the whole run; expected maximum = 6 s (monotonic schedule), planned limit 7 s
+  - fails if: the next scan is scheduled from the end of the previous scan (6 + about 5 s = 11 s) instead of from the monotonic schedule
+- **TST-002** (acceptance) for AC-02, requirement REQ-02. Metric: share of full-band scans that carry a record for every channel of the FM Technical Plan. Pass rule: >= 100 %. Condition: capture and scan plan declared for the deployment configuration; channels 1 to 199. Method: inspection. Procedure: PRC-03.
+  - nominal: inspect the saved report of a 1 h segment (600 scans) => every scan has 199 C lines, channels 1 to 199, 88.1 to 107.9 MHz at 100 kHz steps: 100 %
+  - error: inject a retune failure in step 2 (E-ACQ-003) for one scan => the scan still has 199 C lines; the channels of the step are present with the flag and state Uncertain, not missing: 100 %
+  - edge: scan with a failed process restart in the middle (health record only, E-REC-001) => a scan with no records is not a full-band scan (health line only); every full-band scan has 199 lines
+  - vectors: for each scan_id count C lines and compare the channel numbers with 1..199 and frequency 88.1 + 0.1 x (n - 1) MHz; expected 199 distinct channels
+  - fails if: a channel at the end of a step (60 or 135) is dropped, or a step boundary shifts a channel by one
+- **TST-003** (acceptance) for AC-03, requirement REQ-03. Metric: share of channel-scan records that carry a released state of Occupied, Free or Uncertain. Pass rule: >= 100 %. Condition: saved screening reports of the validation set and of the field run. Method: inspection. Procedure: PRC-07.
+  - nominal: inspect all C lines of a 1 h segment => every line has state in {Occupied, Free, Uncertain} with a reason and validity: 100 %
+  - error: throttle the host so one scan has an overflow (E-ACQ-002) => all 199 records of the scan carry state Uncertain with reason uncertain_scan_flagged: still a released state, 100 %
+  - edge: scan with every channel withheld (calibration expired) => all 199 are Uncertain with reason uncertain_calibration; none is blank or null
+  - vectors: count lines whose state is not one of the three values or is empty; expected 0 of 119,400 lines in 600 scans
+  - fails if: a withheld channel is written with an empty state or with Free by default
+- **TST-004** (acceptance) for AC-04, requirement REQ-04. Metric: detection probability on ground-truth-occupied observations with SNR at least 0 dB. Pass rule: >= 95 %. Condition: acceptance set only, at least 20 observations from at least 10 distinct channels, no channel above 20% of the denominator, independent reference. Method: test. Procedure: PRC-07.
+  - nominal: acceptance set of at least 20 occupied observations with SNR >= 0 dB from at least 10 channels, none above 20 % of the denominator, annotated with an independent reference => detection share >= 95 %; the expected detection is 99.87 % (PAR-124), so 20 of 20 (19 of 20 is still 95 %)
+  - error: same set with a scan flagged for overflow among the observations (E-ACQ-002) => flagged scans give Uncertain, not Occupied; they count as not detected: the share falls; the set must be replaced or enlarged (E-REP-005 rules)
+  - edge: exactly 20 observations with 19 detected, then 18 detected => 19 of 20 = 95 % passes (>= 95); 18 of 20 = 90 % fails
+  - vectors: SNR = 10 log10((P_signal - P_noise)/P_noise) with the injected carrier at noise + 3.01 dB (excess 3.01 dB, SNR 0 dB) on 10 channels, 2 observations each; the detector threshold is 1.5 dB excess (PAR-104)
+  - fails if: the occupied threshold applied in dB of power instead of dB over the noise reference, or the noise reference biased by +1.5 dB so that an SNR-0 carrier is missed
+- **TST-005** (acceptance) for AC-05, requirement REQ-05. Metric: false-alarm probability on ground-truth-vacant observations. Pass rule: <= 5 %. Condition: same acceptance set; vacancy confirmed by an independent reference. Method: test. Procedure: PRC-07.
+  - nominal: acceptance set with at least 60 vacant observations confirmed by an independent reference from at least 10 channels => false-alarm share <= 5 %: at most 3 of 60; the expected is 0.14 % (PAR-123)
+  - error: inject a strong adjacent carrier beside a vacant channel (adjacent leakage) => the vacant channel is released Uncertain (uncertain_adjacent_leakage), not Occupied: not a false alarm
+  - edge: 60 vacant observations with 3 false alarms and then 4 => 3 of 60 = 5 % passes (<= 5); 4 of 60 = 6.7 % fails
+  - vectors: terminated input at the SDR port with the noise floor of the receiver; vacant means no signal above the noise reference by 1.5 dB confirmed by the reference
+  - fails if: the false-alarm threshold set 1 dB too low (0.5 dB excess), giving more than 5 % false alarms
+- **TST-006** (acceptance) for AC-06, requirement REQ-06. Metric: smallest margin between the required received power and the verified noise level in records released as Free. Pass rule: >= 10 dB. Condition: saved screening reports of the validation set and of the field run; one violating record fails. Method: inspection.
+  - nominal: inspect every record released as Free in a 72 h report => smallest release_margin_db >= 10 dB (PAR-116)
+  - error: configure a declared minimum received power 8 dB above the noise reference => the channel is not released Free: state Uncertain with reason uncertain_margin_below_10db (a reason code of SCH-13, not an error)
+  - edge: declared minimum exactly 10.0 dB above the noise reference, then 9.9 dB => 10.0 dB releases Free (>= 10); 9.9 dB does not
+  - vectors: D_k - N_k computed from declared_min_power_dbm and noise_dbm of the record: for N = -100 dBm and D = -90 dBm margin 10.0 dB
+  - fails if: the margin tested as > 10 instead of >= 10, or tested against the threshold instead of the declared minimum
+- **TST-007** (acceptance) for AC-07, requirement REQ-07. Metric: share of channel-scan records without a valid occupancy validity or without a Free-release that are released as Free. Pass rule: <= 0 %. Condition: saved screening reports of the validation set and of the field run. Method: inspection.
+  - nominal: inspect all records of a 72 h report => records with validity not valid or without a Free release that are Free: 0 %
+  - error: expired calibration (calibration_state expired) => all records Uncertain with reason uncertain_calibration; none Free (E-CAL-002)
+  - edge: declared minimum not configured (uncertain_not_configured) => no channel is Free until the minimum is declared: 0 % violations
+  - vectors: count records with state Free and (validity not_valid or reason not free_released); expected 0
+  - fails if: Free released by default when the declared minimum is absent
+- **TST-008** (acceptance) for AC-08, requirement REQ-08. Metric: share of channels with a duty cycle and an Uncertain fraction reported for each reporting interval. Pass rule: >= 100 %. Condition: intervals in which at least one scan is Occupied or Free. Method: inspection. Procedure: PRC-08.
+  - nominal: declared reporting interval 60 min (PAR-17); inspect the intervals file of a 72 h report => each interval has 199 entries each with duty_cycle and uncertain_fraction: 100 %
+  - error: time unsynced for part of an interval (E-TIME-001) => the interval is flagged time_flag true (E-DET-004) but still reports both values
+  - edge: an interval in which a channel has no Occupied or Free scan => duty_cycle is null and uncertain_fraction is 100; the entry is present
+  - vectors: duty = 100 x n_occupied / (n_occupied + n_free); example n_occ 600, n_free 400, n_unc 200 of 1200 scans: duty 60 %, uncertain 16.7 %
+  - fails if: Uncertain scans counted in the denominator of the duty cycle, or an interval without a line for a channel
+- **TST-009** (acceptance) for AC-59, requirement REQ-59. Metric: share of Free records showing the release conditions. Pass rule: >= 100 %. Condition: saved screening reports of the validation set and of the 72 h field run. Method: inspection.
+  - nominal: inspect every Free record in a 72 h report => each shows no detection, validity valid, release margin >= 10 dB and the declared minimum: 100 %
+  - error: drop the field release_margin_db from a record at the writer (fault injection) => the record is rejected by the schema check (E-SUP-005 or E-REC) and flagged; no Free record without the fields is saved
+  - edge: release margin exactly 10.0 dB => the margin is written with two decimals (PAR-143 0.01 dB): 10.00
+  - vectors: required fields of a Free C line: detected false, validity valid, release_margin_db, declared_min_power_dbm, threshold_dbm
+  - fails if: a Free line missing the declared minimum or the margin
+- **TST-010** (acceptance) for AC-09, requirement REQ-09. Metric: share of channel-scan records carrying a calibrated power in dBm at the receiver reference plane. Pass rule: >= 100 %. Condition: saved screening reports; integration bandwidth as in REQ-69. Method: inspection.
+  - nominal: inspect all C lines of a calibrated 72 h report => every line carries power in dBm (null with a reason when withheld) referred to the SDR antenna port connector: 100 %
+  - error: scan with an uncalibrated state (calibration none) => power null with withheld_reason not_demonstrated; the unit and plane are still declared in the header
+  - edge: power at the top of the range (-5 dBm) and bottom (-130 dBm) => values within -140 to 0 dBm are written; none in dBFS
+  - vectors: inject a known level of -60 dBm at the port; expected reading -60 dBm within the stated uncertainty 1.28 dB
+  - fails if: power written in dBFS or referred to another plane
+- **TST-011** (acceptance) for AC-10, requirement REQ-10. Metric: absolute difference between the reported channel power and a qualified independent reference. Pass rule: <= 3 dB. Condition: at least 10 distinct channels; each difference with its expanded uncertainty subtracted from the limit; an inconclusive channel prevents acceptance. Method: test. Procedure: PRC-09.
+  - nominal: at least 10 distinct channels, a qualified independent reference level applied (verification points 12 over 6 channels, plus 4 extra channels), difference |P_node - P_ref| per channel => each |difference| + expanded uncertainty 1.28 dB (k = 2) <= 3 dB, i.e. |difference| <= 1.72 dB
+  - error: gain error injected: +2 dB offset in the correction table => |difference| 2 dB + 1.28 dB = 3.28 dB > 3: the verification fails (PRC-09) and the state becomes invalid (E-VER-002)
+  - edge: difference 1.72 dB and then 1.80 dB => 1.72 + 1.28 = 3.00 passes; 1.80 + 1.28 = 3.08 fails; an inconclusive channel prevents acceptance
+  - vectors: reference levels from the calibration reference level and 20 dB below at channels 16, 46, 76, 126, 146, 186 plus 4 more channels not calibration points; expected difference within 1.72 dB
+  - fails if: the expanded uncertainty is not subtracted from the 3 dB limit, or interpolation between calibration points is wrong
+- **TST-012** (acceptance) for AC-11, requirement REQ-11. Metric: share of power values reported with a half-width uncertainty in dB and its basis. Pass rule: >= 100 %. Condition: saved screening reports. Method: inspection.
+  - nominal: inspect all power values of a 72 h report => each has uncertainty_db (half-width, 1.28 dB default, 1.37 dB DC-adjacent) and uncertainty_basis text: 100 %
+  - error: channel 22 (DC-adjacent) => uncertainty 1.37 dB with the basis naming the DC spike
+  - edge: power value near the noise floor (near_noise_floor true) => uncertainty and basis are still present; flag set
+  - vectors: count lines with power not null and (uncertainty_db null or basis empty); expected 0
+  - fails if: the uncertainty written as a full width (2.56 dB) instead of the half-width
+- **TST-013** (acceptance) for AC-12, requirement REQ-12. Metric: share of outputs delivered with value, uncertainty, limit or recorded absence, and comparison. Pass rule: >= 100 %. Condition: saved screening reports. Method: inspection.
+  - nominal: inspect all outputs of a 72 h report => each output has value, uncertainty, limit or recorded absence, comparison: 100 %
+  - error: no limit configured => limit.state not_configured, comparison not_configured, never within_limit
+  - edge: limit configured at -5 dBm (the upper bound) and a power just below => comparison within_limit with the limit value written
+  - vectors: fields per C line: power.value_dbm, power.uncertainty_db, limit.state, limit.limit_dbm, limit.comparison
+  - fails if: limit field omitted when not configured
+- **TST-014** (acceptance) for AC-13, requirement REQ-13. Metric: share of records without a limit that present the comparison as within the limit. Pass rule: <= 0 %. Condition: saved screening reports while no limit is configured. Method: inspection.
+  - nominal: run with no received-power limit configured and inspect the report => records presenting comparison within_limit: 0 %
+  - error: limit file rejected (E-CFG-002) and node runs with defaults => comparison not_configured on every record
+  - edge: limit configured then removed during the run => after removal records carry not_configured, none within_limit
+  - vectors: count lines with limit.state not_configured and comparison within_limit; expected 0
+  - fails if: absence of a limit treated as unlimited, giving within_limit
+- **TST-015** (acceptance) for AC-14, requirement REQ-14. Metric: number of comparison states converted from indeterminate, not configured or unavailable to within or outside the limit. Pass rule: <= 0 count. Condition: saved screening reports over the validation set and field run. Method: inspection.
+  - nominal: feed records with comparison indeterminate, not_configured and unavailable through the pipeline => none is converted to within_limit or outside_limit: 0
+  - error: inject an unreadable reference (E-CFG-003) => assignment comparison indeterminate on all 199 channels; no state converted
+  - edge: a bin of 10 scans with 5 Occupied and 5 Uncertain in a view => the view shows counts; no averaged or majority state is produced
+  - vectors: vector of 30 channel records with the five comparison values; expected output equal to input for the three non-definite values
+  - fails if: rounding, averaging or defaulting a non-definite state to a definite one
+- **TST-016** (acceptance) for AC-15, requirement REQ-15. Metric: share of channel-scan records carrying an occupancy comparison result. Pass rule: >= 100 %. Condition: site with a station-assignment reference loaded. Method: inspection. Procedure: PRC-10.
+  - nominal: inspect all C lines of a 72 h report => every line carries assignment.comparison in {consistent, unassigned-occupied, assigned-free, indeterminate}: 100 %
+  - error: station reference missing (E-CFG-001/E-CFG-003) => comparison indeterminate on all lines, none blank
+  - edge: Uncertain occupancy on an assigned channel => comparison indeterminate, never assigned-free
+  - vectors: truth table of occupancy x assignment: Occupied+assigned consistent, Occupied+unassigned unassigned-occupied, Free+assigned assigned-free, Free+unassigned consistent, Uncertain indeterminate
+  - fails if: Uncertain mapped to assigned-free, feeding the silence alert
+- **TST-017** (acceptance) for AC-16, requirement REQ-16. Metric: a station-assignment reference of the site is loaded and used by the comparison. Pass rule: >= 1 count. Condition: site configuration with at least one loaded reference. Method: demonstration. Procedure: PRC-01.
+  - nominal: load a valid station-assignment reference (SCH-03) with 199 entries through the site configuration => SCH-04 reports station_reference_state valid and reference_id; every record's assignment.reference_id equals it: demonstrated, count 1
+  - error: load a reference with a duplicate channel (E-CFG-003) => the reference is rejected, the comparison is indeterminate everywhere, the previous valid reference is kept if any
+  - edge: reference with 0 entries, then with 199 entries (PAR-20 maximum) => 0 entries: every channel unassigned, comparison defined; 199 entries accepted; 200 entries rejected
+  - vectors: reference_id REF-TEST-01, 199 entries channel n station STN-n; expected reference_used equal in the report header
+  - fails if: the comparator uses a built-in list instead of the loaded reference
+- **TST-018** (acceptance) for AC-17, requirement REQ-17. Metric: share of power measurements carrying a correction established against a traceable reference. Pass rule: >= 100 %. Condition: calibration record names the source, its calibration date and its uncertainty. Method: inspection. Procedure: PRC-06.
+  - nominal: inspect every power measurement of a calibrated 72 h report => each carries calibration_record_id of a record whose reference source has a certificate_id and traceability_body: 100 %
+  - error: start with calibration none => power withheld, no power measurement is released uncorrected
+  - edge: record with a reference calibration_date older than its certificate validity => the establishment is refused (E-CAL-004 family); no record is created
+  - vectors: join each C line calibration_record_id with SCH-10 reference_source fields; expected all non-empty
+  - fails if: power released with a correction from an untraceable or unnamed source
+- **TST-019** (acceptance) for AC-18, requirement REQ-18. Metric: share of calibrations whose record holds the identifier, configuration, reference plane, reference source and validity state. Pass rule: >= 100 %. Condition: calibration records. Method: inspection. Procedure: PRC-05.
+  - nominal: inspect every calibration record created in a test session => each holds record_id, device and configuration, reference_plane, reference_source and validity state: 100 %
+  - error: power failure while the record is written (E-CAL-005) => the previous calibration is kept; no partial record exists (companion sha256 absent or invalid is rejected)
+  - edge: two records created in the same second => record_id differs by the -nn suffix; neither overwrites the other
+  - vectors: required keys of SCH-10: record_id, device, configuration, reference_plane, reference_source, validity; expected present and the sha256 file equal to the hash of the JSON
+  - fails if: a record without the reference plane or overwritten by a later one
+- **TST-020** (acceptance) for AC-19, requirement REQ-19. Metric: longest time between two passing verifications of the amplitude correction. Pass rule: <= {"dfr":"DFR-02","par":"PAR-133","value":3456000,"unit":"s","horquilla":"sin cota"} s. Condition: bound is the declared verification interval, deferred through DFR-02. Method: test. Procedure: PRC-09.
+  - nominal: declare verification interval 7 d (604,800 s) and margin 1 d in the calibration record; run 30 days => longest time between two passing verifications <= 604,800 s and inside the bounds 345,600 to 3,456,000 s
+  - error: declare an interval of 50 d (4,320,000 s) => the record is rejected: above PAR-133 (E-VER-006)
+  - edge: interval 345,600 s (4 d), then 345,599 s => 345,600 s accepted; 345,599 s rejected; the interval at the upper bound 3,456,000 s accepted
+  - vectors: verification times from the validation records: t1, t2 ... ; expected max(t_{i+1} - t_i) <= declared interval
+  - fails if: the interval measured from the start of a verification instead of its passing result, or bounds not enforced
+- **TST-021** (acceptance) for AC-20, requirement REQ-20. Metric: number of verifications in which the verification reference coincides with the reference that established the correction. Pass rule: <= 0 count. Condition: calibration and validation records. Method: inspection. Procedure: PRC-09.
+  - nominal: verify with an independent reference whose serial, certificate and traceability chain differ from the establishing source => verifications where the reference coincides with the establishing one: 0
+  - error: use the same instrument for establishment and verification => independence flags false: the verification is refused (E-VER-001); validity unchanged
+  - edge: same model, different serial, same certificate => certificate_differs false: refused
+  - vectors: independence = serial_differs and certificate_differs and chain_differs and operator attestation, all true
+  - fails if: independence judged by model name only
+- **TST-022** (acceptance) for AC-60, requirement REQ-60. Metric: share of validation records that identify the independent reference and its uncertainty. Pass rule: >= 100 %. Condition: validation records. Method: inspection. Procedure: PRC-09.
+  - nominal: inspect every validation record => each identifies the independent reference (name, model, serial, certificate, traceability) and its uncertainty at most 0.5 dB (PAR-137): 100 %
+  - error: reference with level uncertainty 0.8 dB => record refused (E-VER-001/E-VER-004); no validation record created
+  - edge: uncertainty exactly 0.5 dB => accepted; 0.51 dB refused
+  - vectors: independent_reference.level_uncertainty_db_k2 <= 0.5
+  - fails if: uncertainty not recorded or the 0.5 dB limit not enforced
+- **TST-023** (acceptance) for AC-21, requirement REQ-21. Metric: number of power values released while the active correction cannot be demonstrated. Pass rule: <= 0 count. Condition: fault injection: expired verification, drifted correction. Method: test. Procedure: PRC-06.
+  - nominal: set verified_until to the past (expired state) during a run => zero power values released after the expiry instant; records withheld_reason expired; occupancy Uncertain
+  - error: drift the correction by 1.6 dB so the verification fails (invalid) => calibration_state invalid; power withheld on all channels (E-VER-002, E-CAL-002)
+  - edge: scan starting 1 s before verified_until and one starting 1 s after => before: state expiring, power released with the alert; after: expired, power withheld
+  - vectors: released power values counted in scans whose calibration_state is expired, invalid or none; expected 0
+  - fails if: state read once per hour instead of per scan, so a scan after the expiry is released
+- **TST-024** (acceptance) for AC-22, requirement REQ-22. Metric: number of acquisitions made with automatic gain control enabled. Pass rule: <= 0 count. Condition: configuration record of each acquisition. Method: inspection. Procedure: PRC-03.
+  - nominal: inspect acquisition records (SCH-05/SCH-06) of a 72 h run => agc_enabled false in every block: 0 acquisitions with AGC
+  - error: driver reports AGC on after a restart => the acquisition sets AGC off before capture; if it cannot, the scan is flagged (E-ACQ-001 family) and no power is released
+  - edge: first scan after a process restart => agc_enabled false in the first block
+  - vectors: count blocks with agc_enabled true; expected 0 of 3 blocks x 14,400 scans per day
+  - fails if: the default gain mode of the driver left on at start-up
+- **TST-025** (acceptance) for AC-23, requirement REQ-23. Metric: share of acquisitions whose record holds the gain settings and the amplifier state. Pass rule: >= 100 %. Condition: saved screening reports. Method: inspection. Procedure: PRC-03.
+  - nominal: inspect S lines of a 72 h report => each acquisition has rf_amp_db, lna_db, baseband_db (0, 16, 16 dB, PAR-42 to PAR-44) and the amplifier state: 100 %
+  - error: gain command fails on one step (E-ACQ-003) => the S line records the gains actually applied and the retune_failed flag
+  - edge: step 1 with 0 dB RF amplifier => rf_amp_db written 0, not omitted
+  - vectors: 9 gain values per S line (3 steps x 3 stages); expected 0, 16, 16 for each step
+  - fails if: gain omitted when it is zero
+- **TST-026** (acceptance) for AC-24, requirement REQ-24. Metric: number of power values released from a capture with a full-scale sample. Pass rule: <= 0 count. Condition: fault injection with a full-scale signal. Method: test. Procedure: PRC-03.
+  - nominal: inject a full-scale sine (I or Q sample at +127/-128) in step 2 only => channels 77 to 135 of the scan: power null, withheld_reason clipped, occupancy Uncertain; other steps unaffected: 0 power values released from the clipped capture
+  - error: full-scale signal in all three steps => all 199 channels withheld clipped (E-ACQ-001)
+  - edge: one sample at full scale in a capture of 5,111,200 samples => still flagged (clip threshold 1 sample, PAR-45)
+  - vectors: signal: 10 Msps, I = 127 for 1 sample inside 39 frames of noise; expected clipped flag true for the step
+  - fails if: clipping threshold set to a count above 1 or applied to the average
+- **TST-027** (acceptance) for AC-25, requirement REQ-25. Metric: number of power values released, and of occupancy states released other than Uncertain, in scans with an overflow or a dropped frame. Pass rule: <= 0 count. Condition: fault injection: throttled host, paused subscriber. Method: test. Procedure: PRC-03.
+  - nominal: pause the subscriber for 1 s during a capture so the ring buffer (0.839 s) overflows => all 199 records of the scan flagged, power null, occupancy Uncertain: 0 power values and 0 non-Uncertain states released
+  - error: throttled host (CPU limited) causing dropped frames => as above; after 3 consecutive flagged scans the supervisor restarts the measure process (E-SUP-001)
+  - edge: pause of 0.5 s (below the buffer time 0.839 s minus the backlog 0.32 s = 0.52 s) and of 0.6 s => 0.5 s: no overflow, scan normal; 0.6 s: overflow, scan flagged
+  - vectors: pause length t_p added to the estimator; overflow when 0.3221 + t_p > 0.8389, i.e. t_p > 0.5168 s
+  - fails if: only the capture with the overflow is flagged instead of the whole scan
+- **TST-028** (acceptance) for AC-26, requirement REQ-26. Metric: share of injected frame losses counted as dropped frames. Pass rule: >= 100 %. Condition: fault injection: paused subscriber. Method: test. Procedure: PRC-03.
+  - nominal: pause the subscriber to lose exactly 10 frames, repeat for 20 injections of 1 to 20 frames => dropped_frame_count in the health record equals the injected count in every injection: 100 %
+  - error: inject losses in two captures of the same scan => the counts add (e.g. 3 + 4 = 7) and the scan is flagged
+  - edge: loss of exactly 1 frame; loss of 117 frames (3 x 39) => 1 and 117 counted; the health range is 0 to 117
+  - vectors: frame counter gap between consecutive frames (13.1072 ms); lost = gap - 1; expected equal to the injected number
+  - fails if: consecutive lost frames counted as one
+- **TST-029** (acceptance) for AC-27, requirement REQ-27. Metric: share of full-band scans with a health record holding the three counts. Pass rule: >= 100 %. Condition: saved screening reports over the field run. Method: inspection. Procedure: PRC-11.
+  - nominal: inspect H lines of a 72 h report => each scan has overflow_count, dropped_frame_count and records_published: 100 %
+  - error: scan fails (E-REC-001) => health record still written with records_published 0 and the counts that exist
+  - edge: scan with 0 overflow and 0 dropped => fields written as 0, not omitted
+  - vectors: one H line per scan_id; expected 14,400 H lines per day, each with the three counts
+  - fails if: health record skipped for a failed scan
+- **TST-030** (acceptance) for AC-28, requirement REQ-28. Metric: resolution of the scan timestamp. Pass rule: <= 1 ms. Condition: saved screening reports, UTC. Method: inspection.
+  - nominal: inspect the resolution of utc_us (PAR-01 = 1 us) in SCH-18 of a run => resolution_us 1 <= 1 ms (1000 us)
+  - error: time service unsynced (E-TIME-001) => the stamp keeps 1 us resolution; sync_state unsynced is recorded; the scan is not withheld
+  - edge: two scans started 6,000,000 us apart => stamps differ by 6,000,000 +/- jitter, never rounded to ms
+  - vectors: stamp value in microseconds since 1970; expected integer microseconds
+  - fails if: timestamp truncated to seconds or to 10 ms
+- **TST-031** (acceptance) for AC-29, requirement REQ-29. Metric: share of calibrated power records that name the gain state and the calibration record. Pass rule: >= 100 %. Condition: saved screening reports; calibration record resolvable from persistent data. Method: inspection. Procedure: PRC-06.
+  - nominal: inspect calibrated power records of a 72 h report => each names the gain state (gains and agc flag in the S line) and the calibration_record_id: 100 %
+  - error: configuration differs from the record (config_mismatch) => power withheld (E-CAL-001), the record id still named in the line
+  - edge: calibration replaced during the run => lines before and after carry different record ids
+  - vectors: join C lines with S lines on scan_id: expected calibration_record_id and 9 gain values present
+  - fails if: gain state stored only in the header, not per scan
+- **TST-032** (acceptance) for AC-30, requirement REQ-30. Metric: share of released Free states that can be re-checked from the stored inputs. Pass rule: >= 100 %. Condition: saved screening reports of the validation set and of the field run. Method: inspection.
+  - nominal: pick 100 Free states from a 72 h report and re-check each from the stored inputs => all 100 re-derive Free: excess <= 1.0 dB, margin >= 10 dB, threshold <= declared minimum: 100 %
+  - error: a report line with the noise_dbm field removed (fault injection) => the re-check fails; the line is a defect (the writer must keep every input, SPEC-15)
+  - edge: excess exactly 1.0 dB => re-checks as Free (<= 1.0)
+  - vectors: from the line: power, noise, declared_min, threshold; recompute excess = power - noise and margin = declared_min - noise
+  - fails if: report keeps the state but drops the inputs
+- **TST-033** (acceptance) for AC-31, requirement REQ-31. Metric: real-time monitoring records saved to disk outside the screening report. Pass rule: <= 0 count. Condition: disk of the node after a field run. Method: inspection. Procedure: PRC-27.
+  - nominal: inspect the card after a 72 h field run (files, swap, core files, temporary files, logs) => real-time monitoring records outside the report: 0
+  - error: start with a swap area active (E-HIS-004) => monitoring is refused; nothing is written; node_state not_measuring
+  - edge: process crash during a run => no core file is written (limit 0) and the history is not on the card
+  - vectors: list of files on the card: reports/, calibration/, validation/, supervisor/, config/ only; expected no file with channel records outside reports/
+  - fails if: history swapped to the card or a core dump holding records
+- **TST-034** (acceptance) for AC-55, requirement REQ-55. Metric: number of deployed gain configurations with a documented dynamic range and compression characterization. Pass rule: >= 1 count. Condition: bench characterization at the deployed gain configuration. Method: test. Procedure: PRC-05.
+  - nominal: establish the dynamic range for the deployed gain configuration (0, 16, 16 dB) with the sweep of PRC-05 => one record with range_low, range_high, compression and clip levels: count 1
+  - error: sweep source fails mid-sweep => the acceptance criteria fail (E-CAL-003) and the previous calibration is kept
+  - edge: compression criterion 1 dB (PAR-81) reached at the highest level => compression_level_dbm recorded; range_high set 3 dB below (PAR-82)
+  - vectors: sweep -100 to -20 dBm in 5 dB steps (PAR-77, PAR-78, PAR-80); expected range_low at 10 dB over the noise floor
+  - fails if: sweep uses another gain configuration than the deployed one
+- **TST-035** (acceptance) for AC-56, requirement REQ-56. Metric: share of devices with a recorded frequency-reference state. Pass rule: >= 100 %. Condition: device records. Method: inspection.
+  - nominal: inspect the calibration record and the report header of each device => frequency_reference.state present (stock_uncorrected, stock_corrected or out_of_limit): 100 %
+  - error: correction above 20 ppm => state out_of_limit; the establishment fails its acceptance criteria (E-CAL-003)
+  - edge: correction exactly 20 ppm => state within limit (stock_corrected)
+  - vectors: correction_ppm from a reference tone at 100.000 MHz measured at 100.001 MHz = 10 ppm
+  - fails if: state missing when no correction is applied
+- **TST-036** (acceptance) for AC-57, requirement REQ-57. Metric: sample loss and host-buffer overrun events in a continuous run at the deployed sample rate. Pass rule: <= 0 count. Condition: 60 s bench run and the field run, as in the bench bring-up. Method: test. Procedure: PRC-27.
+  - nominal: 60 s bench run and the 72 h field run at 10 Msps with 8 web clients at the refresh rates => overflow count 0 and dropped-frame count 0
+  - error: web burst of 80 clients (queue 64) => 503 answers to some; acquisition counts stay 0 because the web unit is capped at one core and niceness 10
+  - edge: estimator delayed by 0.5 s per capture, then 0.6 s => 0.5 s: no event; 0.6 s: an overflow event is counted (expected failure of the test)
+  - vectors: overflow_count and dropped_frame_count summed over all H lines of the run; expected 0
+  - fails if: web or report work on the same priority as the acquisition
+- **TST-037** (acceptance) for AC-58, requirement REQ-58. Metric: number of scans run with a configuration different from the one of the active calibration record. Pass rule: <= 0 count. Condition: configuration record of each scan. Method: inspection. Procedure: PRC-06.
+  - nominal: change a gain setting in the configuration after calibration, then start a scan => scan not run (or records withheld config_mismatch): scans with a configuration different from the record: 0
+  - error: configuration file edited by hand while running => the scan is flagged config_mismatch (E-CAL-001) and power withheld; a malformed file is rejected (E-CFG-002) and the previous valid configuration kept
+  - edge: identical configuration reloaded => config_sha256 equal: scans continue
+  - vectors: compare config_sha256 of the scan header with the one in SCH-10; expected equal for every scan that releases power
+  - fails if: only the sample rate is compared, not the gains or step centres
+- **TST-038** (acceptance) for AC-32, requirement REQ-32. Metric: share of records, reports and dashboards identified as screening evidence. Pass rule: >= 100 %. Condition: dashboard panels and exported reports. Method: inspection. Procedure: PRC-18.
+  - nominal: inspect every page header, API answer, downloaded report and a record file => each carries the label 'Screening evidence only: not a compliance determination' or screening_evidence true: 100 %
+  - error: page request while the history is unavailable (E-WEB-006) => the error page still shows the label
+  - edge: a cached answer served from the cache => carries the label and X-Screening-Evidence true
+  - vectors: count of responses without the header X-Screening-Evidence true or the field evidence_label; expected 0
+  - fails if: label omitted on JSON answers or on the alert page
+- **TST-039** (acceptance) for AC-33, requirement REQ-33. Metric: number of alerts, records or reports stating compliance or non-compliance. Pass rule: <= 0 count. Condition: all alert texts and report templates. Method: inspection. Procedure: PRC-11.
+  - nominal: inspect every alert text, record text and report text of a test session with all alert types raised => none contains a word of PAR-145 (compliant, non-compliant, violation, illegal, ...): 0
+  - error: a station named 'Illegal Radio' in the reference => the text replaces the name by its channel number (E-ALR-008 / E-REC-004); the word does not appear
+  - edge: the exact label text contains 'compliance' => allowed only inside the label that denies a determination
+  - vectors: search every generated text for the 12 words of PAR-145 case-insensitively; expected 0 hits outside the label
+  - fails if: station name copied into an alert text without the wording check
+- **TST-040** (acceptance) for AC-47, requirement REQ-47. Metric: share of the listed evidence items available to personnel. Pass rule: >= 100 %. Condition: measurements, records, quality indicators, uncertainty, alerts. Method: demonstration. Procedure: PRC-18.
+  - nominal: review a session with the views, /api/latest-scan, a raised alert and a report download => the five evidence items (calibrated measurements, monitoring records, quality indicators, uncertainty, alerts) are reachable: 5 of 5, 100 %
+  - error: alert engine stopped (E-WEB-006) => alerts show data unavailable; the other four items remain reachable
+  - edge: a withheld power value => the view shows validity and flags in place of the value (item quality indicators)
+  - vectors: checklist of 5 items with the route that gives each: /api/latest-scan, /reports, /alerts
+  - fails if: uncertainty shown only in the saved report and not in the views
+- **TST-041** (acceptance) for AC-34, requirement REQ-34. Metric: number of channel-silent alerts not raised when the silence condition holds. Pass rule: <= {"dfr":"DFR-03","par":"PAR-22/PAR-23","value":"declared hours H between 0.1 h and 720 h","horquilla":"sin cota"} count. Condition: replayed or simulated assignment-free station; threshold hours deferred through DFR-03. Method: test. Procedure: PRC-16.
+  - nominal: declare H = 2 h; replay a station with prior duty cycle 94.2 % for 24 h (13,000 Occupied, 800 Free scans) then 1,200 assigned-free scans (120 full bins) => one channel_silent alert raised when the credit reaches 7,200 s: not-raised count 0
+  - error: same replay with silent hours absent from the configuration (E-ALR-001) => no alert is raised and the rule shows not_configured; after H is declared the alert is raised at once
+  - edge: prior duty cycle exactly 90.0 % (12,600 Occupied, 1,400 Free) then 90.1 % => 90.0 %: no alert (not above 90); 90.1 %: alert raised; and H = 0.1 h and 720 h accepted, 0.09 h rejected
+  - vectors: credit = 6 s x assigned-free scans; alert when credit >= H x 3,600 s and D_prior > 90 % with at least 7,200 Occupied+Free scans in the prior 24 h
+  - fails if: duty cycle compared with >= 90, or the prior window read after the run start, or the hours counted as elapsed time
+- **TST-042** (acceptance) for AC-35, requirement REQ-35. Metric: number of Uncertain observations counted toward silence. Pass rule: <= 0 count. Condition: simulated Uncertain observations. Method: test. Procedure: PRC-16.
+  - nominal: bins with 5 assigned-free and 5 Uncertain scans each, repeated 240 times => credit per bin 30 s (5 x 6 s); alert only at 4 h for H = 2 h; Uncertain observations counted toward silence: 0
+  - error: bins with 10 Uncertain scans (reference lost, E-CFG-003) => credit 0 s for every bin; the run is not extended and not reset
+  - edge: a bin with 1 assigned-free and 9 Uncertain scans => credit 6 s only; never 60 s
+  - vectors: credit_s = 6 x n_assigned_free per bin; assert credit does not increase when n_uncertain increases
+  - fails if: a bin credited 60 s when it has any assigned-free scan
+- **TST-043** (acceptance) for AC-36, requirement REQ-36. Metric: number of unexpected-occupancy alerts not raised for an occupied unassigned channel. Pass rule: <= 0 count. Condition: replayed signal on an unassigned channel. Method: test. Procedure: PRC-15.
+  - nominal: replay a stable signal on an unassigned channel (Occupied, unassigned-occupied) for 3 consecutive scans => one unexpected_occupancy alert raised at the third scan, 12 s after the first: not-raised count 0
+  - error: station reference missing (E-CFG-003) => comparison indeterminate: no alert, rule shows reference_unavailable (E-ALR-005)
+  - edge: signal present in 2 scans then absent => no alert (persistence 3 not reached); with 3 scans an alert
+  - vectors: persistence count increments on unassigned-occupied, resets on any other value; raise at 3
+  - fails if: persistence counter not reset by a non-matching scan, raising on 2 non-consecutive scans
+- **TST-044** (acceptance) for AC-37, requirement REQ-37. Metric: number of sensor-offline alerts not raised when no health record arrives for three scan periods. Pass rule: <= 0 count. Condition: node stopped for more than three scan periods. Method: test. Procedure: PRC-17.
+  - nominal: stop the node (kill the measure process and prevent restart) for 30 s => sensor_offline alert raised at most 19 s after the last health point: not-raised count 0
+  - error: measure process alive but every scan fails (records_published 0, E-REC-001) => after 3 periods without a health point (records_published >= 1) the alert is raised
+  - edge: no health record for 17 s, then one arrives; and no health record for 18 s => 17 s: no alert; 18 s: alert at the next 1 s check
+  - vectors: monotonic timer restarted at each health point; alert when timer >= 18 s (PAR-185)
+  - fails if: timer measured in UTC (a clock step shifts it) or the alert needing 3 missed records instead of 18 s
+- **TST-045** (acceptance) for AC-38, requirement REQ-38. Metric: number of calibration-not-demonstrated alerts not raised when the condition holds. Pass rule: <= 0 count. Condition: expired verification interval. Method: test. Procedure: PRC-15.
+  - nominal: set verified_until so that the verification interval expires: state expiring then expired => calibration_not_demonstrated alert raised on the first scan with expiring: not-raised count 0
+  - error: inject a record with withheld_reason expired in one channel => alert raised; a record with only clipped does not raise it
+  - edge: scan 1 s before verified_until minus the declared margin and 1 s after => before: no alert; after: alert
+  - vectors: condition = calibration_state not valid or any withheld_reason in {not_demonstrated, expired, config_mismatch, invalid}
+  - fails if: clipped counted as calibration reason, or the margin ignored so the alert comes only at expiry
+- **TST-046** (acceptance) for AC-39, requirement REQ-39. Metric: number of noise-floor-drift alerts not raised when the median shifts by more than 6 dB over 24 h. Pass rule: <= 0 count. Condition: simulated noise-floor shift. Method: test. Procedure: PRC-16.
+  - nominal: hold the median noise floor at -98.0 dBm for 25 h, then step to -91.5 dBm for 60 min => shift 6.5 dB > 6: noise_floor_drift alert raised: not-raised count 0
+  - error: history store restarted 10 h before the step (E-HIS-003) => rule shows insufficient_history until 25 h of data; no alert, no false alert
+  - edge: step of exactly 6.0 dB, then 6.1 dB => 6.0 dB: no alert (not above 6); 6.1 dB: alert
+  - vectors: shift = |median of last 60 min - median of the same 60 min 24 h earlier|; windows of 600 scans each, at least 300 non-null
+  - fails if: max minus min inside 24 h used, or comparison made with >= 6, or windows shorter than 300 values
+- **TST-047** (acceptance) for AC-40, requirement REQ-40. Metric: number of alerts raised from received channel power while no limit is configured. Pass rule: <= 0 count. Condition: alert rule set. Method: inspection. Procedure: PRC-15.
+  - nominal: inspect the alert rule set and replay a strong channel power with no limit configured => alerts raised from received channel power: 0 (the five types read no power value)
+  - error: limit configuration rejected (E-CFG-002) and a power above any plausible limit => still 0 power alerts
+  - edge: limit configured at -130 dBm and a power of -20 dBm => still 0 alerts from power (outside_limit appears in the record only)
+  - vectors: static check: the five rule conditions reference only comparison, withheld_reason, bin counts, noise_floor_median, calibration_state, health counters
+  - fails if: a sixth rule reads power.value_dbm
+- **TST-048** (acceptance) for AC-41, requirement REQ-41. Metric: the web view of channel power by frequency and time is available. Pass rule: >= 1 count. Condition: field run data. Method: demonstration. Procedure: PRC-20.
+  - nominal: open /power with field-run data in a browser => the map of channel power by frequency and time is shown for 24 h at 600 s: count 1
+  - error: history empty after a restart (E-HIS-003) => data_state no_data or insufficient_history is written; no empty chart
+  - edge: span 1 h, 6 h and 24 h => bins 11,940, 14,328 and 28,656; the 24 h span at 300 s is not offered
+  - vectors: GET /api/power-map?span_h=24; expected 144 cells per channel x 199
+  - fails if: map drawn from a finer bin that exceeds 40,000 bins and is refused
+- **TST-049** (acceptance) for AC-42, requirement REQ-42. Metric: the web view of the current power spectrum with channel markers is available. Pass rule: >= 1 count. Condition: field run data. Method: demonstration. Procedure: PRC-20.
+  - nominal: open /spectrum with a calibrated scan => the line of 3 joined steps with 199 channel markers is drawn: count 1
+  - error: scan flagged (E-ACQ-002) => line not drawn; markers show Uncertain with flags
+  - edge: the join frequencies 94.0 and 101.5 MHz => no gap and no overlap at the joins; channel 100 marker at 98.0 MHz
+  - vectors: 2,457 points at 9,765.625 Hz; markers at 88.1 + 0.1 x (n - 1) MHz
+  - fails if: steps overlapped so a band edge appears twice
+- **TST-050** (acceptance) for AC-43, requirement REQ-43. Metric: the web view of power and duty cycle of selected stations over 24 h is available. Pass rule: >= 1 count. Condition: field run data. Method: demonstration. Procedure: PRC-20.
+  - nominal: select 10 stations in /stations with 24 h of data => power and duty cycle over 24 h drawn for each: count 1
+  - error: select 11 stations (E-WEB-003) => 400 with the parameter name; no partial chart
+  - edge: a station with no Occupied or Free scan in 24 h => duty cycle null, Uncertain share 100 %
+  - vectors: 288 bins of 300 s per station; duty = 100 x sum n_occ / (sum n_occ + sum n_free)
+  - fails if: duty cycle computed with Uncertain scans in the denominator
+- **TST-051** (acceptance) for AC-44, requirement REQ-44. Metric: the web view of node status shows the five listed quantities. Pass rule: >= 5 count. Condition: field run data. Method: demonstration. Procedure: PRC-20.
+  - nominal: open /status while measuring => online status, last scan age, noise-floor drift, overflow count and dropped-frame count shown: 5
+  - error: alert engine stopped (E-WEB-006) => the drift and online fields show unavailable; the counts from the history remain: the count falls and the failure is visible
+  - edge: no scan for 20 s => online false, last scan age highlighted from 18 s, the sensor-offline alert listed
+  - vectors: fields: sensor.online, sensor.last_health_point_age_s, noise_floor_drift.shift_db, overflow.latest/last_24h, dropped_frames.latest/last_24h
+  - fails if: drift shown only while an alert is active
+- **TST-052** (acceptance) for AC-45, requirement REQ-45. Metric: number of unreleased power values drawn in the power and occupancy views. Pass rule: <= 0 count. Condition: records with a power value retained and not released. Method: inspection. Procedure: PRC-18.
+  - nominal: feed records with power retained but withheld_reason clipped through the views => unreleased power values drawn: 0; the cell shows reason and flags
+  - error: a source record with a power value and withheld_reason expired (E-WEB-009) => the value is dropped and counted; the answer has null
+  - edge: state Free with validity not_valid => drawn as Uncertain with its reason
+  - vectors: vector of 20 records: 10 released, 10 withheld with non-null power; expected 10 drawn
+  - fails if: withheld values drawn in a lighter colour instead of omitted
+- **TST-053** (acceptance) for AC-46, requirement REQ-46. Metric: the web view shows the raised alerts. Pass rule: >= 1 count. Condition: a raised alert. Method: demonstration. Procedure: PRC-20.
+  - nominal: raise a sensor_offline alert and watch /status => the alert is shown within 6 s of its publication in the bar: count 1
+  - error: web busy (E-WEB-005) => the page retries after 10 s and shows 'busy, retrying'; the alert appears at the next answer
+  - edge: 6 active alerts => 5 written out, the sixth counted with a link
+  - vectors: alert bar from GET /api/alerts?scope=bar every 6 s; not cached
+  - fails if: alert answer cached for 5 s so the alert appears late
+- **TST-054** (acceptance) for AC-48, requirement REQ-48. Metric: available time over a continuous run. Pass rule: >= 95 %. Condition: 30-day run; the 72 h field run does not verify availability; mains supply continuous, as guaranteed by the user (AS-01). Method: test. Procedure: PRC-28.
+  - nominal: 30-day continuous run with the planned faults (120 restarts, 10 reboots) => share available >= 95 %; planned 98.6 %
+  - error: a loop of one process for 30 minutes followed by a reboot (E-SUP-003, E-SUP-004) => the outage counted minus 18 s; the share stays above 95 %
+  - edge: 21,600 unavailable points and 21,601 => exactly 95.000 % passes; 21,601 fails
+  - vectors: 432,000 points every 6 s; available if a complete scan record lies in the preceding 18 s
+  - fails if: outage counted from the failure instead of from the 19th second, or restarts not counted
+- **TST-055** (acceptance) for AC-49, requirement REQ-49. Metric: share of time points counted as available using the definition of the requirement. Pass rule: >= 95 %. Condition: 30-day window; share of records in each validity state reported with the result. Method: analysis. Procedure: PRC-28.
+  - nominal: analyse the same 30-day window by the definition of REQ-49 => share of time points counted available >= 95 %, with the share of records in each validity state reported
+  - error: a window with a missing day of report (card replaced) => those points count unavailable; the result is reported as it is
+  - edge: a gap of exactly 18 s and of 19 s between complete scans => 18 s: all points available; 19 s: one point unavailable
+  - vectors: a scan record is complete when it has 199 C lines and a health line with records_published 199
+  - fails if: a flagged scan not counted as a record (it is a complete record with flags)
+- **TST-056** (acceptance) for AC-50, requirement REQ-50. Metric: channel-mapping error plus the expanded uncertainty of the source frequency. Pass rule: <= 5 kHz. Condition: continuous-wave tones at the centre of at least five channels, including the lowest and the highest, with at least one channel for each capture; default configuration. Method: test. Procedure: PRC-04.
+  - nominal: tone at 100.000 MHz with the frequency correction applied => mapping error 3.4648 kHz plus source frequency uncertainty 1 ppm x 100 MHz = 0.1 kHz: 3.56 kHz <= 5 kHz
+  - error: correction above 20 ppm (out_of_limit) => calibration invalid; mapping limit exceeded flag (E-EST-004)
+  - edge: tone at 107.9 MHz => bound 3.6228 kHz plus 0.1079 kHz = 3.73 kHz <= 5 kHz
+  - vectors: error = rounding 1.2207 kHz + interpolation 0.2441 kHz + crystal 2.0 kHz (PAR-65 to PAR-68) plus the source uncertainty
+  - fails if: the crystal term not corrected or the source uncertainty omitted
+- **TST-057** (acceptance) for AC-51, requirement REQ-51. Metric: agreement of measurement and screening results between the first site and another site. Pass rule: >= {"dfr":"DFR-04","par":"PAR-260","value":83.3,"unit":"%","horquilla":"sin cota"} %. Condition: procedure and agreement rule deferred through DFR-04. Method: test. Procedure: PRC-25.
+  - nominal: repeat at a second site (PRC-24) and compare the 12 verification points => 10 or more of 12 points with En <= 1 (>= 83.3 %), none above 6 dB, both sites meet 95 % detection and 5 % false alarm, both reports complete
+  - error: a differing package hash between the sites (E-REP-001) => comparison refused, result inconclusive
+  - edge: 10 agreeing points and 9 agreeing points => 10 of 12 (83.3 %) passes; 9 of 12 (75 %) fails; a point at 6.5 dB fails whatever the count
+  - vectors: En = |D_A - D_B| / sqrt(W_A^2 + W_B^2) with W = sqrt(1.28^2 + 0.59^2); combined limit 1.993 dB
+  - fails if: En computed with the reported powers at different nominal levels or with k = 1 uncertainties
+- **TST-058** (acceptance) for AC-52, requirement REQ-52. Metric: lines of code rewritten to add and configure another node. Pass rule: <= 0 count. Condition: another node added and configured by configuration only. Method: demonstration. Procedure: PRC-02.
+  - nominal: add and configure a second node from the package and a new configuration file (node_id, location, reference, time sources) => lines of code rewritten: 0; the same package sha256 runs on both nodes
+  - error: configuration with a required field missing (E-CFG-002) => rejected with a message naming the field; no code change is needed to correct it
+  - edge: configuration with 4 time sources (maximum PAR-18) and with 5 => 4 accepted; 5 rejected by the schema
+  - vectors: diff of the package files of node 1 and node 2: expected no difference; configuration listing differs only in the declared fields
+  - fails if: a site-specific constant compiled into the code
+- **TST-059** (acceptance) for AC-53, requirement REQ-53. Metric: cost of one complete monitoring node, without calibration references or licences. Pass rule: <= 3200 USD. Condition: prices at the date of the acceptance review; dollars read as US dollars. Method: inspection.
+  - nominal: sum the list prices of HW-01 to HW-09, the cabling, the card and the assembly parts at the purchase date, without calibration references or licences => total <= 3,200 USD
+  - error: a card whose price is not found at the date => the total is marked unverified and the test fails until the price is documented
+  - edge: total of exactly 3,200 USD and of 3,201 USD => 3,200 passes; 3,201 fails
+  - vectors: table of item, source URL, date, price in USD, quantity; total = sum(price x quantity)
+  - fails if: a required item (supply cord, mounting parts) left out of the sum
+- **TST-060** (acceptance) for AC-54, requirement REQ-54. Metric: monitoring nodes whose receiver is not a HackRF One. Pass rule: <= 0 count. Condition: delivered node. Method: inspection.
+  - nominal: inspect each node of the test set (device record in SCH-10) => nodes whose receiver is not a HackRF One: 0
+  - error: an attempt to start with another SDR model in the configuration => the calibration device record names the model; a node with another model is not accepted as the reference node
+  - edge: a HackRF One clone with a different serial format => accepted only if the model reads HackRF One
+  - vectors: sdr_model of SCH-10 device equals 'HackRF One' for every node
+  - fails if: the model not recorded in the calibration record
+- **TST-061** (acceptance) for AC-61, requirement REQ-61. Metric: duration of the continuous field run. Pass rule: >= 72 h. Condition: site with a published FM station list and at least the minimum vacant channels per capture; independent reference logging for at least 6 h of it. Method: test. Procedure: PRC-29.
+  - nominal: continuous field run planned 76 h at a site with a published FM station list and the reference logging for 6 h => duration of the continuous run >= 72 h
+  - error: a reboot at hour 30 (E-SUP-004 or power cut) => the report run is closed as interrupted and a new one starts within 300 s: the run still counts as continuous
+  - edge: a gap of 300 s and of 301 s between two runs => 300 s: continuous; 301 s: the continuous time ends
+  - vectors: continuous time = sum of run durations joined by gaps of at most 300 s; expected >= 72 h and logging >= 6 h
+  - fails if: any restart ending the field run, or a gap of an hour accepted
+- **TST-062** (acceptance) for AC-62, requirement REQ-62. Metric: share of the four content items (screening results, date and time records, execution time, location information) present in the saved screening report. Pass rule: >= 100 %. Condition: screening report saved after a run. Method: inspection. Procedure: PRC-13.
+  - nominal: inspect the saved report of a completed run => the four items (results, date and time, execution time, location) are present: 100 %
+  - error: location not configured (E-RPT-006) => location_state not_configured is written; the report is saved; the item is present as stated
+  - edge: run interrupted by a power cut => the next start closes it with end time from progress.json and execution_time (E-RPT-005)
+  - vectors: header.json fields: location, run_start_utc_us, run_end_utc_us, execution_time_s; plus C/S/H lines
+  - fails if: execution_time missing for an interrupted run
+- **TST-063** (acceptance) for AC-63, requirement REQ-63. Metric: share of acceptance runs in which the node is powered from the mains supply. Pass rule: >= 100 %. Condition: acceptance runs in the field on a 120 V and 60 Hz supply. Method: demonstration.
+  - nominal: run every acceptance run with the node on the mains supply through the 5 V / 5 A supply => runs powered from the mains: 100 %
+  - error: supply output below 4.75 V (under-voltage) => the run is not counted as acceptance and is repeated on the mains supply
+  - edge: mains at 85 V and at 264 V (supply input range) => the node runs in both; the run counts
+  - vectors: record of the supply type in each acceptance run log; expected 'mains supply 85 to 264 V'
+  - fails if: an acceptance run on a battery or bench supply counted
+- **TST-064** (acceptance) for AC-64, requirement REQ-64. Metric: installation types (indoor, outdoor) in which the node meets its requirements. Pass rule: >= 2 count. Condition: one field run in each installation type. Method: demonstration.
+  - nominal: run the acceptance set in an indoor installation and in an outdoor installation (enclosure on a mast or wall, out of direct sun) => installation types in which the node meets its requirements: 2
+  - error: outdoor rain during the run => no ingress (AC-65) and the requirements are met; a failure counts the type as not met
+  - edge: outdoor at 40 degC ambient => all requirements met (AC-66); in direct sun is outside the package assumption
+  - vectors: acceptance checklist per installation type with the result of AC-01, AC-57, AC-65, AC-66
+  - fails if: only the indoor installation tested
+- **TST-065** (acceptance) for AC-65, requirement REQ-65. Metric: dust and water ingress into the enclosure. Pass rule: <= 0 count. Condition: dust and rain exposure whose severity is set by DFR-05. Method: test.
+  - nominal: test the assembled enclosure with its cable entries: dust test and water jet test of the IP protection class (IP65 of DEC-11) => dust and water ingress observed: 0
+  - error: a cable entry left open or loosened => ingress observed; the test fails and the assembly is corrected
+  - edge: jet at the cable entries and the lid seam from several angles => no water inside after the test
+  - vectors: jet: nozzle 6.3 mm, 12.5 l/min, 3 m distance, 1 min per m2 of surface (IP65 water test); dust: 8 h in the dust chamber
+  - fails if: the box tested empty without the cable entries of the real installation
+- **TST-066** (acceptance) for AC-66, requirement REQ-66. Metric: highest ambient temperature at which the node meets all its requirements. Pass rule: >= 40 degC. Condition: node running at the stated ambient temperature. Method: test. Procedure: PRC-26.
+  - nominal: node at full load in a chamber at 40 degC ambient for at least 6 h after settling => internal air <= 60 degC, processor below 80 degC, no throttling, all requirements met: highest ambient >= 40 degC
+  - error: fan removed from the cooler => processor reaches 70 degC then 80 degC: thermal conditions flagged (E-RES-002, E-RES-003); the test fails at 40 degC
+  - edge: ambient 40 degC and 41 degC => 40 degC required; 41 degC recorded as margin
+  - vectors: temperature logged at the board, the SDR, the card and the inside air each 10 s; derived rise expected about 5.2 degC at 25 W (estimate)
+  - fails if: the test run with the enclosure lid open or without the supply load
+- **TST-067** (acceptance) for AC-67, requirement REQ-67. Metric: users or roles denied access to the web view or to the saved screening reports. Pass rule: <= 0 count. Condition: users of the network to which the node is connected. Method: demonstration. Procedure: PRC-18.
+  - nominal: users on several machines of the network open the views and download a saved report with no login => users or roles denied: 0
+  - error: 80 clients at the same moment (E-WEB-005) => some get 503 with Retry-After by queue length only; none is denied by identity; they succeed on retry
+  - edge: a request with a role header or a cookie => ignored; the same answer for everyone
+  - vectors: the refusal rule reads only queue length and wait time; verified by sending the same request from 5 different addresses
+  - fails if: an address list or a token check in front of the service
+- **TST-068** (acceptance) for AC-69, requirement REQ-69. Metric: integration bandwidth used for the channel power. Pass rule: >= 256 kHz. Condition: configuration record of the calibration and of each scan. Method: inspection. Procedure: PRC-04.
+  - nominal: inspect the estimator configuration and the header of a report => integration bandwidth 256.347 kHz (105 bins of 2,441.40625 Hz) >= 256 kHz
+  - error: configuration with 100 bins (244 kHz) => rejected: below 256 kHz; the estimator does not start with it
+  - edge: 105 bins and 104 bins => 105 bins = 256.347 kHz passes; 104 bins = 253.9 kHz fails
+  - vectors: bandwidth = bins x 2,441.40625 Hz = 105 x 2,441.40625 = 256,347 Hz
+  - fails if: the window equivalent noise bandwidth used instead of the integration width
+- **TST-069** (acceptance) for AC-72, requirement REQ-72. Metric: share of acceptance runs in which the node is powered from a 60 Hz mains supply. Pass rule: >= 100 %. Condition: acceptance runs in the field. Method: demonstration.
+  - nominal: run every acceptance run on a 60 Hz mains supply => runs on 60 Hz mains: 100 %
+  - error: a 50 Hz run => not counted as acceptance for REQ-72; the supply accepts 47 to 63 Hz and the node works, but the run is repeated at 60 Hz
+  - edge: mains at 59 Hz and 61 Hz => node runs; the run is counted only at the nominal 60 Hz of the declared condition
+  - vectors: log of the supply frequency in each acceptance run; expected 60 Hz
+  - fails if: the frequency not recorded in the run log
+- **TST-070** (acceptance) for AC-70, requirement REQ-70. Metric: share of saved screening reports that carry the location entered by the user. Pass rule: >= 100 %. Condition: location entered before the run. Method: inspection. Procedure: PRC-13.
+  - nominal: enter country, city and place before a run and inspect the saved report => the location appears in 100 % of the reports
+  - error: location not entered (E-RPT-006) => report carries not configured and location_state not_configured; still counted as stated
+  - edge: location texts of 256 bytes and of 300 bytes => 256 accepted; 300 rejected by the schema (E-CFG-002)
+  - vectors: header.json location.country, city, place equal to the configuration values
+  - fails if: location written only in the first segment, not in the header of a later run
+- **TST-071** (acceptance) for AC-71, requirement REQ-71. Metric: GPS receivers in the node. Pass rule: <= 0 count. Condition: delivered node. Method: inspection.
+  - nominal: inspect the bill of materials and the USB devices of the node => GPS receivers: 0; time comes from the network (DEC-12)
+  - error: a USB GPS dongle plugged in => the node ignores it: no module reads a GPS signal (SPEC-07)
+  - edge: no network time reachable => sync_state unsynced and the scans continue, no GPS fallback
+  - vectors: list of devices on the USB bus and processes; expected only the SDR
+  - fails if: a GPS fallback for time
+- **TST-072** (acceptance) for AC-73, requirement REQ-73. Metric: share of the results produced before an interruption that are in the saved screening report. Pass rule: >= 100 %. Condition: power removed from the node in the middle of a run. Method: test. Procedure: PRC-14.
+  - nominal: remove the power in the middle of a 1 h run at a random moment and restart => every result whose write completed is in the report; at most 1 scan lost (the one being written): 100 % of the produced results
+  - error: power cut during the write of a scan (0.83 % of the time) => that scan is missing; all earlier scans present; the run is closed interrupted (E-RPT-005)
+  - edge: cut exactly after the flush of a scan => that scan is present
+  - vectors: compare the scan_ids written (the ids the node published) with the ids in the file; expected equal up to the last completed flush
+  - fails if: flush every 10 scans (loss of up to 9 scans) or the file not closed at the next start
+- **TST-073** (acceptance) for AC-74, requirement REQ-74. Metric: shortest time for taking records that the system accepts when the user configures it. Pass rule: >= 10 min. Condition: attempt to configure a shorter time is rejected. Method: test. Procedure: PRC-01.
+  - nominal: configure the time for taking records at 10 min and at 12 h (720 min) => both accepted; the run takes records for the configured time
+  - error: configure 9 min => rejected below PAR-10 = 10 min (E-CFG-002)
+  - edge: exactly 10 min and 9.9 min => 10 accepted; 9.9 rejected; 43,200 min (PAR-11) accepted, 43,201 rejected
+  - vectors: record_time_minutes in the configuration compared with the bounds 10 and 43,200
+  - fails if: the minimum applied in seconds or hours
+- **TST-074** (acceptance) for AC-75, requirement REQ-75. Metric: highest mapping-error limit that the system accepts from the user. Pass rule: <= 20 kHz. Condition: attempt to set a larger limit is rejected. Method: test. Procedure: PRC-01.
+  - nominal: configure a mapping-error limit of 5 kHz (default) and 20 kHz => both accepted
+  - error: configure 25 kHz => rejected above PAR-13 = 20 kHz (E-CFG-002)
+  - edge: exactly 20 kHz and 20.1 kHz => 20 accepted; 20.1 rejected; 1 kHz (PAR-14) accepted, 0.9 kHz rejected
+  - vectors: mapping_error_limit_khz compared with 1 and 20
+  - fails if: the limit applied in Hz instead of kHz
+
+### Hardware-qualification tests
+- **TST-075** (hardware-qualification) covers RB-10, requirement REQ-57. Metric: overflow events and dropped frames in a sustained capture at 10 Msps (20 MB/s). Pass rule: <= 0 count. Condition: 1 h on the board with the SDR on its USB cable, all other modules running. Method: test.
+  - nominal: capture 10 Msps for 1 h => overflow 0, dropped frames 0, sustained throughput >= 20 MB/s
+  - error: shorten the ring buffer to 16 frames (PAR-46 minimum) => overflows appear: shows the margin of the 64 frames
+  - vectors: frames expected in 1 h of continuous capture = 3,600 s / 13.1072 ms = 274,658; measured frame counter gap = 0
+  - fails if: a USB link that cannot sustain 20 MB/s (the rate is not cited, OP-03)
+- **TST-076** (hardware-qualification) covers RB-13, requirement REQ-24. Metric: time of the full-scale check on one capture. Pass rule: <= 0.05 s. Condition: measured on the board over 72 h inside the compute qualification run. Method: test.
+  - nominal: check 5,111,200 complex samples => time <= 0.05 s (the budget is 0.02 Gop/s over the scan)
+  - error: capture with a full-scale sample => flag raised in the same time
+  - vectors: 2 comparisons per complex sample x 5,111,200 = 10.2 Mop per capture
+  - fails if: a check that scans samples twice or in an interpreted loop
+- **TST-077** (hardware-qualification) covers RB-14, requirement REQ-57. Metric: time of the estimator for the three captures of a scan on the board. Pass rule: <= 2.5 s. Condition: three recorded captures of 39 frames while the detector and the web service run (8 clients). Method: test.
+  - nominal: estimate 3 captures => <= 2.5 s (PAR-69)
+  - error: estimator takes 3.0 s => estimator_late flag (E-EST-003); scan flagged late
+  - vectors: operations per scan = 3 captures x 2,495 segments x 270,336 flop = 2.023 Gflop
+  - fails if: an estimator that exceeds its allocation and builds a backlog beyond the 0.8389 s ring buffer
+- **TST-078** (hardware-qualification) covers RB-19, requirement REQ-04. Metric: time of the detector for 199 channels. Pass rule: <= 0.2 s. Condition: measured on the board inside the compute qualification run. Method: test.
+  - nominal: classify 199 channels of one scan => <= 0.2 s (PAR-122)
+  - error: a scan of 199 channels all Uncertain => same bound
+  - vectors: about 40,600 operations per scan (RB-19)
+  - fails if: a detector that sorts all 2,457 points per channel
+- **TST-079** (hardware-qualification) covers RB-31, requirement REQ-73. Metric: write and flush latency of one scan to the report on the card. Pass rule: <= 0.05 s. Condition: 41.6 KB per scan, 72 h on the deployed card, with two downloads at 20 MB/s running for 1 h of it. Method: test.
+  - nominal: write 14,400 scans a day for 3 days => 99.9th percentile <= 0.05 s; maximum below 1 s
+  - error: fill the card to the free-space floor (12.8 GB) => rotation of old segments (E-RPT-002), latency unchanged
+  - vectors: latency per scan = time of flush completion minus time of publication
+  - fails if: downloads starving the write so scans queue beyond 10 (E-RPT-001)
+- **TST-080** (hardware-qualification) covers RB-34, requirement REQ-34. Metric: time of the per-scan and per-minute alert evaluation. Pass rule: <= 0.22 s. Condition: measured in the compute qualification run (PAR-197 + PAR-198). Method: test.
+  - nominal: evaluate a scan and a minute tick with 199 assigned channels => <= 0.02 s and <= 0.2 s
+  - error: 199 prior-duty readings of 1,440 bins in one minute => <= 0.2 s (worst minute)
+  - vectors: about 5,194 operations per scan and 17,045 per minute (RB-34)
+  - fails if: the history read for the prior duty repeated every minute for every channel
+- **TST-081** (hardware-qualification) covers RB-37, requirement REQ-57. Metric: overflow and dropped-frame events with 8 web clients at the refresh rates. Pass rule: <= 0 count. Condition: 1 h with 8 clients asking the 24 h map every 60 s and the spectrum, status and alerts every 6 s; web unit capped at one core. Method: test.
+  - nominal: 8 clients => events 0; web process at most 100 % of one core
+  - error: 80 clients => 503 to some; events 0
+  - vectors: answers of 5.73 MB (28,656 bins); load 0.00094 Gop/s estimated
+  - fails if: the web unit sharing priority with the acquisition
+- **TST-082** (hardware-qualification) covers RB-39, requirement REQ-67. Metric: response time of the 24 h power map under 8 clients. Pass rule: <= 2 s. Condition: measured in the compute qualification run. Method: test.
+  - nominal: 24 h map, 28,656 bins => <= 2 s (PAR-218)
+  - error: answer exceeding 2 s => 504 and the worker freed (E-WEB-007)
+  - vectors: estimate 0.078 s at an assumed 0.1 Gop/s; the measured effective rate replaces the assumption
+  - fails if: an answer built by scanning all 744 h of bins
+- **TST-083** (hardware-qualification) covers RB-43, requirement REQ-48. Metric: processor use of the supervisor. Pass rule: <= 25 %. Condition: 72 h, supervisor quota PAR-301 = 25 % of one core. Method: test.
+  - nominal: supervise 5 units for 72 h => use far below 25 %; watchdog fed every 5 s
+  - error: supervisor starved by a busy unit => hardware watchdog resets the node (E-SUP-007) and the event is logged
+  - vectors: about 250 operations per second (RB-43)
+  - fails if: a supervisor loop that blocks on the log write and misses the watchdog feed
+- **TST-084** (hardware-qualification) covers RB-47, requirement REQ-57. Metric: processor use of the whole node averaged over each 5 minutes of a 72 h run. Pass rule: <= 70 %. Condition: deployed rate 10 Msps, all units, 8 web clients, plus overflow and dropped-frame counts 0. Method: test.
+  - nominal: 72 h run => every 5-minute average <= 70 %
+  - error: raise the load with a second estimator copy => use above 70 % flags the remedy ladder; overflow counts still read
+  - vectors: estimate 0.833 Gop/s x 4 cycles = 3.33 of 9.6 Gcycles/s = 34.7 % (assumed 4 cycles per operation)
+  - fails if: a real cost per operation above the assumed 4 cycles
+- **TST-085** (hardware-qualification) covers RB-48, requirement REQ-66. Metric: air temperature inside the enclosure and processor temperature at 40 degC ambient. Pass rule: <= 60 degC. Condition: full load in a chamber at 40 degC for at least 6 h after settling; processor below 80 degC, no throttling, no overflow. Method: test.
+  - nominal: chamber at 40 degC, full load => inside air <= 60 degC (expected about 45 degC), processor < 80 degC
+  - error: cooler fan stopped => thermal conditions flagged at 70 and 80 degC (E-RES-002, E-RES-003); test fails
+  - vectors: rise = 25 W / 4.8 W/K = 5.2 degC estimated; the measured conductance replaces the estimate
+  - fails if: enclosure conductance below the 1.25 W/K needed
+- **TST-086** (hardware-qualification) covers RB-49, requirement REQ-72. Metric: supply power of the board, the SDR and the fan. Pass rule: <= 20 W. Condition: full load and start-up, measured at the 5 V output of the supply. Method: test.
+  - nominal: full load for 1 h => <= 20 W (4 A at 5 V)
+  - error: SDR antenna port power enabled at 50 mA, start-up peak => <= 20 W also at the peak
+  - vectors: P = V x I from a power meter on the supply output; the antenna port adds 3.3 V x 0.05 A = 0.165 W
+  - fails if: a start-up peak that trips the supply or under-voltages the board
+- **TST-087** (hardware-qualification) covers RB-51, requirement REQ-01. Metric: duration of the processing chain of one scan. Pass rule: <= 6 s. Condition: over 72 h on the board with all units running. Method: test.
+  - nominal: chain from scan start to the report write => maximum <= 6 s; nominal about 3.5 s
+  - error: chain longer than 7 s => scan_late flag (E-ACQ-005); the remedy ladder applies
+  - vectors: stage times per scan from the logs: captures 1.8335, estimator <= 2.5, detector <= 0.2, record builder <= 0.15, others <= 0.3
+  - fails if: stages that do not overlap and a chain above the period (tight row RB-51)
+- **TST-088** (hardware-qualification) covers RB-08, requirement REQ-24. Metric: strongest channel level at the SDR antenna port. Pass rule: <= -5 dBm. Condition: deployed antenna and cable at the site before the 72 h run. Method: test.
+  - nominal: measure the strongest channel with the calibrated node => level at or below -5 dBm minus the margin the front-end allows
+  - error: level above -5 dBm => the antenna is attenuated or moved: the SDR input limit of -5 dBm would be exceeded (damage above)
+  - vectors: level = field level + antenna gain 2 dBi - cable loss up to 1.8 dB
+  - fails if: a strong local station damaging or clipping the input
+- **TST-089** (hardware-qualification) covers OP-06, requirement REQ-04. Metric: detection of an SNR 0 dB carrier without an external low-noise amplifier. Pass rule: >= 95 %. Condition: 20 occupied observations at SNR 0 dB from 10 channels with the receiver noise figure and ADC quantization noise at the deployed gains. Method: test.
+  - nominal: carrier at noise + 3.01 dB => 19 of 20 detected
+  - error: noise floor within 6 dB of the ADC quantization floor => noise reference flagged unreliable (uncertain_noise_unreliable) and the channels Uncertain, not false Free
+  - vectors: excess 3.01 dB over a noise reference with uncertainty 0.503 dB: detection 99.87 % expected
+  - fails if: a quantization-noise floor that the detector takes as a clean noise reference
+- **TST-090** (hardware-qualification) covers OP-07, requirement REQ-50. Metric: channel-mapping error plus source frequency uncertainty at 40 degC. Pass rule: <= 5 kHz. Condition: frequency correction measured at 25 degC and at 40 degC with the reference tone at 100 MHz. Method: test.
+  - nominal: correction at 25 degC and 40 degC => drift between them within the 2 kHz crystal term at 100 MHz (20 ppm)
+  - error: correction above 20 ppm at 40 degC => state out_of_limit and the calibration invalid
+  - vectors: error = 1.2207 + 0.2441 + crystal term (up to 2.0 kHz) + 0.1 kHz source = 3.56 kHz
+  - fails if: a crystal that drifts beyond the tolerance over temperature
+- **TST-091** (hardware-qualification) covers OP-09, requirement REQ-04. Metric: detection and false alarm of a weak channel beside a strong one. Pass rule: >= 95 %. Condition: carrier on channel k and a carrier 20 dB stronger on channel k+1 (overlap of 64 of 105 bins). Method: test.
+  - nominal: isolated carrier SNR 0 dB => detected (own-carrier ratio >= 0 dB)
+  - error: vacant channel beside the strong carrier => not Occupied: Uncertain (uncertain_adjacent_leakage)
+  - vectors: R_k = 10 log10(inner 7 points / flank 12 points) >= PAR-121 = 0 dB
+  - fails if: leakage of the neighbour read as the own carrier
+- **TST-092** (hardware-qualification) covers OP-13, requirement REQ-55. Metric: gain step sizes and range of the baseband stage. Pass rule: >= 1 count. Condition: measure the gain of the deployed configuration (0, 16, 16 dB) with the calibration source at several levels. Method: test.
+  - nominal: sweep with the calibration source => gains within the documented values; dynamic range recorded (AC-55)
+  - error: a gain step different from the setting => the calibration record carries the measured value; a mismatch with the setting makes the configuration undeployable
+  - vectors: levels -100 to -20 dBm in 5 dB steps (PAR-77 to PAR-80)
+  - fails if: an assumed gain used when the real step differs
+- **TST-093** (hardware-qualification) covers OP-12, requirement REQ-65. Metric: water and dust ingress at the cable entries and mounting parts. Pass rule: <= 0 count. Condition: assembled enclosure with the cable entries and mast adapter actually used. Method: test.
+  - nominal: IP65 jet and dust test of the assembly => no ingress
+  - error: entry without a gland => ingress observed; the entry must be fitted
+  - vectors: as AC-65: jet 6.3 mm nozzle 12.5 l/min at 3 m
+  - fails if: parts without a read datasheet value leaving an opening
+- **TST-094** (hardware-qualification) covers OP-05, requirement REQ-53. Metric: cost of one complete node with dated prices. Pass rule: <= 3200 USD. Condition: price of every item taken from a dated source at the purchase date. Method: analysis.
+  - nominal: dated price list => total <= 3,200 USD
+  - error: an undated price => the total is unverified
+  - vectors: sum of price x quantity with source date
+  - fails if: undated listings used for the cost check
+- **TST-095** (hardware-qualification) covers OP-08, requirement REQ-65. Metric: the meaning of the IP65 class (IEC 60529) used by the test. Pass rule: >= 1 count. Condition: snapshot of the IP65 definition (dust-tight, water jets) attached to the test record. Method: inspection.
+  - nominal: definition attached => the test of AC-65 uses it
+  - error: definition missing => the test is not accepted
+  - vectors: IP6X dust-tight; IPX5 water jet of 12.5 l/min at 3 m
+  - fails if: a test written against an unverified reading of IP65
+
+### Procedure tests
+- **TST-096** (procedure) requirement REQ-10. Metric: offsets table, dynamic range and expanded uncertainty of an establishment. Pass rule: <= 2.5 dB. Condition: expanded uncertainty of the calibrated channel power at most PAR-95 and the acceptance criteria of PRC-05 step 9 met. Method: test. Procedure: PRC-05.
+  - nominal: establish with a traceable source of 0.5 dB (k = 2) at 24 points => uncertainty 1.28 dB <= 2.5 dB; record written with sha256
+  - error: source uncertainty 0.8 dB => refused (E-CAL-004); no record
+  - edge: interpolation residual 0.5 dB and 0.51 dB => 0.5 accepted; 0.51 fails the criteria (E-CAL-003)
+  - vectors: expanded = sqrt(0.5^2 + 0.3^2 + 0.1^2 + 0.015^2 + 0.5^2 + 1.0^2 + 0.2^2) = sqrt(1.6402) = 1.281 dB
+  - fails if: a component of the budget missing from the root sum of squares
+- **TST-097** (procedure) requirement REQ-19. Metric: largest difference of a verification against the tolerance. Pass rule: <= 1.0 dB. Condition: 12 points (6 channels x 2 levels), tolerance PAR-128 plus measurement uncertainty 0.59 dB (k = 2). Method: test. Procedure: PRC-09.
+  - nominal: all 12 differences within 1.0 dB => result pass; verified_until set; state valid
+  - error: one difference 1.7 dB => fail: above 1.0 + 0.59 (E-VER-002), state invalid
+  - edge: one difference 1.4 dB => inconclusive (above 1.0 and not above 1.59): repeat once (E-VER-003)
+  - vectors: pass if |d| <= 1.0; fail if |d| > 1.0 + 0.59 = 1.59; between is inconclusive
+  - fails if: inconclusive treated as pass
+- **TST-098** (procedure) requirement REQ-51. Metric: agreement of the power points between two sites. Pass rule: >= 83.3 %. Condition: 10 of 12 points with En <= 1 and none above 6 dB; both screening criteria and the report criterion pass. Method: test. Procedure: PRC-25.
+  - nominal: 12 points: 11 agree => pass (91.7 %)
+  - error: a record with independence flags false (E-REP-002) => inconclusive, verification repeated
+  - edge: 10 agree, then 9 agree; one point at 6.0 dB and at 6.01 dB => 10 passes, 9 fails; 6.0 dB passes the hard limit and 6.01 dB fails it
+  - vectors: En(i) = |D_A - D_B| / 1.993 dB for default uncertainties
+  - fails if: hard limit applied as 6 dB per site instead of between sites
+- **TST-099** (procedure) requirement REQ-48. Metric: time from the failure of a process to its first complete scan after the restart. Pass rule: <= 72 s. Condition: kill the measure process; kill store_alert, report and web in turn. Method: test. Procedure: PRC-22.
+  - nominal: kill the measure process => first complete scan <= 72 s, counted outage 54 s
+  - error: five kills in 10 minutes => restart_loop shown; waits 5, 10, 20, 40, 60 s (E-SUP-003)
+  - edge: three reboots ordered within 24 h, then a fourth request after a reboot => no fourth reboot: the count is restored from the supervisor log
+  - vectors: waits 5 x 2^(k-1) capped at 60 s; loop at the fifth restart in 600 s; reboot after 1,800 s in the loop
+  - fails if: the reboot count kept only in memory
+- **TST-100** (procedure) requirement REQ-73. Metric: time from a power return to the first complete scan and state of the interrupted run. Pass rule: <= 300 s. Condition: power removed during a run and restored. Method: test. Procedure: PRC-21.
+  - nominal: cut and restore the power => first complete scan <= 300 s; unclean_boot true
+  - error: swap area active at start (E-HIS-004) => only report and web start; node_state not_measuring with the reason
+  - edge: first start with no earlier file => not an unclean boot
+  - vectors: marker supervisor/clean-stop absent means unclean; the previous run is closed with the end time of progress.json
+  - fails if: the interrupted run left open or the start waiting for time synchronisation
+- **TST-101** (procedure) requirement REQ-49. Metric: share of time points counted available. Pass rule: >= 95 %. Condition: synthetic reports of a 30-day window. Method: analysis. Procedure: PRC-28.
+  - nominal: report with 3 outages of 72 s => share 99.99 %
+  - error: report missing for one day => those 14,400 points unavailable
+  - edge: 21,600 unavailable points and 21,601 => exactly 95.000 % passes; 21,601 fails
+  - vectors: 432,000 points every 6 s; an outage of D s counts D - 18 s
+  - fails if: outages counted in full from the failure
+
+### Unit tests (worked checks of the modules and the limits)
+- **TST-102** (unit) covers SPEC-06, requirement REQ-74. Metric: configuration file size rejected above the limit. Pass rule: <= 1048576 bytes. Condition: worked check of SPEC-06. Method: test.
+  - nominal: configuration of 79,600 bytes (199 stations) plus 4 KiB => accepted
+  - error: file of 1,048,577 bytes => rejected (E-CFG-004)
+  - edge: 1,048,576 bytes => accepted
+  - vectors: 199 x 400 + 4,096 = 83,696 bytes; about 13 times below the limit
+  - fails if: limit applied in KB instead of bytes
+- **TST-103** (unit) covers SPEC-07, requirement REQ-28. Metric: clock offset limit for the synced state. Pass rule: <= 50 ms. Condition: worked check of SPEC-07. Method: test.
+  - nominal: estimated offset 20 ms, sync age 100 s => sync_state synced
+  - error: offset 51 ms => unsynced (E-TIME-001)
+  - edge: offset 50 ms and sync age 3,600 s => synced; 3,601 s unsynced
+  - vectors: stamp resolution 1 us; PAR-04 50 ms; PAR-05 3,600 s
+  - fails if: offset compared in seconds
+- **TST-104** (unit) covers SPEC-08, requirement REQ-02. Metric: channels of each step. Pass rule: = 199 count. Condition: worked check of SPEC-08. Method: test.
+  - nominal: steps with centres 90.25, 97.75, 105.25 MHz => channels 1 to 60, 61 to 135, 136 to 199: 60 + 75 + 64 = 199
+  - error: retune fails on step 2 (E-ACQ-003) => 75 channels flagged Uncertain; 199 records still produced
+  - edge: channels 60/61 and 135/136 => each assigned to exactly one step
+  - vectors: frame = 131,072 samples at 10 Msps = 13.1072 ms; dwell 39 frames = 0.5112 s; 3 x 0.5112 + 3 x 0.1 = 1.8336 s
+  - fails if: a channel measured in two steps or none
+- **TST-105** (unit) covers SPEC-09, requirement REQ-69. Metric: integration bandwidth. Pass rule: >= 256 kHz. Condition: worked check of SPEC-09. Method: test.
+  - nominal: FFT 4,096 at 10 Msps => bin spacing 2,441.40625 Hz; 105 bins = 256.347 kHz
+  - error: a channel power zero (E-EST-002) => channel flagged invalid, not released
+  - edge: 104 bins => 253.9 kHz fails
+  - vectors: 10,000,000 / 4,096 = 2,441.40625 Hz; 105 x 2,441.40625 = 256,347 Hz; segments 2,495
+  - fails if: Hann ENBW used as width
+- **TST-106** (unit) covers SPEC-10, requirement REQ-11. Metric: expanded uncertainty of the default channel. Pass rule: <= 2.5 dB. Condition: worked check of SPEC-10. Method: test.
+  - nominal: budget of 7 components => 1.281 dB, written as 1.28
+  - error: DC-adjacent channel 22 => 1.37 dB
+  - edge: interpolation residual 0.5 dB => component present in the sum
+  - vectors: sqrt(0.25 + 0.09 + 0.01 + 0.000225 + 0.25 + 1.0 + 0.04) = sqrt(1.640225) = 1.2807 dB
+  - fails if: half-width reported as a full width
+- **TST-107** (unit) covers SPEC-11, requirement REQ-19. Metric: duration of one verification. Pass rule: <= 39 min. Condition: worked check of SPEC-11. Method: test.
+  - nominal: 6 channels x 2 levels => 12 measurements; 10 + 12 x 2 + 5 = 39 min
+  - error: one inconclusive repeat => 78 min, the range maximum
+  - edge: interval 345,600 s and 3,456,000 s => accepted; one below or above rejected (E-VER-006)
+  - vectors: downtime at the 4-day interval over 30 days: ceil(30 / 4) = 8 x 39 = 312 min
+  - fails if: repeat counted twice
+- **TST-108** (unit) covers SPEC-12, requirement REQ-05. Metric: expected false-alarm probability. Pass rule: <= 5 %. Condition: worked check of SPEC-12. Method: test.
+  - nominal: vacant channel, noise reference error N(0, 0.503 dB), threshold 1.5 dB => Q(1.5 / 0.503) = Q(2.98) = 0.14 %
+  - error: noise reference unreliable (E-DET-001) => channels Uncertain, none Occupied
+  - edge: excess 1.5 dB and 1.49 dB => 1.5 Occupied; 1.49 not Occupied (hysteresis 0.5 dB)
+  - vectors: thresholds 1.5 / 1.0 dB, hysteresis 0.5 dB, release margin 10 dB
+  - fails if: hysteresis applied on the wrong side
+- **TST-109** (unit) covers SPEC-13, requirement REQ-15. Metric: comparison results. Pass rule: = 4 count. Condition: worked check of SPEC-13. Method: test.
+  - nominal: Occupied + assigned; Free + unassigned => consistent for both
+  - error: reference missing (E-CMP-001) => indeterminate for all 199
+  - edge: Uncertain on an assigned channel => indeterminate
+  - vectors: Occupied + unassigned = unassigned-occupied; Free + assigned = assigned-free
+  - fails if: Uncertain mapped to assigned-free
+- **TST-110** (unit) covers SPEC-14, requirement REQ-27. Metric: size of one scan message. Pass rule: <= 208896 bytes. Condition: worked check of SPEC-14. Method: test.
+  - nominal: header 4,096 + 199 x 1,024 + health 1,024 => 208,896 bytes
+  - error: record above 1,024 bytes (E-REC-003) => free texts shortened to 256 bytes
+  - edge: a text of 256 and of 257 bytes => 256 kept; 257 shortened
+  - vectors: 4,096 + 203,776 + 1,024 = 208,896
+  - fails if: a record of 199 channels dropped silently when one is oversize
+- **TST-111** (unit) covers SPEC-15, requirement REQ-62. Metric: report volume per day. Pass rule: <= 599.04 MB. Condition: worked check of SPEC-15. Method: test.
+  - nominal: 14,400 scans x (199 x 200 + 1,800) bytes => 599.04 MB
+  - error: write fails (E-RPT-001) => 3 retries at 1 s, then up to 10 scans pending
+  - edge: free space exactly 12.8 GB => rotation of the oldest closed segment (E-RPT-002)
+  - vectors: 41,600 B x 14,400 = 599,040,000 B; segment of 600 scans = 24.96 MB
+  - fails if: flush every segment instead of every scan
+- **TST-112** (unit) covers SPEC-16, requirement REQ-31. Metric: history memory. Pass rule: <= 512 MB. Condition: worked check of SPEC-16. Method: test.
+  - nominal: 44,640 bins x 199 x 24 B + 446,400 x 28 B + 0.22 MB => 225.9 MB
+  - error: allocation above the cap (E-HIS-001) => window halved down to 48 h
+  - edge: UTC stamp moves back by 2 bins (E-HIS-002) => history cleared and restarted
+  - vectors: 213,200,640 + 12,499,200 + 218,724 = 225,918,564 B
+  - fails if: raw records kept for 744 h
+- **TST-113** (unit) covers SPEC-17, requirement REQ-35. Metric: credit for 2 declared hours. Pass rule: = 7200 s. Condition: worked check of SPEC-17. Method: test.
+  - nominal: 1,200 assigned-free scans x 6 s => 7,200 s = 2 h
+  - error: reference lost (E-ALR-005) => rules frozen, nothing cleared
+  - edge: a bin with 3 and with 2 Occupied scans => 3 ends the run, 2 does not
+  - vectors: credit = 6 s x n_assigned_free; unexpected occupancy raised at the 3rd consecutive scan
+  - fails if: Uncertain scans credited
+- **TST-114** (unit) covers SPEC-18, requirement REQ-41. Metric: bins of the 24 h map. Pass rule: <= 40000 count. Condition: worked check of SPEC-18. Method: test.
+  - nominal: 24 h at 600 s x 199 channels => 28,656 bins
+  - error: method DELETE (E-WEB-001) => 405 and nothing changed
+  - edge: 11 stations selected => 400 (E-WEB-003)
+  - vectors: 144 x 199 = 28,656; 300 s would give 57,312, refused
+  - fails if: a finer bin that exceeds the cap
+- **TST-115** (unit) covers SPEC-19, requirement REQ-48. Metric: restart wait of the fifth restart. Pass rule: <= 60 s. Condition: worked check of SPEC-19. Method: test.
+  - nominal: restarts k = 1 to 5 => waits 5, 10, 20, 40, 60 s
+  - error: invalid message three times in a row (E-SUP-005) => producer restarted
+  - edge: a process that ran 600 s => wait back to 5 s
+  - vectors: min(5 x 2^(k-1), 60)
+  - fails if: cap not applied
+- **TST-116** (unit) covers SPEC-20, requirement REQ-51. Metric: combined uncertainty of a point. Pass rule: <= 1.99 dB. Condition: worked check of SPEC-20. Method: test.
+  - nominal: W = sqrt(1.28^2 + 0.59^2) => 1.409 dB per site; combined 1.993 dB
+  - error: reference uncertainty 0.8 dB (E-REP-003) => comparison refused
+  - edge: delta 1.99 dB and 2.00 dB => 1.99 agrees; 2.00 does not (En 1.0035)
+  - vectors: sqrt(2 x 1.9865) = 1.993
+  - fails if: k = 1 and k = 2 values mixed
+- **TST-117** (unit) covers SPEC-21, requirement REQ-57. Metric: estimator backlog against the ring buffer. Pass rule: <= 0.8389 s. Condition: worked check of SPEC-21. Method: test.
+  - nominal: 2.5 / 3 - 0.5112 => 0.3221 s (38.4 %)
+  - error: stall of 0.6 s on top => 0.9221 s: overflow (E-ACQ-002)
+  - edge: stall of 0.5168 s => exactly at the limit
+  - vectors: ring buffer 64 x 13.1072 ms = 0.8389 s; chain 4.9835 s of 6 s
+  - fails if: backlog computed over the whole scan instead of one capture
+- **TST-118** (unit) covers SPEC-22, requirement REQ-66. Metric: rise of the internal air. Pass rule: <= 20 degC. Condition: worked check of SPEC-22. Method: test.
+  - nominal: 25 W / 4.8 W/K => 5.2 degC
+  - error: processor 70 degC (E-RES-002) => condition thermal, node keeps measuring
+  - edge: processor 65 degC after 70 => condition cleared
+  - vectors: allowed rise 60 - 40 = 20 degC; need 25 / 20 = 1.25 W/K; memory sum 1,737.9 MB
+  - fails if: warning threshold without hysteresis
+- **TST-119** (unit) covers SPEC-23, requirement REQ-48. Metric: unavailable time points. Pass rule: <= 21600 count. Condition: worked check of SPEC-23. Method: test.
+  - nominal: allowed 5 % of 432,000 => 21,600 points = 36 h
+  - error: reboot not restoring its count => fourth reboot in 24 h refused
+  - edge: gap of 18 s and 19 s => 18 s no point; 19 s one point
+  - vectors: planned 312 + 118 + 155 = 585 min of 2,160
+  - fails if: availability counted from the failure instant
+- **TST-153** (unit) covers SPEC-08, requirement LIM-06. Metric: LNA gain setting accepted by the acquisition. Pass rule: <= 40 dB. Condition: gain settings of the deployed configuration and of the configuration check. Method: test.
+  - nominal: LNA gain 16 dB (PAR-43) => accepted
+  - error: LNA gain 48 dB => configuration refused; the node does not start measuring with it
+  - edge: LNA gain 40 dB and 41 dB => 40 accepted; 41 refused
+  - vectors: steps of 8 dB from 0 to 40 dB (STM-236): 0, 8, 16, 24, 32, 40
+  - fails if: a setting above the SDR limit sent to the device
+- **TST-154** (unit) covers SPEC-08, requirement LIM-07. Metric: RF amplifier gain setting accepted by the acquisition. Pass rule: <= 14 dB. Condition: gain settings of the deployed configuration and of the configuration check. Method: test.
+  - nominal: RF amplifier 0 dB (PAR-42, amplifier off) => accepted
+  - error: RF amplifier 20 dB => configuration refused
+  - edge: 14 dB and 15 dB => 14 accepted; 15 refused
+  - vectors: amplifier states 0 and 14 dB (fixed step, STM-236)
+  - fails if: the amplifier switched on at a value other than the two the device has
+- **TST-155** (unit) covers SPEC-09, requirement LIM-08. Metric: integration width against the necessary bandwidth of a stereophonic emission. Pass rule: >= 256 kHz. Condition: estimator configuration (FFT 4,096 at 10 Msps, 105 bins). Method: test.
+  - nominal: 105 bins of 2,441.40625 Hz => 256.347 kHz covers the 256 kHz emission
+  - error: 104 bins => 253.9 kHz: estimator configuration refused
+  - edge: a stereo carrier of 256 kHz centred in the window => all of its power inside the integration width
+  - vectors: width = 105 x 2,441.40625 Hz = 256,347 Hz
+  - fails if: an integration width narrower than the emission, losing power at the band edges
+- **TST-156** (unit) covers SPEC-12, requirement LIM-09. Metric: slow variation of a received signal over a day that the detector must tolerate. Pass rule: <= 10 dB. Condition: a fixed carrier whose level varies by +/- 10 dB over 24 h on a channel, noise reference unchanged. Method: test.
+  - nominal: carrier 10 dB above the noise at the start, varying slowly to 0 dB and back to 20 dB => state decided at each scan on the current excess; duty cycle counts scans; no state forced by the trend
+  - error: the carrier fades to 1.2 dB above the noise => Uncertain between the thresholds (uncertain_between_thresholds), never Free
+  - edge: variation of exactly 10 dB and of 12 dB => both handled by the same per-scan rule; the noise reference does not follow the signal
+  - vectors: excess(t) = 10 + 10 sin(2 pi t / 86,400 s) dB; thresholds 1.5 and 1.0 dB
+  - fails if: a noise reference that follows the signal fading and hides a weak carrier
+
+### Integration tests (one per schema boundary)
+- **TST-120** (integration) covers SCH-01, requirement REQ-28. Metric: conforming and non-conforming record of SCH-01 time_status. Pass rule: = 1 count. Condition: boundary CMP-18 to CMP-12, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-01 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field utc_us removed => rejected by the consumer with the code E-TIME-001; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-01 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-01 with utc_us missing or out of range
+- **TST-121** (integration) covers SCH-02, requirement REQ-52. Metric: conforming and non-conforming record of SCH-02 site_config. Pass rule: = 1 count. Condition: boundary CMP-17 to CMP-07, schema version 1.1. Method: test.
+  - nominal: a record with every required field of SCH-02 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field schema_version removed => rejected by the consumer with the code E-CFG-002; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-02 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-02 with schema_version missing or out of range
+- **TST-122** (integration) covers SCH-03, requirement REQ-16. Metric: conforming and non-conforming record of SCH-03 station_assignment_reference. Pass rule: = 1 count. Condition: boundary SPEC-06 to CMP-11, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-03 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field schema_version removed => rejected by the consumer with the code E-CFG-003; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-03 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-03 with schema_version missing or out of range
+- **TST-123** (integration) covers SCH-04, requirement REQ-52. Metric: conforming and non-conforming record of SCH-04 config_status. Pass rule: = 1 count. Condition: boundary CMP-17 to CMP-12, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-04 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field config_state removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-04 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-04 with config_state missing or out of range
+- **TST-124** (integration) covers SCH-05, requirement REQ-22. Metric: conforming and non-conforming record of SCH-05 capture_block. Pass rule: = 1 count. Condition: boundary CMP-07 to CMP-08, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-05 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field scan_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-05 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-05 with scan_id missing or out of range
+- **TST-125** (integration) covers SCH-06, requirement REQ-25. Metric: conforming and non-conforming record of SCH-06 acquisition_counters. Pass rule: = 1 count. Condition: boundary CMP-07 to CMP-12, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-06 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field scan_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-06 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-06 with scan_id missing or out of range
+- **TST-126** (integration) covers SCH-07, requirement REQ-09. Metric: conforming and non-conforming record of SCH-07 channel_power_scan. Pass rule: = 1 count. Condition: boundary CMP-08 to CMP-09, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-07 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field scan_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-07 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-07 with scan_id missing or out of range
+- **TST-127** (integration) covers SCH-08, requirement REQ-42. Metric: conforming and non-conforming record of SCH-08 spectrum_snapshot. Pass rule: = 1 count. Condition: boundary CMP-08 to CMP-09, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-08 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field scan_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-08 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-08 with scan_id missing or out of range
+- **TST-128** (integration) covers SCH-09, requirement REQ-56. Metric: conforming and non-conforming record of SCH-09 estimator_control. Pass rule: = 1 count. Condition: boundary CMP-09 to CMP-08, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-09 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field frequency_correction_ppm removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-09 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-09 with frequency_correction_ppm missing or out of range
+- **TST-129** (integration) covers SCH-10, requirement REQ-17. Metric: conforming and non-conforming record of SCH-10 calibration_record. Pass rule: = 1 count. Condition: boundary CMP-09 to CMP-12, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-10 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field record_id removed => rejected by the consumer with the code E-CAL-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-10 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-10 with record_id missing or out of range
+- **TST-130** (integration) covers SCH-11, requirement REQ-09. Metric: conforming and non-conforming record of SCH-11 calibrated_channel_power. Pass rule: = 1 count. Condition: boundary CMP-09 to CMP-10, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-11 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field scan_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-11 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-11 with scan_id missing or out of range
+- **TST-131** (integration) covers SCH-12, requirement REQ-42. Metric: conforming and non-conforming record of SCH-12 calibrated_spectrum. Pass rule: = 1 count. Condition: boundary CMP-09 to CMP-12, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-12 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field scan_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-12 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-12 with scan_id missing or out of range
+- **TST-132** (integration) covers SCH-13, requirement REQ-03. Metric: conforming and non-conforming record of SCH-13 occupancy_scan. Pass rule: = 1 count. Condition: boundary CMP-10 to CMP-11, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-13 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field scan_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-13 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-13 with scan_id missing or out of range
+- **TST-133** (integration) covers SCH-14, requirement REQ-08. Metric: conforming and non-conforming record of SCH-14 duty_cycle_report. Pass rule: = 1 count. Condition: boundary CMP-10 to CMP-11, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-14 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field interval_start_utc_us removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-14 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-14 with interval_start_utc_us missing or out of range
+- **TST-134** (integration) covers SCH-15, requirement REQ-19. Metric: conforming and non-conforming record of SCH-15 validation_record. Pass rule: = 1 count. Condition: boundary CMP-09 to CMP-12, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-15 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field validation_id removed => rejected by the consumer with the code E-VER-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-15 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-15 with validation_id missing or out of range
+- **TST-135** (integration) covers SCH-16, requirement REQ-19. Metric: conforming and non-conforming record of SCH-16 calibration_validity. Pass rule: = 1 count. Condition: boundary CMP-09 to CMP-15, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-16 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field record_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-16 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-16 with record_id missing or out of range
+- **TST-136** (integration) covers SCH-17, requirement REQ-15. Metric: conforming and non-conforming record of SCH-17 assignment_comparison_scan. Pass rule: = 1 count. Condition: boundary CMP-11 to CMP-12, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-17 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field scan_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-17 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-17 with scan_id missing or out of range
+- **TST-137** (integration) covers SCH-18, requirement REQ-23. Metric: conforming and non-conforming record of SCH-18 scan_header. Pass rule: = 1 count. Condition: boundary CMP-12 to CMP-13, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-18 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field schema_version removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-18 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-18 with schema_version missing or out of range
+- **TST-138** (integration) covers SCH-19, requirement REQ-11. Metric: conforming and non-conforming record of SCH-19 channel_record. Pass rule: = 1 count. Condition: boundary CMP-12 to CMP-13, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-19 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field scan_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-19 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-19 with scan_id missing or out of range
+- **TST-139** (integration) covers SCH-20, requirement REQ-27. Metric: conforming and non-conforming record of SCH-20 health_record. Pass rule: = 1 count. Condition: boundary CMP-12 to CMP-15, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-20 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field scan_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-20 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-20 with scan_id missing or out of range
+- **TST-140** (integration) covers SCH-21, requirement REQ-41. Metric: conforming and non-conforming record of SCH-21 history_bins_response. Pass rule: = 1 count. Condition: boundary CMP-13 to CMP-16, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-21 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field history_start_utc_us removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-21 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-21 with history_start_utc_us missing or out of range
+- **TST-141** (integration) covers SCH-22, requirement REQ-39. Metric: conforming and non-conforming record of SCH-22 history_series_response. Pass rule: = 1 count. Condition: boundary CMP-13 to CMP-15, schema version 1.1. Method: test.
+  - nominal: a record with every required field of SCH-22 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field history_start_utc_us removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-22 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-22 with history_start_utc_us missing or out of range
+- **TST-142** (integration) covers SCH-23, requirement REQ-62. Metric: conforming and non-conforming record of SCH-23 report_header. Pass rule: = 1 count. Condition: boundary CMP-14 to CMP-16, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-23 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field run_id removed => rejected by the consumer with the code E-RPT-004; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-23 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-23 with run_id missing or out of range
+- **TST-143** (integration) covers SCH-24, requirement REQ-62. Metric: conforming and non-conforming record of SCH-24 report_lines. Pass rule: = 1 count. Condition: boundary CMP-14 to CMP-16, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-24 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field S line removed => rejected by the consumer with the code E-RPT-004; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-24 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-24 with S line missing or out of range
+- **TST-144** (integration) covers SCH-25, requirement REQ-62. Metric: conforming and non-conforming record of SCH-25 report_listing. Pass rule: = 1 count. Condition: boundary CMP-14 to CMP-16, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-25 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field runs[].run_id removed => rejected by the consumer with the code E-WEB-006; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-25 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-25 with runs[].run_id missing or out of range
+- **TST-145** (integration) covers SCH-26, requirement REQ-73. Metric: conforming and non-conforming record of SCH-26 storage_status. Pass rule: = 1 count. Condition: boundary CMP-14 to CMP-15, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-26 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field report_state removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-26 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-26 with report_state missing or out of range
+- **TST-146** (integration) covers SCH-27, requirement REQ-33. Metric: conforming and non-conforming record of SCH-27 alert_event. Pass rule: = 1 count. Condition: boundary CMP-15 to CMP-16, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-27 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field alert_id removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-27 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-27 with alert_id missing or out of range
+- **TST-147** (integration) covers SCH-28, requirement REQ-34. Metric: conforming and non-conforming record of SCH-28 alert_status_response. Pass rule: = 1 count. Condition: boundary CMP-15 to CMP-16, schema version 1.1. Method: test.
+  - nominal: a record with every required field of SCH-28 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field sensor removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-28 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-28 with sensor missing or out of range
+- **TST-148** (integration) covers SCH-29, requirement REQ-32. Metric: conforming and non-conforming record of SCH-29 web_view_data. Pass rule: = 1 count. Condition: boundary CMP-16 to CMP-16, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-29 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field evidence_label removed => rejected by the consumer with the code E-WEB-006; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-29 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-29 with evidence_label missing or out of range
+- **TST-149** (integration) covers SCH-30, requirement REQ-41. Metric: conforming and non-conforming record of SCH-30 web_request. Pass rule: = 1 count. Condition: boundary CMP-16 to CMP-16, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-30 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field method removed => rejected by the consumer with the code E-WEB-003; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-30 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-30 with method missing or out of range
+- **TST-150** (integration) covers SCH-31, requirement REQ-37. Metric: conforming and non-conforming record of SCH-31 supervisor_status. Pass rule: = 1 count. Condition: boundary CMP-19 to CMP-16, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-31 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field liveness_seq removed => rejected by the consumer with the code E-SUP-005; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-31 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-31 with liveness_seq missing or out of range
+- **TST-151** (integration) covers SCH-32, requirement REQ-48. Metric: conforming and non-conforming record of SCH-32 supervisor_log_line. Pass rule: = 1 count. Condition: boundary CMP-19 to SPEC-24, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-32 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field utc_us removed => rejected by the consumer with the code E-SUP-008; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-32 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-32 with utc_us missing or out of range
+- **TST-152** (integration) covers SCH-33, requirement REQ-51. Metric: conforming and non-conforming record of SCH-33 cross_site_comparison. Pass rule: = 1 count. Condition: boundary SPEC-20 to SPEC-24, schema version 1.0. Method: test.
+  - nominal: a record with every required field of SCH-33 inside its range => accepted by the consumer unchanged
+  - error: the same record with the required field comparison_id removed => rejected by the consumer with the code E-REP-001; no partial record is used
+  - edge: a field at the end of its stated range, and one just outside it => the first accepted, the second rejected with the same code
+  - vectors: record built from the field table of SCH-33 with values at the range ends
+  - fails if: a consumer that accepts a record of SCH-33 with comparison_id missing or out of range
+
+## 4. Parameters
+none: a test module owns no parameter; every threshold is copied from a criterion, a budget row or a cited limit.
+
+## 5. Hardware and resource fit
+none: the tests consume no resource of the node by themselves; the measurements they define use the node as deployed, with the durations listed in section 3 and the budget rows named in each qualification test.
+
+## 6. Behaviour on errors
+none: the tests add no error code; the error case of each test uses the code and response of the owning module.
+
+## 7. Verification hooks
+- Traceability: every one of the 70 requirements and limits with disposition `specify` has at least one test (acceptance, qualification, procedure, unit or integration); the 74 criteria have exactly one acceptance test each. The 13 requirements and limits with disposition `hardware` are met by the hardware cards and are covered through the criteria that test them (AC-53, AC-54, AC-63 to AC-66, AC-71, AC-72).
+- Shared tests: AC-31 and AC-57 are also checked inside the compute and thermal qualification runs; AC-37 and AC-39 use the same synthetic histories as the module vectors; AC-51 is executed by PRC-24 and PRC-25.
+- The tests that need hardware or long runs are listed with their duration; those that need only synthetic records (AC-34 to AC-40, AC-14, AC-15, the procedure and integration tests) need no hardware.
+
+## 8. Worked check
+- Count: acceptance 74 + hardware-qualification 21 + procedure 6 + unit 18 + limit unit tests 4 + integration 33 = 156 tests (TST-001 to TST-156).
+- Identity: a machine comparison of each acceptance test against its criterion in the Ctx 01 baseline (metric, operator, unit, condition, method, numeric threshold) gave no difference; one acceptance test per criterion: 74 criteria, 74 tests, no criterion with 0 or 2.
+- Coverage: 70 requirements and limits with disposition `specify` against the set of requirements named by the tests: 0 uncovered (LIM-06 to LIM-09 were uncovered at first and received TST-153 to TST-156).
+- Arithmetic examples of the vectors: AC-04 needs 19 of 20 detections (95 %) and the expected 99.87 % gives P(19 or 20) = 99.97 %; AC-05 allows 3 false alarms in 60 (5 %); AC-25 overflow when 0.3221 s of backlog plus the stall exceeds 0.8389 s, i.e. a stall above 0.5168 s; AC-48 at most 21,600 of 432,000 points unavailable; AC-51 En limit 1.993 dB.
+
+## 9. Decisions, provisional values and questions
+- Criteria whose method is inspection, demonstration or analysis have an acceptance test of that method with its three cases (the cases describe what is inspected or shown); none is converted to a test of another method.
+- The threshold of AC-73 is read as in candidate C-33 (a result is produced when its write has completed); the test case at the cut shows both sides.
+- Open points: OP-02 and OP-04 are covered by TST-084 and TST-085 of the qualification list (compute and thermal) and stay unverified until measured; OP-03, OP-06, OP-07, OP-09, OP-12, OP-13, OP-05 and OP-08 have their own test; OP-10 and OP-11 are closed by design and tested through AC-67, PRC-22, PRC-21 and PRC-28.
+- No new candidate question: the pass rules are the criteria themselves and the numbers of the modules.
+
+## 10. Digest (read by dependants)
+- Published parameters: none.
+- Published schemas: none; test items TST-001 to TST-156 (74 acceptance, 21 hardware-qualification, 6 procedure, 22 unit, 33 integration).
+- Constraints the dependants must respect: the coverage check of 03.5 compares the criteria and the unverified rows with these tests in both directions; the V2 document lists the qualification tests with their thresholds and states that no result is claimed; any later change of a parameter that a test cites changes that test in the same round.

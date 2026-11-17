@@ -12,10 +12,12 @@ The method's own catalog lives beside this skill: `pipeline-layout/guardrails.md
 results/ctx00/  state.json, events.jsonl, intake.md, sources/SRC-nn.md, problem-definition.md,
                 problem-baseline.json, problem-baseline.sha256, CONTEXT-ctx00.md
 results/ctx01/  record.json, state.json, events.jsonl, rounds/O<n>/…,
-                requirements-baseline.json, requirements-baseline.sha256, CONTEXT-ctx01.md
+                requirements-baseline.json, requirements-baseline.sha256,
+                requirements-baseline.md (reading copy), CONTEXT-ctx01.md
 results/ctx02/  state.json, events.jsonl, questions.json, items.json, sources/SRC-02-nn.md,
                 substages/, validations/, architecture-baseline.json,
-                architecture-baseline.sha256, final-design.md, CONTEXT-ctx02.md
+                architecture-baseline.sha256, architecture-baseline.md (reading copy),
+                final-design.md, CONTEXT-ctx02.md
 results/ctx03/  state.json, STATUS.md, events.jsonl, questions.json, items.json, spec-register.json,
                 sources/SRC-03-nn.md, substages/, specs/SPEC-nn.md, validations/,
                 build-package-baseline.json, build-package-baseline.sha256,
@@ -24,6 +26,26 @@ results/ctx03/  state.json, STATUS.md, events.jsonl, questions.json, items.json,
 
 Ctx03 is the skill `compile-build-package-v2`. The older `compile-build-package/` folder
 (code-driven, "decides nothing") is superseded and is not used by the pipeline.
+
+## Status and approval fields by stage
+
+Completed approval uses stage-specific codes; they are not interchangeable.
+Field names are data identifiers and keep their schema spelling (for example
+`cita`, `sembrado`, `etapa_responsable`); artifact prose is in English.
+
+| Stage | Baseline `status` | Approval fields in the baseline | Execution `state.json` | `CONTEXT` `Status` |
+|---|---|---|---|---|
+| Ctx00 | `frozen` | `approved.{by,at,decision}`, `decision` = `APROBAR` | `approved` | `frozen` or `not_approved` |
+| Ctx01 | `frozen` | flat `decision` = `APROBAR`, `signer`, `date` | `decision` field (no `status`) | `frozen` |
+| Ctx02 | `approved` | flat `decision` = `APROBAR`, `signer`, `date` | `approved` | `approved`, `stopped` or `returned_upstream` |
+| Ctx03 | `approved` | flat `decision` = `APROBAR`, `signer`, `date` | `approved` | `approved`, `stopped` or `returned_upstream` |
+
+Baseline shapes: Ctx00 `references/baseline-schema.md`; Ctx01 and Ctx02 the
+`requirements-baseline.json` / `architecture-baseline.json` sections of their
+`references/records.md`; Ctx03 `build-package-baseline.json` in its `records.md`.
+Every stage after Ctx00 re-verifies the Ctx00 link too:
+`sha256sum -c results/ctx00/problem-baseline.sha256`, its `document.sha256` against
+`results/ctx00/problem-definition.md`, and Ctx01 `upstream_baseline_hash` against it.
 
 ## Mapping (old → new)
 

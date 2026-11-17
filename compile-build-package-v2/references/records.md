@@ -56,7 +56,7 @@ Top-level keys: `stage` (`Ctx03`), `specs` (`SPEC` entries of `item-schema.md`),
 | Field | Meaning |
 |---|---|
 | `stage`, `status`, `phase` | `Ctx03`; stage status and phase from `item-schema.md` |
-| `inputs` | `{ctx02_baseline_sha256, ctx01_baseline_sha256, ctx00_doc_sha256}` admitted at 03.1 |
+| `inputs` | `{ctx02_baseline_sha256, ctx01_baseline_sha256, ctx00_baseline_sha256, ctx00_doc_sha256}` admitted at 03.1 |
 | `criteria_sha256` | map `substage -> sha256` of each criteria file, saved before comparing |
 | `validation` | current validation, `V1` or `V2` |
 | `V1`, `V2` | each `{presentation, feedbacks_used, question_runs_used, decision}`; `decision` is `pending` or a human decision |
@@ -108,7 +108,7 @@ event exists for it.
 ## build-package-baseline.json
 
 Top-level keys: `stage` (`Ctx03`), `status` (`approved`), `decision`, `signer`,
-`date`, `inputs` (the three input hashes), `items` (the `items.json` items),
+`date`, `inputs` (the four input hashes of `state.json`), `items` (the `items.json` items),
 `lists` (`dispositions`, `open_points`, `tbd_closure`, `dfr`, `budget`,
 `beyond_mvp`), `register` (the `spec-register.json` content), `manifest` (list
 `{path, sha256}` of every file under `results/ctx03/specs/`, `results/ctx03/sources/`

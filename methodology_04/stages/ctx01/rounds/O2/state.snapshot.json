@@ -1,0 +1,28 @@
+{
+ "stage": "Ctx01",
+ "upstream_baseline_hash": "752a1dc6cba1eec790f2f8955ce394af8a94de1bc74d01dcddf7d78a9faa8f68",
+ "round": 2,
+ "question_runs_used": 2,
+ "decision": "pending",
+ "open_dfr": [
+  "DFR-01",
+  "DFR-02",
+  "DFR-03",
+  "DFR-04",
+  "DFR-05"
+ ],
+ "not_acceptable_until_closure": [
+  "AC-06",
+  "AC-19",
+  "AC-34",
+  "AC-38",
+  "AC-51",
+  "AC-65",
+  "REQ-06",
+  "REQ-19",
+  "REQ-34",
+  "REQ-38",
+  "REQ-51",
+  "REQ-65"
+ ]
+}

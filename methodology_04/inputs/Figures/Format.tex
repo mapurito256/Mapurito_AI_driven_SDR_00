@@ -1,0 +1,28 @@
+% =====================================================================
+% Format.tex - shared preamble (packages, colours, layout)
+% loaded by 00_sdr_sensor_design.tex line 2
+% =====================================================================
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% Colours shared by the TikZ figures (Format_tikz.tex and figure files)
+\definecolor{light-azul}{RGB}{61,107,222}
+\definecolor{light-olive}{RGB}{160,145,84}
+\definecolor{light-red}{RGB}{184,31,61}
+\definecolor{graylight}{RGB}{70,70,70}
+
+% Keep the wide tables inside the text block
+\setlength{\tabcolsep}{4pt}
+
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=light-red,
+  citecolor=light-olive,
+  urlcolor=light-azul
+}

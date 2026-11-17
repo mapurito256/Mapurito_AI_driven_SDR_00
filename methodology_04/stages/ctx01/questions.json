@@ -1,0 +1,90 @@
+{
+ "stage": "Ctx01",
+ "questions": [
+  {
+   "type": "OQ",
+   "id": "OQ-01",
+   "text": "For how long must the node keep its measurement records, and in what form (raw records, downsampled, or both)?",
+   "origen": "absence: no statement of the baseline states a retention period; the input sizes storage with a 7-day raw store only as an example [cite STM-494]",
+   "impacto": "Blocks a requirement on record retention and the storage requirement of the node.",
+   "pruebas": {
+    "negative_evidence": "searched retention, keep, history, downsampling, archive: only STM-494 and STM-569 (design sizing, not a requirement)",
+    "impact": "blocks a retention REQ and its AC",
+    "not_decidable": "needs the ANE need for history; no reading of the source gives it"
+   },
+   "estado": "cerrada",
+   "respuesta": "rounds/O1/response-form.md:5"
+  },
+  {
+   "type": "OQ",
+   "id": "OQ-02",
+   "text": "In which operating conditions must the node run: power supply, ambient temperature range, indoors or outdoors, and expected site access?",
+   "origen": "absence: ENV-01 states continuous field deployment without any condition; the input records only a temperature field in the health record",
+   "impacto": "Blocks the platform limits of the node and the requirements for power, temperature and enclosure.",
+   "pruebas": {
+    "negative_evidence": "searched power, supply, temperature, outdoor, enclosure, weather, rooftop: STM-240 mentions a rooftop site only as a gain example; STM-445 lists temp_c as a health field",
+    "impact": "blocks LIM of subtype plataforma and a robustness REQ",
+    "not_decidable": "values depend on the ANE sites"
+   },
+   "estado": "cerrada",
+   "respuesta": "rounds/O1/response-form.md:6"
+  },
+  {
+   "type": "OQ",
+   "id": "OQ-03",
+   "text": "Who may see the web view and the stored records, and must access be restricted?",
+   "origen": "absence: no statement about access to the web view or to the records; Ctx 00 found no source on personal data",
+   "impacto": "Blocks an access-control requirement and its acceptance criterion.",
+   "pruebas": {
+    "negative_evidence": "searched access, login, authentication, user, permission, confidential: no statement",
+    "impact": "blocks a security REQ",
+    "not_decidable": "a decision of the client"
+   },
+   "estado": "cerrada",
+   "respuesta": "rounds/O1/response-form.md:7"
+  },
+  {
+   "type": "OQ",
+   "id": "OQ-04",
+   "text": "Over which channel bandwidth must the calibrated channel power be integrated: 256 kHz, 302 kHz or 200 kHz, the three values of the necessary bandwidth in the FM Technical Plan?",
+   "origen": "the plan gives necessary bandwidth by emission class [cite SRC-01] and ENV-05 records the three values; the input value of 200 kHz is superseded [cite STM-172]",
+   "impacto": "Blocks the value of the integration bandwidth in REQ-09 and its acceptance criterion AC-09.",
+   "pruebas": {
+    "negative_evidence": "searched channel bandwidth, integration bandwidth, B c in the baseline and in SRC-01: the plan gives the three values by emission class and no reading selects one",
+    "impact": "blocks the bound of REQ-09 and AC-09",
+    "not_decidable": "the choice depends on the emission classes the ANE needs to cover"
+   },
+   "estado": "cerrada",
+   "respuesta": "rounds/O1/response-form.md:8"
+  },
+  {
+   "type": "OQ",
+   "id": "OQ-05",
+   "text": "What must the saved screening report contain, and when is it produced?",
+   "origen": "the answer [cite line rounds/O1/response-form.md:5] says a report is saved and gives its purpose, not its content or its moment",
+   "impacto": "Blocks the bound of REQ-62 and AC-62, and decides whether REQ-29, REQ-30, REQ-59 and the availability check AC-48 can be verified from the saved report.",
+   "pruebas": {
+    "negative_evidence": "searched report, record, log, save, archive in the baseline and the answers: STM-441 and STM-460 say reports identify records as screening evidence, none defines the content",
+    "impact": "blocks REQ-62 and four dependent verifications",
+    "not_decidable": "content depends on what the ANE reviews"
+   },
+   "estado": "cerrada",
+   "respuesta": "rounds/O2/response-form.md:5"
+  },
+  {
+   "type": "OQ",
+   "id": "OQ-06",
+   "text": "What mains supply (voltage and frequency) does the node connect to, and must it restart by itself after a power outage?",
+   "origen": "the answer [cite line rounds/O1/response-form.md:6] says the node is connected to the mains and gives no values nor outage behaviour",
+   "impacto": "Blocks a platform limit for the supply and a restart requirement that the availability requirement REQ-48 depends on.",
+   "pruebas": {
+    "negative_evidence": "searched mains, voltage, UPS, battery, outage, power loss, restart: only STM-500 (watchdog restart) and no supply value",
+    "impact": "blocks a platform LIM and a restart REQ",
+    "not_decidable": "values depend on the ANE sites"
+   },
+   "estado": "cerrada",
+   "respuesta": "rounds/O2/response-form.md:6"
+  }
+ ],
+ "not_asked": []
+}

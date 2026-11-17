@@ -1,0 +1,814 @@
+{
+  "stage": "Ctx03",
+  "questions": [
+    {
+      "id": "Q-03-01",
+      "kind": "decision",
+      "category": "G-HW",
+      "gate": "V1",
+      "state": "closed-forced",
+      "text": "Where does the mains power supply (CMP-03) sit relative to the sealed enclosure (CMP-04)? The only supply read that gives 5.1 V / 5 A on USB-C with Power Delivery is a plug-in wall adapter (SRC-03-02): it cannot be housed in a sealed IP65/IP66 box and still be plugged into the mains. The Ctx 02 integration note of CMP-04 says it houses the power supply.",
+      "search": [
+        "'power supply' in CMP-03 and CMP-04 of Ctx 02: integration notes 'feeds host board' and 'houses host, SDR and power supply'",
+        "IP65 AC-DC 5 V 5 A search in 03.2: no catalogue unit with USB-C PD and an enclosure or IP rating found"
+      ],
+      "impact": "Changes HW-05 and HW-06 (cable entry, thermal load inside the box, DC cable length 1.2 m from the outlet), the thermal row RB-06 and possibly SPEC-05.",
+      "origin": "03.2 (DEC-03-02, cell B-E4 fail)",
+      "options": [
+        {
+          "id": "O1",
+          "text": "Supply outside the enclosure at a dry mains outlet; its 1.2 m DC cable enters the enclosure through a gland (the 5.1 V / 5 A supply stays a catalogue product)",
+          "effect": "0 extra parts; node must stay within 1.2 m of a dry outlet; heat of the supply is outside the box (up to 27 W x (1 - efficiency), efficiency not cited), which lowers RB-06; the Ctx 02 integration note of CMP-04 is not met"
+        },
+        {
+          "id": "O2",
+          "text": "Supply inside the enclosure: you name or accept a catalogue enclosed mains supply with USB-C PD at 5 V / 5 A (none was read in 03.2)",
+          "effect": "1 extra part; price not known; mains cord enters the box; adds up to 27 W x (1 - efficiency) of heat inside the box (RB-06)"
+        },
+        {
+          "id": "O3",
+          "text": "Keep the Ctx 02 note as a requirement and return to Ctx 02 (escalate R2) to change the supply or the enclosure integration",
+          "effect": "0 parts now; Ctx 03 stops; Ctx 02 is reopened"
+        }
+      ],
+      "provisional": {
+        "value": "O1",
+        "used_in": [
+          "SPEC-04",
+          "SPEC-05",
+          "SPEC-22"
+        ]
+      },
+      "forced": true,
+      "answer": "CERRAR_FORZADO by the person (feedback.md line 5). Agent decision by mvp-criteria: O1",
+      "forced_decision": {
+        "chosen": "O1",
+        "procedencia": "propuesto",
+        "criterion_step": "mvp-criteria 1: O2 has no read product that shows REQ-63/REQ-72 and 5 V / 5 A on USB-C; O3 stops the stage without need; O1 meets REQ-63, REQ-72 and the CMP-03 range with a catalogue product. Then 3 (fewest parts: O1 adds none) and 4 (catalogue product)",
+        "consequence": "Ctx 02 integration note of CMP-04 (houses the power supply) is not met; the node must stay within 1.2 m of a dry mains outlet; supply heat is outside the box",
+        "round3_note": "With the supply of round 3 (HW-05 Inventus) the DC cable is 5 ft (1.52 m) instead of 1.2 m and the AC side needs a separate cord set; the forced value O1 (supply outside the enclosure) is unchanged."
+      }
+    },
+    {
+      "id": "Q-03-02",
+      "kind": "decision",
+      "category": "G-PROC",
+      "gate": "V2",
+      "state": "answered",
+      "text": "Which numbers complete the reproducibility rule that you approved in Ctx 02 (DFR-04): how many of the 12 comparison points must agree, and how many vacant observations each site needs?",
+      "options": [
+        {
+          "id": "O1",
+          "text": "Coverage factor k = 2; at least 10 of 12 points with En <= 1 and none above 6 dB; at least 60 vacant observations from 10 channels (the values written in SPEC-20)",
+          "effect": "a good pair of nodes is accepted in 98.5 % of repetitions; a 3 dB bias between sites is accepted with probability below 1e-6; 0 extra cost"
+        },
+        {
+          "id": "O2",
+          "text": "Same, but at least 11 of 12 points",
+          "effect": "a good pair is rejected in 10 % of repetitions; the same bias detection; a repeat may need to be run twice"
+        },
+        {
+          "id": "O3",
+          "text": "Same, but all 12 points",
+          "effect": "a good pair is rejected in 43 % of repetitions; not workable with k = 2"
+        }
+      ],
+      "provisional": {
+        "value": "O1",
+        "used_in": [
+          "SPEC-20",
+          "SPEC-24"
+        ]
+      },
+      "search": [
+        "'agreement' and 'reproducib' in the Ctx 00, 01 and 02 inputs: DEC-23 fixes the three criteria and says steps, sample sizes and the coverage factor go to Ctx 03",
+        "'sample size' and 'coverage factor': no value stated in any input"
+      ],
+      "impact": "decides the pass rule of AC-51 (deferred through DFR-04, which asks that you define and approve the rule)",
+      "origin": "SPEC-20",
+      "answer": "O1 — k = 2; al menos 10 de 12 puntos con En ≤ 1, ninguno con diferencia superior a 6 dB y al menos 60 observaciones vacantes de 10 canales por sitio.",
+      "forced": null,
+      "forced_decision": null,
+      "answer_source": "validations/V2/R1/feedback.md, line of Q-03-02",
+      "chosen": "O1",
+      "modules_to_reenter": [],
+      "note": "answer equals the provisional value O1: the modules that use it need no change"
+    },
+    {
+      "id": "Q-03-03",
+      "kind": "decision",
+      "category": "G-RESOURCE",
+      "gate": "V2",
+      "state": "answered",
+      "text": "How should the web service protect the acquisition without restricting access (REQ-67 against REQ-57)?",
+      "options": [
+        {
+          "id": "O1",
+          "text": "At most 8 requests processed at once, 64 waiting up to 30 s, a busy answer only beyond that, downloads at 20 MB/s in all; nobody refused by who they are",
+          "effect": "acquisition protected (web unit capped at one core); a very large burst may get a busy answer and retry; 197 MB of memory"
+        },
+        {
+          "id": "O2",
+          "text": "No limit on clients or download speed",
+          "effect": "no client ever gets a busy answer; a burst or a large download can take processor and card time and cause receive overflows or a late report write"
+        },
+        {
+          "id": "O3",
+          "text": "At most 2 requests at once and 8 waiting",
+          "effect": "less memory (about 60 MB) and less load; a team of 8 readers waits for each other and sees busy answers sooner"
+        }
+      ],
+      "provisional": {
+        "value": "O1",
+        "used_in": [
+          "SPEC-18",
+          "SPEC-22"
+        ]
+      },
+      "search": [
+        "'simultaneous', 'concurrent', 'users' in the inputs: no number of simultaneous readers is stated",
+        "'not restrict that access by role or by any other means' (REQ-67)"
+      ],
+      "impact": "changes the web limits of RB-36 to RB-38 and the test of AC-57 and AC-67",
+      "origin": "SPEC-18",
+      "answer": "O1 — Hasta 8 solicitudes simultáneas, 64 en espera durante hasta 30 s y 20 MB/s de descarga total; se admite una respuesta de ocupación ante saturación.",
+      "forced": null,
+      "forced_decision": null,
+      "answer_source": "validations/V2/R1/feedback.md, line of Q-03-03",
+      "chosen": "O1",
+      "modules_to_reenter": [],
+      "note": "answer equals the provisional value O1: the modules that use it need no change"
+    },
+    {
+      "id": "Q-03-04",
+      "kind": "decision",
+      "category": "G-PARAM",
+      "gate": "V2",
+      "state": "answered",
+      "text": "Must the sensor-offline alert also fire when the node keeps sending health records but every scan fails (for example the radio is unplugged)?",
+      "options": [
+        {
+          "id": "O1",
+          "text": "Yes: a health record counts only if it reports at least one published record; the alert fires 18 s after the last such record",
+          "effect": "a disconnected radio is reported offline after 18 s; 0 extra parts; reads REQ-37 by its intent"
+        },
+        {
+          "id": "O2",
+          "text": "No: the alert fires only when no health record at all arrives for three scan periods (the literal wording)",
+          "effect": "a disconnected radio sends failed-scan health records and raises no alert; the failure shows only in the records and the node status"
+        }
+      ],
+      "provisional": {
+        "value": "O1",
+        "used_in": [
+          "SPEC-17",
+          "SPEC-19",
+          "SPEC-21"
+        ]
+      },
+      "search": [
+        "'no health record is received for three scan periods' (REQ-37) and 'no health point for 3 scan periods' (STM-466): both say received, neither says what a health record of a failed scan is",
+        "'sensor offline' in the Ctx 00 document: the objective is sensor availability (OBJ-01)"
+      ],
+      "impact": "changes the rule of the alert engine and the test of AC-37",
+      "origin": "SPEC-17",
+      "answer": "O1 — Alertar también cuando los escaneos fallan y no se publican registros, aunque sigan llegando registros de salud; plazo de 18 s desde el último registro válido.",
+      "forced": null,
+      "forced_decision": null,
+      "answer_source": "validations/V2/R1/feedback.md, line of Q-03-04",
+      "chosen": "O1",
+      "modules_to_reenter": [],
+      "note": "answer equals the provisional value O1: the modules that use it need no change"
+    },
+    {
+      "id": "Q-03-05",
+      "kind": "decision",
+      "category": "G-PARAM",
+      "gate": "V2",
+      "state": "answered",
+      "text": "What do the 'on-air hours' of the channel-silent alert mean, given that the station reference holds no broadcast schedule?",
+      "options": [
+        {
+          "id": "O1",
+          "text": "Every hour in which the assigned channel is observed assigned-free counts as an on-air hour (no schedule)",
+          "effect": "no new field; a station that is legitimately off at night is reported after the declared hours of continuous silence; 0 extra cost"
+        },
+        {
+          "id": "O2",
+          "text": "Add a broadcast schedule per station to the reference and count only scheduled hours",
+          "effect": "a new field in the reference file and in SPEC-06, one more test; the person must keep the schedules; fewer false silence alerts for stations that sign off"
+        }
+      ],
+      "provisional": {
+        "value": "O1",
+        "used_in": [
+          "SPEC-17",
+          "SPEC-24"
+        ]
+      },
+      "search": [
+        "'on-air hours' and 'declared number of on-air hours' (REQ-34, DFR-03): no definition of a schedule",
+        "'schedule', 'programación', 'sign-off' in the inputs: none"
+      ],
+      "impact": "changes the silence rule and the test of AC-34",
+      "origin": "SPEC-17",
+      "answer": "O1 — Contar las horas en que el canal asignado se observa libre, sin añadir horarios de emisión. Se aceptan alertas por estaciones que cesan emisiones legítimamente.",
+      "forced": null,
+      "forced_decision": null,
+      "answer_source": "validations/V2/R1/feedback.md, line of Q-03-05",
+      "chosen": "O1",
+      "modules_to_reenter": [],
+      "note": "answer equals the provisional value O1: the modules that use it need no change"
+    },
+    {
+      "id": "Q-03-06",
+      "kind": "decision",
+      "category": "G-PARAM",
+      "gate": "V2",
+      "state": "answered",
+      "text": "What should the node do when the card is full of reports and no old segment may be deleted yet?",
+      "options": [
+        {
+          "id": "O1",
+          "text": "Delete the oldest closed segments beyond 30 days; if none is old enough, stop writing the report and keep monitoring (flagged)",
+          "effect": "monitoring and availability continue; results after that point are not saved until space is freed; 30 days are guaranteed"
+        },
+        {
+          "id": "O2",
+          "text": "Stop monitoring so that no result is produced without being saved",
+          "effect": "every produced result is saved; the node is unavailable until space is freed (counts against the 95 % of REQ-48)"
+        }
+      ],
+      "provisional": {
+        "value": "O1",
+        "used_in": [
+          "SPEC-15"
+        ]
+      },
+      "search": [
+        "'disk full', 'free space', 'card full' in the inputs: none; REQ-73 asks that results be saved as produced and REQ-48 asks for availability",
+        "retention: REQ-48 run of 30 days gives the 30-day target"
+      ],
+      "impact": "changes the storage behaviour (E-RPT-003) and the test of AC-73 and AC-48 in the full-card case",
+      "origin": "SPEC-15",
+      "answer": "O1 — Eliminar primero los segmentos cerrados de más de 30 días; si no es suficiente, detener la escritura del informe y continuar el monitoreo con el estado señalado. Se acepta que los resultados posteriores no se guarden hasta recuperar espacio.",
+      "forced": null,
+      "forced_decision": null,
+      "answer_source": "validations/V2/R1/feedback.md, line of Q-03-06",
+      "chosen": "O1",
+      "modules_to_reenter": [],
+      "note": "answer equals the provisional value O1: the modules that use it need no change"
+    },
+    {
+      "id": "Q-03-07",
+      "kind": "decision",
+      "category": "G-TEST",
+      "gate": "V2",
+      "state": "answered",
+      "text": "How is 'all results produced before an interruption are in the report' (AC-73) read for the scan that is being written at the instant the power is cut?",
+      "options": [
+        {
+          "id": "O1",
+          "text": "A result is produced when its write to the report has completed; the scan being written is not yet produced; at most 1 scan is at risk and a cut falls inside the write 0.83 % of the time",
+          "effect": "0 extra parts; flush after every scan (already in SPEC-15)"
+        },
+        {
+          "id": "O2",
+          "text": "The scan being written must also survive: write a part of each scan earlier or add a battery-backed supply",
+          "effect": "a second write path or one extra part (cost not known); the 3,200 USD of REQ-53 may be at risk"
+        }
+      ],
+      "provisional": {
+        "value": "O1",
+        "used_in": [
+          "SPEC-15",
+          "SPEC-23",
+          "SPEC-24"
+        ]
+      },
+      "search": [
+        "'power removed from the node in the middle of a run' (AC-73) and 'as they are produced' (REQ-73): no statement about the scan in flight",
+        "'UPS', 'battery', 'backup power': none in the inputs"
+      ],
+      "impact": "changes the test of AC-73 and possibly a hardware part",
+      "origin": "SPEC-23",
+      "answer": "O1 — Para AC-73, considerar producido el resultado cuando se completa su escritura en el informe; el escaneo en escritura al interrumpirse no se considera producido.",
+      "forced": null,
+      "forced_decision": null,
+      "answer_source": "validations/V2/R1/feedback.md, line of Q-03-07",
+      "chosen": "O1",
+      "modules_to_reenter": [],
+      "note": "answer equals the provisional value O1: the modules that use it need no change"
+    },
+    {
+      "id": "Q-03-08",
+      "kind": "gap",
+      "category": "G-INPUT",
+      "gate": "V2",
+      "state": "answered",
+      "text": "Which outputs are 'each required output' of REQ-12 (value, uncertainty, limit or its absence, comparison)?",
+      "options": [
+        {
+          "id": "O1",
+          "text": "The calibrated channel power, the occupancy state and the duty cycle (with the limit fields where a limit applies)",
+          "effect": "the report line already carries them; AC-12 is inspected on those three"
+        },
+        {
+          "id": "O2",
+          "text": "Also every health value and every alert",
+          "effect": "more fields in each record and in the alert events; larger reports (about 10 % more volume)"
+        }
+      ],
+      "provisional": {
+        "value": "O1",
+        "used_in": [
+          "SPEC-14",
+          "SPEC-24"
+        ]
+      },
+      "search": [
+        "'required output' (REQ-12) and 'each required output': no list of outputs in any input",
+        "'outputs' in Ctx 00 section 3 (OUT-03 and others): no field-by-field list"
+      ],
+      "impact": "decides the scope of the inspection of AC-12 and the fields of SCH-19",
+      "origin": "SPEC-14",
+      "answer": "O1 — Considerar la potencia calibrada del canal, el estado de ocupación y el ciclo de trabajo, con los campos de límite cuando corresponda.",
+      "forced": null,
+      "forced_decision": null,
+      "answer_source": "validations/V2/R1/feedback.md, line of Q-03-08",
+      "chosen": "O1",
+      "modules_to_reenter": [],
+      "note": "answer equals the provisional value O1: the modules that use it need no change"
+    },
+    {
+      "id": "Q-03-09",
+      "kind": "gap",
+      "category": "G-HW",
+      "gate": "V2",
+      "state": "answered",
+      "text": "Do you have, or will you obtain, the two reference instruments that the calibration needs: a traceable signal source and a separate independent reference, each with an expanded level uncertainty of at most 0.5 dB (k = 2)?",
+      "options": [
+        {
+          "id": "O1",
+          "text": "Yes, both instruments meet 0.5 dB (k = 2) and are traceable; the package asks for exactly that class",
+          "effect": "calibration (PRC-05) and verification (PRC-09) run as written; their cost is outside the 3,200 USD of REQ-53"
+        },
+        {
+          "id": "O2",
+          "text": "Only instruments with a larger uncertainty (say 1.0 dB) are available",
+          "effect": "the total uncertainty rises from 1.28 dB to about 1.6 dB (still below the 2.5 dB limit of PAR-95) but the AC-10 margin shrinks from 1.72 dB to about 1.4 dB, and PAR-87 and PAR-137 must be changed"
+        },
+        {
+          "id": "O3",
+          "text": "No instruments are available",
+          "effect": "the node cannot be calibrated and AC-10, AC-17 and AC-60 cannot be met; the stage cannot close the calibration"
+        }
+      ],
+      "provisional": {
+        "value": "O1",
+        "used_in": [
+          "SPEC-10",
+          "SPEC-11",
+          "SPEC-20"
+        ]
+      },
+      "search": [
+        "'traceable', 'reference instrument', 'calibration source' in the inputs: REQ-17 asks for a traceable reference, REQ-53 excludes calibration references from the cost",
+        "'uncertainty 0.5 dB': appears only in this package"
+      ],
+      "impact": "blocks the calibration and verification parameters PAR-87, PAR-95, PAR-137 and the tests of AC-10, AC-17, AC-60",
+      "origin": "SPEC-10",
+      "answer": "O1 — Se adoptan como requisito una fuente trazable y una referencia independiente, ambas con incertidumbre expandida de nivel ≤ 0,5 dB (k = 2). Se prevé obtener acceso a ellas para calibración y verificación; su disponibilidad efectiva aún debe confirmarse y su costo queda fuera de los 3.200 USD del nodo.",
+      "forced": null,
+      "forced_decision": null,
+      "answer_source": "validations/V2/R1/feedback.md, line of Q-03-09",
+      "chosen": "O1",
+      "modules_to_reenter": [],
+      "note": "answer equals the provisional value O1: the modules that use it need no change"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C-01",
+      "mode": "input",
+      "text": "What uncertainty class do the traceable calibration reference and the independent verification reference have (REQ-17, REQ-20, REQ-10)?",
+      "search": [
+        "'signal generator', 'power meter' in Ctx00, Ctx01, Ctx02: no hit",
+        "'traceab' in Ctx00: only STM-135 and STM-156 (no instrument)"
+      ],
+      "result": "discarded",
+      "code": "derivable",
+      "evidence": "The package states the minimum the reference must have (a requirement on the instrument, propuesto, written in SPEC-10 and SPEC-11 with the REQ-10 error budget); which instrument the owner uses is a purchase outside REQ-53 ('not counting calibration references')."
+    },
+    {
+      "id": "C-02",
+      "mode": "input",
+      "text": "Format of the site station-assignment reference (REQ-16)",
+      "search": [
+        "'station assignment' and 'assignment reference' in Ctx00 ENV-04 and Ctx01 REQ-15/16: content named, format not"
+      ],
+      "result": "discarded",
+      "code": "derivable",
+      "evidence": "The agent defines the schema (SCH) of the reference as data; any list the owner has is converted to it. mvp-criteria: minimum that meets REQ-15/16."
+    },
+    {
+      "id": "C-03",
+      "mode": "input",
+      "text": "Declared reporting interval for the duty cycle (REQ-08)",
+      "search": [
+        "'reporting interval' in Ctx01 REQ-08 and AC-08: 'declared', no value"
+      ],
+      "result": "discarded",
+      "code": "derivable",
+      "evidence": "A configuration parameter with a proposed value and range in SPEC-12; no AC threshold depends on its value."
+    },
+    {
+      "id": "C-04",
+      "mode": "input",
+      "text": "Retention of screening reports on disk (REQ-62, REQ-73)",
+      "search": [
+        "'retention', 'retain' in Ctx01: REQ-18 retains calibration records, REQ-62 saves reports, no period"
+      ],
+      "result": "discarded",
+      "code": "derivable",
+      "evidence": "Sized by rate and the free-space floor in SPEC-15 and SPEC-22 (parameter-rules); the owner can change it in configuration."
+    },
+    {
+      "id": "C-05",
+      "mode": "input",
+      "text": "Is a network time source reachable at the site (REQ-28, REQ-71)?",
+      "search": [
+        "'time source', 'network time' in CONTEXT-ctx02 and final-design Q-02-01"
+      ],
+      "result": "discarded",
+      "code": "already-stated",
+      "evidence": "Q-02-01 answered in Ctx 02: 'El nodo debe contar con una red con la que pueda ajustar la fuente de tiempo.' (stages/ctx02/output/final-design.md section 1)."
+    },
+    {
+      "id": "C-06",
+      "mode": "input",
+      "text": "Who performs the periodic verification and where",
+      "search": [
+        "'operator', 'bench' in Ctx00 section 4"
+      ],
+      "result": "discarded",
+      "code": "already-stated",
+      "evidence": "STK-04: the operator performs it 'on the bench or in place' [cite: STM-258] (output/problem-definition.md line 749)."
+    },
+    {
+      "id": "C-07",
+      "mode": "input",
+      "text": "Values of DFR-01 (declared minimum received power), DFR-02 (verification interval) and DFR-03 (silent hours)",
+      "search": [
+        "DFR rows of Ctx01: etapa_responsable implementation, horquilla 'sin cota'"
+      ],
+      "result": "discarded",
+      "code": "no-impact",
+      "evidence": "Their window is implementation; Ctx 03 specifies the configuration field and the check that the window is open. They travel intact (invariant 5)."
+    },
+    {
+      "id": "C-08",
+      "mode": "input",
+      "text": "Is access to the web view without login acceptable on a node reachable from the site network (REQ-67)?",
+      "search": [
+        "'no login', 'restrict' in REQ-67, AC-67, Ctx02 W4"
+      ],
+      "result": "discarded",
+      "code": "already-stated",
+      "evidence": "REQ-67: 'shall not restrict that access by role or by any other means'; person accepted it in Ctx 02 (warning W4 carried, recorded as OP-10)."
+    },
+    {
+      "id": "C-09",
+      "mode": "input",
+      "text": "Antenna type, gain, polarization and mounting",
+      "search": [
+        "CMP-01 closure criterion"
+      ],
+      "result": "discarded",
+      "code": "derivable",
+      "evidence": "Hardware selection by 03.2 criteria; characteristics derive from REQ-02, REQ-64..66 and ENV-05. mvp-criteria."
+    },
+    {
+      "id": "C-10",
+      "mode": "input",
+      "text": "Operating system, runtime and process layout of the board",
+      "search": [
+        "CMP-06 closure criterion: 'operating system and runtime are chosen in Ctx 03'"
+      ],
+      "result": "discarded",
+      "code": "derivable",
+      "evidence": "A design choice with consequences below the type level (Ctx02 notes on SOL-04, SOL-05, SOL-08); taken in SPEC-22 as design-choice DEC propuesto."
+    },
+    {
+      "id": "C-11",
+      "mode": "design",
+      "text": "The board brief says a case should not be covered, while the enclosure is sealed",
+      "result": "discarded",
+      "code": "derivable",
+      "evidence": "A thermal fit question already carried by RB-06 and OP-04 with a qualification test; the agent does not need the person to decide it."
+    },
+    {
+      "id": "C-12",
+      "mode": "design",
+      "text": "Whether to accept single-option hardware cells that stay unverified (antenna, enclosure, cooler, card)",
+      "result": "discarded",
+      "code": "derivable",
+      "evidence": "The matrix shows each unverified cell; the person reacts through AJUSTAR. Not a human-owned trade."
+    },
+    {
+      "id": "C-13",
+      "mode": "design",
+      "text": "Cost check of the node against 3200 USD (REQ-53)",
+      "result": "discarded",
+      "code": "no-impact",
+      "evidence": "Cited prices: HackRF 349.95 USD (SRC-02-05) plus Pi 5 8 GB 175 USD (SRC-03-01) = 524.95 USD of a ceiling of 3200 USD with a 20 % margin (2560 USD); the other parts have no cited price (OP-05)."
+    },
+    {
+      "id": "C-14",
+      "mode": "design",
+      "text": "Antenna A (Sirio discone) or B (R&S HK033): which one to buy",
+      "result": "discarded",
+      "code": "derivable",
+      "evidence": "mvp-criteria step 1: B has more eliminatory cells with a datasheet citation (A-E5 pass, gain and VSWR stated); no price is cited for either, so criterion 6 cannot decide; the agent proposes B."
+    },
+    {
+      "id": "C-15",
+      "mode": "design",
+      "text": "Accept the three decisions that keep a single option with unverified eliminatory cells (supply, cooler, storage)",
+      "result": "discarded",
+      "code": "derivable",
+      "evidence": "A gate FAIL cannot be waived by a question; the document shows G03-3 FAIL and the person chooses AJUSTAR or DETENER."
+    },
+    {
+      "id": "C-16",
+      "mode": "module",
+      "spec": "SPEC-08",
+      "text": "Gain values (rf_amp 0 dB, first stage 16 dB, baseband 16 dB)",
+      "result": "discarded: derivable",
+      "provisional": "0, 16, 16 dB",
+      "evidence": "The best fixed gain depends on the signal levels at the site (ENV-06 strong transmitters) and on gain step sizes not in a snapshot (OP-13); confirmed or changed by the dynamic-range characterization of SPEC-10; the agent proceeds with the cheapest, lowest-risk values.",
+      "discard_evidence": "the agent proposes the lowest-risk gains; confirmed or changed by the dynamic-range test (TST-092, OP-13)"
+    },
+    {
+      "id": "C-17",
+      "mode": "module",
+      "spec": "SPEC-08",
+      "text": "Retune settle 0.1 s and usable band fraction 0.8",
+      "result": "discarded: derivable",
+      "provisional": "0.1 s and 0.8",
+      "evidence": "Neither is in a snapshot; confirmed by the retune transient and band flatness qualification tests.",
+      "discard_evidence": "values confirmed by the retune and band-flatness measurements; no human value is needed"
+    },
+    {
+      "id": "C-18",
+      "mode": "module",
+      "spec": "SPEC-06",
+      "text": "Web form to enter location and record time",
+      "result": "discarded: derivable",
+      "provisional": "configuration by file only",
+      "evidence": "REQ-67 gives access without login; a form would let anyone change the node configuration; kept as a decision for the person at V2.",
+      "discard_evidence": "a web form would need write routes and contradict the read-only service (OP-10, REQ-67); the local command-line program (C-34 text in SPEC-10) is the cheaper option by mvp-criteria"
+    },
+    {
+      "id": "C-19",
+      "mode": "module",
+      "spec": "SPEC-10",
+      "text": "Uncertainty class of the traceable calibration source and of the independent verification reference",
+      "result": "answered (value equals the provisional)",
+      "provisional": "requirement of 0.5 dB (k = 2) for each; the instrument the owner uses is outside REQ-53",
+      "evidence": "The package states a requirement on the instruments, not a purchase; the person confirms the owner has instruments that meet it.",
+      "raised_as": "Q-03-09"
+    },
+    {
+      "id": "C-20",
+      "mode": "module",
+      "spec": "SPEC-10",
+      "text": "Whether a new calibration may run its first verification interval before an independent verification",
+      "result": "survived",
+      "provisional": "yes, the establishment is the first demonstration and SPEC-11 verifies at the declared interval",
+      "evidence": "Trades availability against assurance; owned by the person.",
+      "not_asked": true,
+      "rank": 9,
+      "discard_evidence": "survived the three tests (trades availability against assurance, owned by the person) but ranked 9th; the cap of 8 per run holds, so it is recorded in not_asked and kept as the provisional value of SPEC-10 and SPEC-11"
+    },
+    {
+      "id": "C-21",
+      "mode": "module",
+      "spec": "SPEC-12",
+      "text": "Declared minimum received power per channel (DFR-01)",
+      "result": "discarded: already-stated",
+      "provisional": "not configured: no channel is released Free until the person declares a value",
+      "evidence": "DFR-01 is an implementation value with no bound in Ctx 01; the field and its limits are specified (SPEC-06), the value is the person's.",
+      "discard_evidence": "DFR-01 (Ctx 01): the declared minimum is set in the site configuration at implementation; bounds in SPEC-06"
+    },
+    {
+      "id": "C-22",
+      "mode": "module",
+      "spec": "SPEC-12",
+      "text": "A weak occupied channel beside a much stronger one is reported Uncertain (adjacent leakage rule)",
+      "result": "discarded: derivable",
+      "provisional": "yes",
+      "evidence": "Trades a possible miss in AC-04 against false alarms of vacant channels in AC-05; the acceptance set can avoid channels next to a stronger neighbour.",
+      "discard_evidence": "REQ-07: a channel that cannot be released Free or is not valid is released Uncertain; the rule follows"
+    },
+    {
+      "id": "C-23",
+      "mode": "module",
+      "spec": "SPEC-11",
+      "text": "Verification interval to declare at implementation (DFR-02)",
+      "result": "discarded: already-stated",
+      "provisional": "none declared in the package; bounds 4 to 30 days (PAR-132, PAR-133), margin 1 h to 7 d",
+      "evidence": "DFR-02 window is implementation; the bounds come from the downtime allowance of REQ-48; no gain-drift figure exists in a source.",
+      "discard_evidence": "DFR-02 (Ctx 01): the interval and margin are declared in the calibration record at implementation; bounds in SPEC-11"
+    },
+    {
+      "id": "C-24",
+      "mode": "module",
+      "spec": "SPEC-14",
+      "text": "Reading of \"each required output\" of REQ-12 (value, uncertainty, limit or absence, comparison)",
+      "result": "answered (value equals the provisional)",
+      "provisional": "required outputs: calibrated channel power, occupancy state, duty cycle; the last two carry limit and comparison marked not applicable",
+      "evidence": "REQ-12 does not list the outputs; only the power has a limit (REQ-13, REQ-40); the person may widen or narrow the list.",
+      "raised_as": "Q-03-08"
+    },
+    {
+      "id": "C-25",
+      "mode": "module",
+      "spec": "SPEC-16",
+      "text": "Warm start of the history from the saved screening report after a restart",
+      "result": "discarded: already-stated",
+      "provisional": "no warm start: the history starts empty (accepted warning W5, Q-02-02)",
+      "evidence": "A warm start would read the report back into memory; it respects REQ-31 but needs the report to keep the records; the person decides.",
+      "discard_evidence": "Q-02-02 answered in Ctx 02: history in volatile memory, only the report persisted (warning W5)"
+    },
+    {
+      "id": "C-26",
+      "mode": "module",
+      "spec": "SPEC-15",
+      "text": "What to do when the card is full",
+      "result": "answered (value equals the provisional)",
+      "provisional": "rotate the oldest report segments beyond 30 days, then stop writing the report while monitoring continues",
+      "evidence": "Trades availability of monitoring against completeness of the saved report; owned by the person.",
+      "raised_as": "Q-03-06"
+    },
+    {
+      "id": "C-27",
+      "mode": "module",
+      "spec": "SPEC-15",
+      "text": "Compress closed report segments",
+      "result": "discarded: derivable",
+      "provisional": "no compression (fewest parts)",
+      "evidence": "Compression would cut the volume several times at the cost of CPU and one more part; the card is sized without it.",
+      "discard_evidence": "mvp-criteria: fewest parts"
+    },
+    {
+      "id": "C-28",
+      "mode": "module",
+      "spec": "SPEC-17",
+      "text": "Meaning of the declared 'on-air hours' of the silence alert (DFR-03): the reference holds no on-air schedule",
+      "result": "answered (value equals the provisional)",
+      "provisional": "every hour in which the assigned channel is observed assigned-free counts as an on-air hour (no schedule); the alternative is a per-station schedule in the reference (beyond-MVP)",
+      "evidence": "REQ-34 asks for a declared number of on-air hours; SCH-03 has station and channel only; a schedule would change SPEC-06 and the reference file.",
+      "raised_as": "Q-03-05"
+    },
+    {
+      "id": "C-29",
+      "mode": "module",
+      "spec": "SPEC-17",
+      "text": "Whether health records that report no published records for three scan periods count as 'no health record' for the sensor-offline alert (REQ-37)",
+      "result": "answered (value equals the provisional)",
+      "provisional": "yes: a health point is a health record with records_published of at least 1, so a sensor that fails every scan is reported offline after 18 s; the alternative reads REQ-37 literally and raises the alert only when the node stops sending records",
+      "evidence": "SPEC-14 sends a health record even when the scan fails (ERR-36, ERR-37), so the literal reading would never report a disconnected radio.",
+      "raised_as": "Q-03-04"
+    },
+    {
+      "id": "C-30",
+      "mode": "module",
+      "spec": "SPEC-17",
+      "text": "Whether a received-power limit, once configured, should raise an alert (REQ-40 only forbids it while none is configured)",
+      "result": "discarded: derivable",
+      "provisional": "no alert from power in any case; the comparison with the limit stays in the record and the views; the alert set is the five types of REQ-34 to REQ-39",
+      "evidence": "No REQ asks for a power alert and STM-462 adopts none while the limit is open; adding one is beyond the MVP.",
+      "discard_evidence": "mvp-criteria: no REQ asks for an alert from power; STM-462 adopts none; beyond-MVP"
+    },
+    {
+      "id": "C-31",
+      "mode": "module",
+      "spec": "SPEC-18",
+      "text": "Capacity protection of the web service under REQ-67 (no restriction by any means): how many people may read at the same time",
+      "result": "answered (value equals the provisional)",
+      "provisional": "8 requests processed at once, 64 waiting up to 30 s, a 503 answer only beyond that, downloads limited to 20 MB/s in all; no identity is used to refuse a request; the alternative is no limit, which a burst of clients could turn into a receive overflow on the acquisition",
+      "evidence": "REQ-57 requires acquisition without overflow or dropped frames and REQ-67 forbids restricting access; the limits are on load, not on people; the number of simultaneous readers expected at a site is not stated in any input.",
+      "raised_as": "Q-03-03"
+    },
+    {
+      "id": "C-32",
+      "mode": "module",
+      "spec": "SPEC-20",
+      "text": "Thresholds that complete the approved agreement rule (DFR-04): points that must agree, the sample size of vacant observations and the coverage factor",
+      "result": "answered (value equals the provisional)",
+      "provisional": "k = 2; En <= 1 at 10 of the 12 points of one verification with none above 6 dB; at least 60 vacant observations from at least 10 channels; each site meets 95 % detection and 5 % false alarm on its own acceptance set; both reports complete",
+      "evidence": "DEC-23 fixed the three criteria and approved them; the numbers were left to Ctx 03. With k = 2 a good pair passes the 10-of-12 test in 98.5 % of repetitions and a 3 dB bias between sites in under 1e-6; 11 of 12 would reject 10 % of good pairs.",
+      "raised_as": "Q-03-02"
+    },
+    {
+      "id": "C-33",
+      "mode": "module",
+      "spec": "SPEC-23",
+      "text": "Reading of AC-73 ('share of the results produced before an interruption that are in the saved report', at least 100 %, power removed in the middle of a run): the scan being written at the instant of the cut",
+      "result": "answered (value equals the provisional)",
+      "provisional": "a result counts as produced when its write to the report has completed (flush per scan); the scan being written at the cut is not yet produced, so at most 1 scan is at risk and the share is 100 % of the produced results; a cut falls inside the write 0.83 % of the time",
+      "evidence": "No software can save the scan whose write the cut interrupts; the report is flushed after every scan (PAR-164), the card states power failure protection (HW-08); a stricter reading would make AC-73 unreachable.",
+      "raised_as": "Q-03-07"
+    },
+    {
+      "id": "C-34",
+      "mode": "module",
+      "spec": "SPEC-10",
+      "text": "How the operator runs the calibration, the verification and the configuration edit (no REQ names an interface)",
+      "result": "discarded: derivable",
+      "provisional": "a local command-line program on the node, reading a session file, not reachable from the web service; the alternative is a web form, which would need write routes and contradict the read-only service (OP-10, REQ-67)",
+      "evidence": "The web service accepts only GET and HEAD (PAR-202); the operator steps of PRC-05, PRC-09 and SPEC-06 need an input channel.",
+      "discard_evidence": "a web form would need write routes and contradict the read-only service (OP-10, REQ-67); the local program is the cheaper option by mvp-criteria"
+    },
+    {
+      "id": "C-35",
+      "mode": "module",
+      "spec": "SPEC-22",
+      "text": "Operating system of the node (HW-02 left the system and runtime to Ctx 03)",
+      "result": "discarded: derivable",
+      "provisional": "any 64-bit Arm Linux with systemd, control groups, a memory-backed file system, an NTP client, the watchdog driver and no swap (PAR-334); the vendor 64-bit Raspberry Pi OS Lite is the reference candidate",
+      "evidence": "The package relies on these functions; the vendor system page was not read in this stage, so the product is a candidate and not a declared fact.",
+      "discard_evidence": "standard component as is (mvp-criteria); shown as propuesto in the V2 document"
+    }
+  ],
+  "not_asked": [
+    {
+      "candidate": "C-20",
+      "rank": 9,
+      "text": "Whether a new calibration may run its first verification interval before an independent verification",
+      "provisional": "yes",
+      "evidence": "ranked below the eight raised questions; SPEC-10 and SPEC-11 use the provisional value"
+    }
+  ],
+  "gaps_by_category": {
+    "G-INPUT": "Q-03-08 raised in G-INPUT",
+    "G-HW": "Q-03-01 (V1) and Q-03-09 raised in G-HW",
+    "G-ALGO": "No gap in G-ALGO",
+    "G-PARAM": "Q-03-04, Q-03-05, Q-03-06 raised in G-PARAM",
+    "G-PROC": "Q-03-02 raised in G-PROC",
+    "G-SCHEMA": "No gap in G-SCHEMA",
+    "G-TEST": "Q-03-07 raised in G-TEST",
+    "G-RESOURCE": "Q-03-03 raised in G-RESOURCE",
+    "G-CONFLICT": "No gap in G-CONFLICT"
+  },
+  "runs": [
+    {
+      "mode": "input",
+      "validation": "V1",
+      "presentation": "R1",
+      "independent_pass": "inline",
+      "raised": [],
+      "not_asked": 0,
+      "note": "Counts as the V1 run 1 together with the 03.2 design pass (one presentation, shared cap of 8)."
+    },
+    {
+      "mode": "design",
+      "validation": "V1",
+      "presentation": "R1",
+      "independent_pass": "inline",
+      "raised": [
+        "Q-03-01"
+      ],
+      "not_asked": 0,
+      "note": "Second pass of the same V1 presentation: 1 raised, cap of 8 shared."
+    },
+    {
+      "mode": "design",
+      "validation": "V1",
+      "presentation": "R2",
+      "independent_pass": "inline",
+      "raised": [],
+      "not_asked": 2,
+      "note": "Run 2 of 2 for V1: no new gap; C-14 and C-15 discarded as derivable. Cap of 8 not reached."
+    },
+    {
+      "mode": "design",
+      "validation": "V2",
+      "presentation": "R1",
+      "independent_pass": "inline",
+      "raised": [
+        "Q-03-02",
+        "Q-03-03",
+        "Q-03-04",
+        "Q-03-05",
+        "Q-03-06",
+        "Q-03-07",
+        "Q-03-08",
+        "Q-03-09"
+      ],
+      "not_asked": 1,
+      "note": "03.5 consolidation of the 20 candidates C-16 to C-35 logged by the modules: 8 survived and were raised (Q-03-02 to Q-03-09), 1 survived but ranked 9th (C-20, in not_asked), 11 were discarded with a code; the independent pass ran inline (weaker); the cap of 8 holds"
+    }
+  ]
+}

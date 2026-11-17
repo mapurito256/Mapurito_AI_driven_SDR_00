@@ -1,0 +1,37 @@
+% =====================================================================
+% End2End.tex - end-to-end architecture (fig:arch)
+% =====================================================================
+\begin{figure}[htbp]
+	\centering
+	\resizebox{\textwidth}{!}{%
+		\begin{tikzpicture}[node distance=0.6cm]
+			\node[hw] (ant) {Antenna};
+			\node[hw, right=of ant] (sdr) {HackRF One\\ \scriptsize fixed gains, calibrated};
+			\node[hw, right=of sdr] (dsp) {GNU Radio DSP\\ \scriptsize PSD, channel power};
+			\node[hw, right=of dsp] (wr) {Measurement\\ writer};
+			\node[db, right=of wr] (tsdb) {Time-series DB\\ \scriptsize InfluxDB};
+			\node[hw, right=of tsdb] (dash) {Web dashboard\\ \scriptsize Grafana};
+			\draw[arr] (ant) -- (sdr);
+			\draw[arr] (sdr) -- (dsp);
+			\draw[arr] (dsp) -- (wr);
+			\draw[arr] (wr) -- (tsdb);
+			\draw[arr] (tsdb) -- (dash);
+
+			\node[note, above=0.15cm of dsp.north] {Single sensor node --- Phases 0--5};
+
+			\node[hw, below=1.7cm of ant] (s2) {Sensor 2};
+			\node[right=0.7cm of s2] (dots) {$\cdots$};
+			\node[hw, right=0.7cm of dots] (sn) {Sensor N};
+			\node[sw, right=of sn, text width=3.4cm] (coll) {Central collector\\ \scriptsize MQTT/TLS $\rightarrow$ InfluxDB + Grafana};
+			\draw[arr] (s2) -- (dots) -- (sn) -- (coll);
+			\draw[arr, dashed] (coll.north) -- ++(0,0.55) -| (tsdb.south);
+
+			\node[note, above=0.15cm of s2.north] {Multi-sensor network --- Phase 6};
+		\end{tikzpicture}%
+	}
+	\caption{End-to-end architecture. Top: single-sensor configuration
+	(Phases 0--5). Bottom: multi-sensor extension (Phase 6); distributed
+	sensors publish over MQTT/TLS to a central collector that feeds the
+	shared time-series database and dashboards.}
+	\label{fig:arch}
+\end{figure}

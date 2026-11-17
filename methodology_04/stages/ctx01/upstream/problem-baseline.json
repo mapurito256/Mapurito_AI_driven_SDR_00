@@ -1,0 +1,814 @@
+{
+  "stage": "Ctx00",
+  "status": "frozen",
+  "decision": "approved by the person after feedback round 3 (problem-definition.md, section 10)",
+  "adapter_note": "Derived mechanically from define-problem/output/problem-definition.md by an adapter; closes V2-04 by declared deviation. No content added.",
+  "source_document": "upstream/problem-definition.md",
+  "source_document_sha256": "63f807eebef3c9e19f2b829f72f2df8b9f902010fde65ce5b2968dd1c7e8f89d",
+  "items": [
+    {
+      "type": "OBJ",
+      "id": "OBJ-01",
+      "title": "Monitor FM broadcast services continuously",
+      "text": "Keep FM broadcast services under monitoring without interruption at the monitoring sites, recording per-channel received power and occupancy over time. Basis: \"continuously operating\" ; \"records per-channel received power and occupancy over time\"",
+      "measures": [
+        "SM-01"
+      ]
+    },
+    {
+      "type": "OBJ",
+      "id": "OBJ-02",
+      "title": "Provide calibrated per-channel received power",
+      "text": "Record, for each monitored FM channel, a received-power value that is calibrated against references. Basis: \"per-channel calibrated received power\" ; \"calibration against references\"",
+      "measures": [
+        "SM-02"
+      ]
+    },
+    {
+      "type": "OBJ",
+      "id": "OBJ-03",
+      "title": "Determine per-channel occupancy",
+      "text": "Record, for each monitored FM channel, whether it is occupied, so that occupancy over time can be reviewed. Basis: \"per-channel calibrated received power and occupancy\" ; \"Occupied / Free / Uncertain\"",
+      "measures": [
+        "SM-03a",
+        "SM-03b"
+      ]
+    },
+    {
+      "type": "OBJ",
+      "id": "OBJ-04",
+      "title": "Allow more monitoring nodes to be added easily in the future",
+      "text": "The current system is the design and implementation of one complete monitoring node, with an architecture that allows more nodes to be incorporated easily in the future. Basis of the longer-term aim: \"scalable from one sensor to a network of geographically distributed sensors reporting to a central database\"",
+      "measures": [
+        "SM-04"
+      ]
+    },
+    {
+      "type": "OBJ",
+      "id": "OBJ-05",
+      "title": "Low cost",
+      "text": "\"low-cost\" . The person states that the cost of the complete equipment must stay within a ceiling declared by the person, not counting calibration references or licences",
+      "measures": [
+        "SM-05"
+      ]
+    },
+    {
+      "type": "OBJ",
+      "id": "OBJ-06",
+      "title": "Reproducible",
+      "text": "\"reproducible\" ; \"reproducible validation\" . The person states that the measurement and the screening must be reproducible, and so must the reports the system generates as evidence",
+      "measures": [
+        "SM-06"
+      ]
+    },
+    {
+      "type": "OBJ",
+      "id": "OBJ-07",
+      "title": "Support review by the responsible regulatory personnel",
+      "text": "Provide calibrated measurements, monitoring records, quality indicators, uncertainty information, alerts and other technical evidence so that responsible regulatory personnel can review FM broadcast services, without the system itself establishing compliance. Basis: \"support review by the responsible regulatory personnel\" ; \"technical support to compliance assessment\" . The person describes the system as an early-warning system whose evidence is for the ANE",
+      "measures": [
+        "SM-07"
+      ]
+    },
+    {
+      "type": "SCP",
+      "subtype": "in",
+      "id": "IN-01",
+      "text": "Sensing and logging of FM broadcast occupancy and power",
+      "traces_to": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03"
+      ]
+    },
+    {
+      "type": "SCP",
+      "subtype": "in",
+      "id": "IN-02",
+      "text": "Calibration against references",
+      "traces_to": [
+        "OBJ-02"
+      ]
+    },
+    {
+      "type": "SCP",
+      "subtype": "in",
+      "id": "IN-03",
+      "text": "Web visualization",
+      "traces_to": [
+        "OBJ-07"
+      ]
+    },
+    {
+      "type": "SCP",
+      "subtype": "in",
+      "id": "IN-04",
+      "text": "Node architecture that allows more nodes to be incorporated easily in the future",
+      "traces_to": [
+        "OBJ-04"
+      ]
+    },
+    {
+      "type": "SCP",
+      "subtype": "in",
+      "id": "IN-05",
+      "text": "Provision of calibrated measurements, monitoring records, quality indicators, uncertainty information, alerts and other technical evidence for review",
+      "traces_to": [
+        "OBJ-07"
+      ]
+    },
+    {
+      "type": "SCP",
+      "subtype": "in",
+      "id": "IN-06",
+      "text": "Field validation of the monitoring capability",
+      "traces_to": [
+        "OBJ-02",
+        "OBJ-03"
+      ]
+    },
+    {
+      "type": "SCP",
+      "subtype": "in",
+      "id": "IN-07",
+      "text": "Design and implementation of one complete monitoring node",
+      "traces_to": [
+        "OBJ-01",
+        "OBJ-02",
+        "OBJ-03",
+        "OBJ-05",
+        "OBJ-06",
+        "OBJ-07"
+      ]
+    },
+    {
+      "type": "SCP",
+      "subtype": "out",
+      "id": "OUT-01",
+      "text": "Independently establishing formal regulatory compliance or non-compliance",
+      "reason": "The project is limited to screening and technical support, not to the formal decision"
+    },
+    {
+      "type": "SCP",
+      "subtype": "out",
+      "id": "OUT-02",
+      "text": "The Compliance-Grade / Conditional Compliance-Grade / MQR / MCC qualification framework",
+      "reason": "Not required by the current scope"
+    },
+    {
+      "type": "SCP",
+      "subtype": "out",
+      "id": "OUT-03",
+      "text": "Demodulation and recording of audio content",
+      "reason": "Outside the screening scope"
+    },
+    {
+      "type": "SCP",
+      "subtype": "out",
+      "id": "OUT-04",
+      "text": "Transmitter geolocation",
+      "reason": "Outside the screening scope"
+    },
+    {
+      "type": "SCP",
+      "subtype": "out",
+      "id": "OUT-05",
+      "text": "Real-time regulatory enforcement actions",
+      "reason": "Enforcement is a decision of the responsible personnel, not of the system"
+    },
+    {
+      "type": "SCP",
+      "subtype": "out",
+      "id": "OUT-06",
+      "text": "Carrier-frequency error, field strength, occupied bandwidth, adjacent-channel/out-of-band emission and modulation-related quantities as required measurands",
+      "reason": "Not current required measurands; they could be admitted only by a later controlled revision"
+    },
+    {
+      "type": "SCP",
+      "subtype": "out",
+      "id": "OUT-07",
+      "text": "Inter-node calibration model, cross-node consistency analysis and any aggregation rule beyond attribution to the node",
+      "reason": "Not part of the current baseline"
+    },
+    {
+      "type": "SCP",
+      "subtype": "out",
+      "id": "OUT-08",
+      "text": "Evidence of the rigor that would be needed before a court",
+      "reason": "The system is an early-warning system; its evidence is for the ANE, which decides on professional measurements and on going to court"
+    },
+    {
+      "type": "SCP",
+      "subtype": "out",
+      "id": "OUT-09",
+      "text": "Operating or aggregating more than one node: the central collector, the shared database and the aggregation of several sensors (the multi-sensor extension)",
+      "reason": "The current system is the design and implementation of one node; the architecture only has to allow more nodes later. The material places the central collector in the multi-sensor extension"
+    },
+    {
+      "type": "STK",
+      "id": "STK-01",
+      "text": "Agencia Nacional del Espectro (ANE), Colombia",
+      "stk_type": "user"
+    },
+    {
+      "type": "STK",
+      "id": "STK-02",
+      "text": "ANE personnel responsible for FM broadcast spectrum monitoring",
+      "stk_type": "user"
+    },
+    {
+      "type": "STK",
+      "id": "STK-03",
+      "text": "Responsible regulatory personnel who review the technical evidence",
+      "stk_type": "user"
+    },
+    {
+      "type": "STK",
+      "id": "STK-04",
+      "text": "Operator who performs periodic verification of the calibration",
+      "stk_type": "operator"
+    },
+    {
+      "type": "STK",
+      "id": "STK-05",
+      "text": "ANE as issuer of the regulatory framework",
+      "stk_type": "regulator"
+    },
+    {
+      "type": "STK",
+      "id": "STK-06",
+      "text": "ANE as keeper of the FM channel-assignment record",
+      "stk_type": "data provider"
+    },
+    {
+      "type": "STK",
+      "id": "STK-07",
+      "text": "Licensed FM broadcast stations whose emissions are monitored",
+      "stk_type": "affected (not a user)"
+    },
+    {
+      "type": "STK",
+      "id": "STK-08",
+      "text": "ANE as maintainer of the delivered system (the monitoring node)",
+      "stk_type": "maintainer"
+    },
+    {
+      "type": "ENV",
+      "id": "ENV-01",
+      "env_type": "physical / access",
+      "text": "Continuous field deployment at FM broadcast monitoring sites in Colombia"
+    },
+    {
+      "type": "ENV",
+      "id": "ENV-02",
+      "env_type": "temporal",
+      "text": "The system is expected to run without interruption"
+    },
+    {
+      "type": "ENV",
+      "id": "ENV-03",
+      "env_type": "network",
+      "text": "The current system is one individual node; more nodes may be added in the future. The operational context of the material is an individual node and later \"geographically distributed sensing nodes whose measurements are reported to a central repository\""
+    },
+    {
+      "type": "ENV",
+      "id": "ENV-04",
+      "env_type": "access",
+      "text": "Site-specific reference information is available to the monitoring: the applicable FM station assignments and calibration or reference measurements"
+    },
+    {
+      "type": "ENV",
+      "id": "ENV-05",
+      "env_type": "electromagnetic",
+      "text": "The channel definition that governs the per-channel outputs is the one of the FM Technical Plan. From the plan: the band is 88 MHz to 108 MHz; channel centres run from 88.1 MHz (channel 1) to 107.9 MHz (channel 199), 100 kHz apart; the necessary bandwidth depends on the emission class: 256 kHz for stereophonic signals, 302 kHz for signals with subcarrier, and a maximum of 200 kHz for stations under the Colombia-Ecuador binational agreement. The values \"B c = 200 kHz\" and \"87.5-108MHz\" of the input are superseded (ASM-05)"
+    },
+    {
+      "type": "ENV",
+      "id": "ENV-06",
+      "env_type": "electromagnetic",
+      "text": "Strong FM transmitters near a site can overload the receiving front end, and strong FM signals produce intermodulation products"
+    },
+    {
+      "type": "ENV",
+      "id": "ENV-07",
+      "env_type": "electromagnetic",
+      "text": "Received power from a fixed link varies slowly by about ±10 dB over a day through multipath fading"
+    },
+    {
+      "type": "ENV",
+      "id": "ENV-08",
+      "env_type": "hardware (receiver)",
+      "text": "The receiver of the monitoring nodes is the HackRF One; its use is mandatory"
+    },
+    {
+      "type": "ENV",
+      "id": "ENV-09",
+      "env_type": "hardware (receiver)",
+      "text": "Facts about that receiver stated in the material: 8-bit resolution, uncalibrated digital power, and a stock crystal of roughly ±20 ppm"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-01",
+      "title": "SRC-01 — Resolución ANE 105 de 2020 (compiled text, with Anexo 2 Plan Técnico Nacional de Radiodifusión Sonora en FM adopted by Resolución ANE 463 de 2020)",
+      "snapshot": "upstream/sources/SRC-01.md",
+      "obligations": []
+    },
+    {
+      "id": "SRC-02",
+      "title": "SRC-02 — Resolutions that amend or update the FM Technical Plan (Anexo 2 of Resolución ANE 105 de 2020)",
+      "snapshot": "upstream/sources/SRC-02.md",
+      "obligations": []
+    },
+    {
+      "id": "SRC-03",
+      "title": "SRC-03 — Resolución ANE 773 de 2023 (límites de exposición de las personas a los campos electromagnéticos)",
+      "snapshot": "upstream/sources/SRC-03.md",
+      "obligations": []
+    },
+    {
+      "id": "SRC-04",
+      "title": "SRC-04 — Manual de Gestión Nacional del Espectro Radioeléctrico, Título V — Monitoreo del espectro radioeléctrico, section 3.3.3.4.5",
+      "snapshot": "upstream/sources/SRC-04.md",
+      "obligations": []
+    },
+    {
+      "id": "SRC-05",
+      "title": "SRC-05 — Recommendation ITU-R BS.412-9 (12/98)",
+      "snapshot": "upstream/sources/SRC-05.md",
+      "obligations": []
+    },
+    {
+      "id": "SRC-06",
+      "title": "SRC-06 — Recommendation ITU-R SM.1268-5 (08/19)",
+      "snapshot": "upstream/sources/SRC-06.md",
+      "obligations": []
+    },
+    {
+      "id": "SRC-07",
+      "title": "SRC-07 — 47 CFR § 73.1545 (Carrier frequency departure tolerances)",
+      "snapshot": "upstream/sources/SRC-07.md",
+      "obligations": []
+    },
+    {
+      "id": "SRC-08",
+      "title": "SRC-08 — ISO/IEC 17025:2017",
+      "snapshot": "upstream/sources/SRC-08.md",
+      "obligations": []
+    },
+    {
+      "id": "SRC-09",
+      "title": "SRC-09 — JCGM 100:2008 (GUM)",
+      "snapshot": "upstream/sources/SRC-09.md",
+      "obligations": []
+    },
+    {
+      "id": "SRC-10",
+      "title": "SRC-10 — IEC 62106-1:2018 (Radio data system (RDS) for VHF/FM sound broadcasting, part 1)",
+      "snapshot": "upstream/sources/SRC-10.md",
+      "obligations": []
+    },
+    {
+      "id": "SRC-11",
+      "title": "SRC-11 — HackRF One documentation (Great Scott Gadgets, HackRF project)",
+      "snapshot": "upstream/sources/SRC-11.md",
+      "obligations": []
+    }
+  ],
+  "seeded_requirements": [],
+  "inherited_oq": [
+    {
+      "id": "OQ-01",
+      "estado": "cerrada"
+    },
+    {
+      "id": "OQ-02",
+      "estado": "cerrada"
+    },
+    {
+      "id": "OQ-03",
+      "estado": "cerrada"
+    },
+    {
+      "id": "OQ-04",
+      "estado": "cerrada"
+    },
+    {
+      "id": "OQ-05",
+      "estado": "cerrada"
+    },
+    {
+      "id": "OQ-06",
+      "estado": "cerrada"
+    },
+    {
+      "id": "OQ-07",
+      "estado": "cerrada"
+    },
+    {
+      "id": "OQ-08",
+      "estado": "cerrada"
+    },
+    {
+      "id": "OQ-09",
+      "estado": "cerrada"
+    },
+    {
+      "id": "OQ-10",
+      "estado": "cerrada"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "ASM-01",
+      "text": "The documents zz_Workflow, zV, zX and 00_sdr_sensor_design, which the input names as the owners of lifecycle rules, validity framework, candidate material and definitions (; ), were not part of the input; statements that only point to them are not interpreted here",
+      "mark": "P"
+    },
+    {
+      "id": "ASM-02",
+      "text": "The requirement targets, design decisions, verification procedures and deferred-item register of the input, discarded here as `out of stage`, reach Ctx 01 through the original input document, not through this one",
+      "mark": "P"
+    },
+    {
+      "id": "ASM-03",
+      "text": "The regulatory baseline is the state verified on 2026-11-10; the approved baseline freezes the instruments in force on its approval date ()",
+      "mark": "R"
+    },
+    {
+      "id": "ASM-04",
+      "text": "The operator who performs periodic calibration verification belongs to the ANE personnel who operate the system. The answer says that the ANE maintains the system after delivery; it does not say who the calibration operator is",
+      "mark": "P"
+    },
+    {
+      "id": "ASM-05",
+      "text": "The values the input gives that depend on the channel definition (the 200 kHz channel width and the 87.5-108 MHz band of and , and anything computed from them) are superseded by the answer that adopts the FM Technical Plan",
+      "mark": "D"
+    },
+    {
+      "id": "ASM-06",
+      "text": "The material's multi-node requirements and procedures (scalability verification with at least five sensors and ; the milestone of sensors aggregated centrally ; the multi-sensor scope item ) are outside the current scope",
+      "mark": "D"
+    },
+    {
+      "id": "ASM-07",
+      "text": "Reproducibility is judged by comparing the results of the repeat at another site with the results of the first site, quantity by quantity, in the units of SM-02, SM-03a and SM-03b",
+      "mark": "P"
+    }
+  ],
+  "solution_suggestions": [
+    {
+      "id": "SOL-01",
+      "text": "Software-defined-radio approach to the receiver"
+    },
+    {
+      "id": "SOL-02",
+      "text": "HackRF One as the receiver (declared mandatory: ENV-08), with its gain chain, fixed-gain starting values and source parameters (these remain suggestions)"
+    },
+    {
+      "id": "SOL-03",
+      "text": "Signal chain: antenna, HackRF One, GNU Radio DSP, measurement writer, time-series database, web dashboard"
+    },
+    {
+      "id": "SOL-04",
+      "text": "GNU Radio flowgraph streaming over ZMQ"
+    },
+    {
+      "id": "SOL-05",
+      "text": "A small Python writer service"
+    },
+    {
+      "id": "SOL-06",
+      "text": "InfluxDB 2.x as default time-series store; PostgreSQL/TimescaleDB as alternative"
+    },
+    {
+      "id": "SOL-07",
+      "text": "MQTT/TLS transport to a central collector running InfluxDB and Grafana"
+    },
+    {
+      "id": "SOL-08",
+      "text": "docker-compose deployment per node"
+    },
+    {
+      "id": "SOL-09",
+      "text": "NTP (Chrony); GPS PPS or a shared GPSDO for time alignment"
+    },
+    {
+      "id": "SOL-10",
+      "text": "TCXO, GPSDO or equivalent disciplined frequency reference"
+    },
+    {
+      "id": "SOL-11",
+      "text": "Cyclostationary (spectral correlation) detection as an upgrade path; optional RDS demodulation for station identification"
+    }
+  ],
+  "feedback": [
+    {
+      "id": "FB-1/OQ-01",
+      "type": "content",
+      "text": "Si, es obligatorio"
+    },
+    {
+      "id": "FB-1/OQ-02",
+      "type": "content",
+      "text": "no superar un costo de 3200 dolares en el equipo completo, solo el equipo sin contar referencais de caliracion ni lisencias."
+    },
+    {
+      "id": "FB-1/OQ-03",
+      "type": "content",
+      "text": "La medicion y el cribado, debe ser reproducible , aedmas de los resportes que genere como evidencia"
+    },
+    {
+      "id": "FB-1/OQ-04",
+      "type": "content",
+      "text": "Es un sistema de alerta temprana, no requeiree la evidenecia qriguros aque se necesitaria ante un juzgado, mas bien es evidencia para el cliete (La ANE), La ane con laevidencia determianra si hacer medidas profesionales y ir a n juzgado."
+    },
+    {
+      "id": "FB-1/OQ-05",
+      "type": "content",
+      "text": "Plan tecnico FM"
+    },
+    {
+      "id": "FB-1/OQ-06",
+      "type": "forced",
+      "text": "No importa, fuera de alcance, cerrar pregunta."
+    },
+    {
+      "id": "FB-1/OQ-07",
+      "type": "content",
+      "text": "despuesd eentredado al cliente (La ANE), lo mantendra el cliente"
+    },
+    {
+      "id": "FB-2/OQ-08",
+      "type": "content",
+      "text": "Un solo nodo completo, el alcance del sistema actual debe ser solo el diseño e implementacion de un solo nodo, peor con una arquitectura escalable que permita incorporar mas nodos facilmente en el futuro"
+    },
+    {
+      "id": "FB-2/OQ-09",
+      "type": "content",
+      "text": "Repetirla en otro sitio"
+    },
+    {
+      "id": "FB-3/OQ-10",
+      "type": "content",
+      "text": "que el sofware del sistema permita agergar otro nodo y configurarlo, sin tener que rehacer codigo."
+    },
+    {
+      "id": "FB-3/ASM",
+      "type": "content",
+      "text": "Confirmo todos los ASM-0."
+    }
+  ],
+  "transfer_package": [
+    {
+      "id": "STM-003",
+      "text": "Its current required measurement outputs are per-channel calibrated received power and occupancy; duty cycle, noise-floor estimates, timing information, and related quality indicators are supporting observables.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-006",
+      "text": "Project development follows the controlled engineering lifecycle defined in zz\\_Workflow : project definition, requirements baselining, architecture and design, build and verification specification, prototype construction, and measured verification.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-162",
+      "text": "The current required measurement outputs are defined per FM channel c with centre frequency f c and channel bandwidth B c .",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-165",
+      "text": "and U c , the fraction of Uncertain scans, shall be reported with D c .",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-172",
+      "text": "| Calibrated channel power | P c | dBm | Required output; integrated power over B c = 200 kHz, by the estimator of Phase 2 (Channel power integration) |",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-173",
+      "text": "| Released channel state | s c | enumerated | Required output; Occupied / Free / Uncertain per OCC-002 |",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-179",
+      "text": "Output Package. Each required output is delivered as a package: the value, its uncertainty, the limit that applies or the recorded absence of one, the comparison with that limit, and the record fields that carry them.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-229",
+      "text": "These targets characterize screening/support performance; meeting them does not certify regulatory compliance.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-231",
+      "text": "Requirement identifiers shall match those of the approved Requirements Baseline.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-232",
+      "text": "They are distinct from the R0-R3 change-control connectors of zz\\_Workflow , and the bare form R n shall not be used for requirements.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-235",
+      "text": "| FRQ-001 SCN-001 OCC-001 OCC-002 PWR-001 MAP-001 AVL-001 SCL-001 | Frequency range Full-band scan period Occupancy detection Free-state release guardrail Absolute power accuracy Channel-frequency mapping Uptime Scalability | 87.5-108MHz ≤ 10 s P fa ≤ 5%, P d ≥ 95% at SNR ≥ 0 dB Sensitivity margin ≥ 10dB (Section 4) ± 3 dB (provisional design target, post-calibration) integrity ± 5kHz at 100 MHz (supporting acquisition criterio ≥ 95% over a 30-day run ≥ 5 sensors feeding |",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-243",
+      "text": "The usable dynamic range and compression behavior shall be characterized empirically for the deployed gain configuration.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-246",
+      "text": "For the current occupancy/power baseline, the frequency-reference state and any correction needed to preserve channelfrequency mapping shall be recorded per device.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-252",
+      "text": "The correction shall be established at enough frequencies and gain conditions to demonstrate the required power accuracy over the operating band; using at least five frequencies is a reference implementation, not a universal requirement.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-253",
+      "text": "The calibration record identifier, applicable hardware/firmware configuration, reference plane, reference source, and validity state shall be retained.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-254",
+      "text": "The correction shall be established against a signal source or power meter whose level at the receiver reference plane is traceable to a national or international standard, and its identifier, calibration date, and uncertainty are recorded in the calibration record.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-255",
+      "text": "This calibration reference shall not be the T3 reference used to verify PWR-001 (Phase 2): the two shall be different instruments with independent traceability, and PWR-001 is not verified when they coincide.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-275",
+      "text": "The sample rate is a declared deployment parameter and shall be validated for sustained operation on the actual SDR/host configuration, including acceptable sampleloss and host-buffer-overrun performance.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-277",
+      "text": "The number of captures and their centre frequencies shall be derived from the validated usable span while covering 87.5-108 MHz with the required margin.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-299",
+      "text": "The capture plan shall serve every channel of FRQ-001 in every full-band scan.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-301",
+      "text": "Because the channel allocations are contiguous, any LO frequency inside the band falls within some allocation, so each channel whose allocation contains or abuts an in-band LO must be served by another capture.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-304",
+      "text": "Until they close, ∆ img has its proposed value and W DC the positive value that the capture-plan record declares, which the plan shall declare.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-329",
+      "text": "The default window is Blackman-Harris, matching the reference implementation in zX ; the window, N FFT , M , and f s used for measurement shall be those used to establish the active calibration record.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-332",
+      "text": "The selected combination and resulting full-band scan period shall be verified against SCN-001 on the deployed platform rather than inferred from a nominal sample rate.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-372",
+      "text": "A channel is released as Free only when a signal at the required level would lie at least 10 dB above the verified noise level and above the active detection threshold.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-392",
+      "text": "When T3 is used to verify PWR-001, its applicable amplitude calibration or characterization status, reference plane, and measurement uncertainty over the relevant frequencies and signal levels shall be documented and adequate to determine conformity with the ± 3 dB PWR-001 target.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-393",
+      "text": "An uncharacterized receiver may support qualitative comparison but shall not serve as the reference for PWR-001 acceptance.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-404",
+      "text": "Observation diversity. Consecutive scans of one channel are strongly correlated and shall not be treated as independent evidence.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-405",
+      "text": "Each denominator shall: (i) contain at least 20 observations, the minimum count that resolves empirical rates in 5-percentage-point increments; (ii) draw on at least 10 distinct channels, with no single channel contributing more than 20% of the denominator; and (iii) separate observations of the same channel by at least a declared decorrelation interval τ dec .",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-412",
+      "text": "OCC-001 is verified only when the point estimates satisfy P d ≥ 95% and P fa ≤ 5% under this procedure.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-415",
+      "text": "The released state s c of each annotated observation shall also be recorded, so that the Uncertain fraction per ground-truth class is reported.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-418",
+      "text": "MAP-001 is satisfied when | ε f | + U ref ≤ 5 kHz for every tone.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-422",
+      "text": "PWR-001 is satisfied only when every compared channel meets | ∆ c | ≤ 3 dB - U ∆ ,c .",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-424",
+      "text": "inconclusive, and PWR-001 shall not be declared satisfied while any compared channel is inconclusive.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-425",
+      "text": "The validation record shall identify the T3 reference and its applicable uncertainty.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-435",
+      "text": "Each calibrated channel\\_power record shall retain the gain state used for that measurement and the calibration\\_id of the applicable calibration record.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-436",
+      "text": "That record shall resolve to the retained hardware/firmware applicability, receiver reference plane, and calibration validity information defined in Section 2.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-437",
+      "text": "Historical provenance shall therefore be reconstructable directly from persistent data without relying on temporal proximity to a separate health record.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-438",
+      "text": "Each channel\\_power record shall also retain the inputs of its released state ( detector\\_occupied , gamma\\_dbm , noise\\_floor\\_dbm , release\\_margin\\_db , and validity\\_flags ), so that every released Free state can be re-checked against OCC-002 from persistent data. validity\\_flags uses the canonical flag names of the Admitted-Output Validity Matrix of zV and the reserved name UNRESOLVED\\_CONDITION , validity\\_matrix\\_rev identifies the matrix revision that assigned the two validity states ( none when no matrix was applied), and capture\\_id identifies the home capture of the channel.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-448",
+      "text": "The flowgraph shall stamp every published frame with a monotonically increasing sequence number.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-449",
+      "text": "Because a ZMQ PUB socket discards messages without notice when a subscriber falls behind, the writer shall count sequence gaps as dropped frames.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-450",
+      "text": "A full-band scan during which a receive overflow or a dropped frame occurs shall carry RX\\_OVERFLOW or FRAME\\_DROPPED in validity\\_flags ; its records are retained, are not used in the acceptance statistics, its power values are not released, and its occupancy states are released as Uncertain under OCC-002.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-475",
+      "text": "Their parameters, including the expected-station filter, shall be declared in the validation plan before the run.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-499",
+      "text": "SCN-001 is satisfied when every measured interval is ≤ 10 s and every scan carries a record for every channel of FRQ-001; the benchmark on the deployment hardware verifies that this is sustained, and a shortfall is a failed SCN-001, not a result.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-503",
+      "text": "Every record with state = Free shall show detector\\_occupied = false, an occupancy validity state of VALID or QUALIFIED , release\\_margin\\_db ≥ 10, and gamma\\_dbm ≤ P req ,c .",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-504",
+      "text": "A single violating record fails OCC-002. The number of ground-truth-occupied observations released as Free shall be reported.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-507",
+      "text": "AVL-001 is satisfied when the available time is at least 95% of the window.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-509",
+      "text": "SCL-001 (scalability). At least five sensors concurrently deliver channel\\_power and health records to one central database over a declared verification period.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-510",
+      "text": "SCL001 is satisfied when, for every sensor, the records are attributable by sensor\\_id and the central record count equals the sensor's records\\_published count for the period.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    },
+    {
+      "id": "STM-513",
+      "text": "to a capture whose usable span does not hold its image, a capture with no IRR j , a record without averaging count, no active record, a capture without the verification identifier, a verification at a frequency in two spans, a passing verification at only some of the failing frequencies, and a passing verification offered against the absence of a correction (which must not clear it), and a candidate-pipeline flag by setting it.",
+      "origin": "Ctx 00 out-of-stage or expected-results statement carrying a requirement or target"
+    }
+  ],
+  "hash": "752a1dc6cba1eec790f2f8955ce394af8a94de1bc74d01dcddf7d78a9faa8f68"
+}

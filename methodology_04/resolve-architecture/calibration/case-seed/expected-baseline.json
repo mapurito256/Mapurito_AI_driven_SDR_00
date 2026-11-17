@@ -1,0 +1,599 @@
+{
+  "content_sha256": "41ac4448ea51594474e7e34bae86cf7b1363392798f7cdd999ff101ea9f0b483",
+  "decisions": {
+    "DEC-01": {
+      "robust": true,
+      "survivors": [
+        "ALT-01a",
+        "ALT-01b"
+      ],
+      "winner": "ALT-01a"
+    },
+    "DEC-02": {
+      "robust": true,
+      "survivors": [
+        "ALT-02a"
+      ],
+      "winner": "ALT-02a"
+    },
+    "DEC-03": {
+      "robust": true,
+      "survivors": [
+        "ALT-03a",
+        "ALT-03b"
+      ],
+      "winner": "ALT-03a"
+    },
+    "DEC-04": {
+      "robust": true,
+      "survivors": [
+        "ALT-04a"
+      ],
+      "winner": "ALT-04a"
+    },
+    "DEC-05": {
+      "robust": false,
+      "survivors": [
+        "ALT-05a",
+        "ALT-05b"
+      ],
+      "winner": "ALT-05a"
+    }
+  },
+  "freeze": {
+    "criteria_hash": "f425781b2bad92d5e4ba7ad4eaba78a91e36b09e13dd3eba7566cb1eca8acfb3",
+    "frozen_at": 1000
+  },
+  "frozen_sha256": "5eca8d2d37eb5f4577442500cde43392c51f81220b61b664bae37b202a1a95a5",
+  "implementation_plan": [
+    "CMP-01",
+    "CMP-02",
+    "CMP-03",
+    "CMP-04",
+    "CMP-05"
+  ],
+  "input": {
+    "requirements_baseline_sha256": "9e34f642f50b0163178827629468d54a71d75e3c3762a9be0def6e52b6349b1a"
+  },
+  "items": {
+    "ALT": [
+      {
+        "cita": "SRC-01",
+        "dcl": "DCL-01",
+        "id": "ALT-01a",
+        "maturity": "classical",
+        "origin": "declared",
+        "text": "Averaged periodogram (Welch)"
+      },
+      {
+        "cita": "SRC-01",
+        "dcl": "DCL-01",
+        "id": "ALT-01b",
+        "maturity": "classical",
+        "origin": "declared",
+        "text": "Filter bank"
+      },
+      {
+        "cita": "SRC-02",
+        "dcl": "DCL-02",
+        "id": "ALT-02a",
+        "maturity": "classical",
+        "origin": "declared",
+        "text": "Energy detection (classical baseline)"
+      },
+      {
+        "dcl": "DCL-02",
+        "id": "ALT-02b",
+        "maturity": "emergent",
+        "origin": "proposed",
+        "text": "CNN classifier"
+      },
+      {
+        "cita": "SRC-01",
+        "dcl": "DCL-03",
+        "id": "ALT-03a",
+        "maturity": "classical",
+        "origin": "declared",
+        "text": "PSD frame representation"
+      },
+      {
+        "cita": "SRC-01",
+        "dcl": "DCL-03",
+        "id": "ALT-03b",
+        "maturity": "classical",
+        "origin": "declared",
+        "text": "Raw IQ passthrough"
+      },
+      {
+        "cita": "REQ-05",
+        "dcl": "DCL-04",
+        "id": "ALT-04a",
+        "maturity": "classical",
+        "origin": "declared",
+        "text": "Flag and degrade to Uncertain"
+      },
+      {
+        "cita": "SRC-01",
+        "dcl": "DCL-04",
+        "id": "ALT-04b",
+        "maturity": "classical",
+        "origin": "declared",
+        "text": "Silently drop the sample"
+      },
+      {
+        "cita": "LIM-03",
+        "dcl": "DCL-05",
+        "id": "ALT-05a",
+        "maturity": "classical",
+        "origin": "declared",
+        "text": "All processing on the Raspberry Pi"
+      },
+      {
+        "cita": "LIM-03",
+        "dcl": "DCL-05",
+        "id": "ALT-05b",
+        "maturity": "classical",
+        "origin": "declared",
+        "text": "Split Raspberry Pi + central server"
+      }
+    ],
+    "CMP": [
+      {
+        "assignment": [
+          "REQ-01",
+          "REQ-04"
+        ],
+        "belonging": "system",
+        "cita": "SRC-01",
+        "commercial_reference": "HackRF One",
+        "from_dec": null,
+        "id": "CMP-01",
+        "origin": "declared",
+        "realization": "acquired",
+        "text": "SDR capture front end"
+      },
+      {
+        "assignment": [
+          "REQ-01",
+          "REQ-06"
+        ],
+        "belonging": "system",
+        "cita": "DEC-01",
+        "from_dec": "DEC-01",
+        "id": "CMP-02",
+        "origin": "derived",
+        "realization": "software",
+        "text": "Spectral estimator"
+      },
+      {
+        "assignment": [
+          "REQ-02",
+          "REQ-03",
+          "REQ-06"
+        ],
+        "belonging": "system",
+        "cita": "DEC-02",
+        "from_dec": "DEC-02",
+        "id": "CMP-03",
+        "origin": "derived",
+        "realization": "software",
+        "text": "Occupancy detector"
+      },
+      {
+        "assignment": [
+          "REQ-01",
+          "REQ-04",
+          "REQ-05"
+        ],
+        "belonging": "system",
+        "cita": "DEC-03",
+        "from_dec": "DEC-03",
+        "id": "CMP-04",
+        "origin": "derived",
+        "realization": "software",
+        "text": "Occupancy reporter"
+      },
+      {
+        "assignment": [
+          "REQ-05"
+        ],
+        "belonging": "system",
+        "cita": "DEC-04",
+        "from_dec": "DEC-04",
+        "id": "CMP-05",
+        "origin": "derived",
+        "realization": "software",
+        "text": "Error handler"
+      }
+    ],
+    "CRT": [
+      {
+        "anchored_scale": "0 worst .. 3 best",
+        "cita": "REQ-06",
+        "dcl": "DCL-01",
+        "derives_from": "REQ-06",
+        "id": "CRT-01a",
+        "kind": "weighted",
+        "origin": "derived",
+        "text": "Compute cost",
+        "weight": 0.6
+      },
+      {
+        "anchored_scale": "0 worst .. 3 best",
+        "cita": "REQ-01",
+        "dcl": "DCL-01",
+        "derives_from": "REQ-01",
+        "id": "CRT-01b",
+        "kind": "weighted",
+        "origin": "derived",
+        "text": "Frequency-resolution adequacy",
+        "weight": 0.4
+      },
+      {
+        "cita": "REQ-02",
+        "dcl": "DCL-02",
+        "derives_from": "REQ-02",
+        "id": "CRT-02a",
+        "kind": "eliminatory",
+        "origin": "derived",
+        "text": "Meets probability of detection"
+      },
+      {
+        "cita": "REQ-03",
+        "dcl": "DCL-02",
+        "derives_from": "REQ-03",
+        "id": "CRT-02b",
+        "kind": "eliminatory",
+        "origin": "derived",
+        "text": "Meets probability of false alarm"
+      },
+      {
+        "cita": "REQ-02",
+        "dcl": "DCL-02",
+        "derives_from": "REQ-02",
+        "id": "CRT-02e",
+        "kind": "eliminatory",
+        "origin": "derived",
+        "text": "Dataset feasibility"
+      },
+      {
+        "anchored_scale": "0 worst .. 3 best",
+        "cita": "REQ-06",
+        "dcl": "DCL-02",
+        "derives_from": "REQ-06",
+        "id": "CRT-02c",
+        "kind": "weighted",
+        "origin": "derived",
+        "text": "Compute cost",
+        "weight": 0.5
+      },
+      {
+        "anchored_scale": "0 worst .. 3 best",
+        "cita": "REQ-01",
+        "dcl": "DCL-02",
+        "derives_from": "REQ-01",
+        "id": "CRT-02d",
+        "kind": "weighted",
+        "origin": "derived",
+        "text": "Classification adequacy",
+        "weight": 0.5
+      },
+      {
+        "anchored_scale": "0 worst .. 3 best",
+        "cita": "REQ-01",
+        "dcl": "DCL-03",
+        "derives_from": "REQ-01",
+        "id": "CRT-03a",
+        "kind": "weighted",
+        "origin": "derived",
+        "text": "Fits classification input",
+        "weight": 0.5
+      },
+      {
+        "anchored_scale": "0 worst .. 3 best",
+        "cita": "REQ-06",
+        "dcl": "DCL-03",
+        "derives_from": "REQ-06",
+        "id": "CRT-03b",
+        "kind": "weighted",
+        "origin": "derived",
+        "text": "Bandwidth / throughput cost",
+        "weight": 0.5
+      },
+      {
+        "cita": "REQ-05",
+        "dcl": "DCL-04",
+        "derives_from": "REQ-05",
+        "id": "CRT-04a",
+        "kind": "eliminatory",
+        "origin": "derived",
+        "text": "Reports Uncertain below SNR"
+      },
+      {
+        "anchored_scale": "0 worst .. 3 best",
+        "cita": "REQ-06",
+        "dcl": "DCL-04",
+        "derives_from": "REQ-06",
+        "id": "CRT-04b",
+        "kind": "weighted",
+        "origin": "derived",
+        "text": "Low overhead",
+        "weight": 1.0
+      },
+      {
+        "cita": "REQ-06",
+        "dcl": "DCL-05",
+        "derives_from": "REQ-06",
+        "id": "CRT-05a",
+        "kind": "eliminatory",
+        "origin": "derived",
+        "text": "Scan within time on platform"
+      },
+      {
+        "anchored_scale": "0 worst .. 3 best",
+        "cita": "REQ-06",
+        "dcl": "DCL-05",
+        "derives_from": "REQ-06",
+        "id": "CRT-05b",
+        "kind": "weighted",
+        "origin": "derived",
+        "text": "Latency",
+        "weight": 0.5
+      },
+      {
+        "anchored_scale": "0 worst .. 3 best",
+        "cita": "REQ-01",
+        "dcl": "DCL-05",
+        "derives_from": "REQ-01",
+        "id": "CRT-05c",
+        "kind": "weighted",
+        "origin": "derived",
+        "text": "Operational simplicity",
+        "weight": 0.5
+      }
+    ],
+    "DCL": [
+      {
+        "applicable": true,
+        "critical": true,
+        "id": "DCL-01",
+        "text": "Spectral estimation method"
+      },
+      {
+        "applicable": true,
+        "critical": true,
+        "id": "DCL-02",
+        "text": "Detection / classification method"
+      },
+      {
+        "applicable": true,
+        "critical": true,
+        "id": "DCL-03",
+        "text": "Inter-block data representation"
+      },
+      {
+        "applicable": true,
+        "critical": false,
+        "id": "DCL-04",
+        "text": "Error-handling strategy"
+      },
+      {
+        "applicable": true,
+        "critical": false,
+        "id": "DCL-05",
+        "text": "Compute partition"
+      }
+    ],
+    "DEC": [
+      {
+        "algorithm": true,
+        "chosen": "ALT-01a",
+        "cites": [
+          "REQ-06",
+          "REQ-01"
+        ],
+        "dcl": "DCL-01",
+        "id": "DEC-01",
+        "matrix": {
+          "ALT-01a": {
+            "CRT-01a": 3,
+            "CRT-01b": 3
+          },
+          "ALT-01b": {
+            "CRT-01a": 1,
+            "CRT-01b": 2
+          }
+        },
+        "parameters": [
+          {
+            "name": "fft_size",
+            "unit": "bin",
+            "value": 2048
+          },
+          {
+            "name": "window",
+            "unit": "none",
+            "value": "hann"
+          },
+          {
+            "name": "overlap",
+            "unit": "fraction",
+            "value": 0.5
+          },
+          {
+            "name": "sample_rate",
+            "unit": "Msps",
+            "value": 20
+          }
+        ],
+        "rationale": "Averaged periodogram dominates on compute cost and resolution.",
+        "rationale_cells": [
+          "ALT-01a",
+          "ALT-01b"
+        ],
+        "scored_at": 2000
+      },
+      {
+        "algorithm": true,
+        "chosen": "ALT-02a",
+        "cites": [
+          "REQ-02",
+          "REQ-03"
+        ],
+        "dcl": "DCL-02",
+        "id": "DEC-02",
+        "matrix": {
+          "ALT-02a": {
+            "CRT-02a": 1,
+            "CRT-02b": 1,
+            "CRT-02c": 3,
+            "CRT-02d": 2,
+            "CRT-02e": 1
+          },
+          "ALT-02b": {
+            "CRT-02a": 1,
+            "CRT-02b": 1,
+            "CRT-02c": 1,
+            "CRT-02d": 3,
+            "CRT-02e": 0
+          }
+        },
+        "parameters": [
+          {
+            "name": "detection_window",
+            "unit": "sample",
+            "value": 1024
+          }
+        ],
+        "rationale": "CNN fails the dataset-feasibility eliminatory; the classical energy detector survives and wins.",
+        "rationale_cells": [
+          "ALT-02a",
+          "ALT-02b"
+        ],
+        "scored_at": 2000
+      },
+      {
+        "chosen": "ALT-03a",
+        "cites": [
+          "REQ-01"
+        ],
+        "dcl": "DCL-03",
+        "id": "DEC-03",
+        "matrix": {
+          "ALT-03a": {
+            "CRT-03a": 3,
+            "CRT-03b": 3
+          },
+          "ALT-03b": {
+            "CRT-03a": 1,
+            "CRT-03b": 1
+          }
+        },
+        "parameters": [],
+        "rationale": "PSD frames fit the detector input and cost less to move.",
+        "rationale_cells": [
+          "ALT-03a",
+          "ALT-03b"
+        ],
+        "scored_at": 2000
+      },
+      {
+        "chosen": "ALT-04a",
+        "cites": [
+          "REQ-05"
+        ],
+        "dcl": "DCL-04",
+        "id": "DEC-04",
+        "matrix": {
+          "ALT-04a": {
+            "CRT-04a": 1,
+            "CRT-04b": 3
+          },
+          "ALT-04b": {
+            "CRT-04a": 0,
+            "CRT-04b": 3
+          }
+        },
+        "parameters": [
+          {
+            "name": "snr_threshold",
+            "unit": "dB",
+            "value": 10
+          }
+        ],
+        "rationale": "Only flag-and-degrade reports Uncertain (eliminatory on REQ-05).",
+        "rationale_cells": [
+          "ALT-04a",
+          "ALT-04b"
+        ],
+        "scored_at": 2000
+      },
+      {
+        "chosen": "ALT-05a",
+        "cites": [
+          "REQ-06"
+        ],
+        "dcl": "DCL-05",
+        "id": "DEC-05",
+        "matrix": {
+          "ALT-05a": {
+            "CRT-05a": 1,
+            "CRT-05b": 3,
+            "CRT-05c": 3
+          },
+          "ALT-05b": {
+            "CRT-05a": 1,
+            "CRT-05b": 3,
+            "CRT-05c": 2
+          }
+        },
+        "parameters": [
+          {
+            "name": "platform",
+            "unit": "none",
+            "value": "raspberry_pi_4"
+          }
+        ],
+        "rationale": "All-on-Pi edges out split on simplicity; sensitivity flips it.",
+        "rationale_cells": [
+          "ALT-05a",
+          "ALT-05b"
+        ],
+        "scored_at": 2000
+      }
+    ],
+    "DEP": [
+      {
+        "consumer": "CMP-02",
+        "id": "DEP-01",
+        "link_type": "data",
+        "producer": "CMP-01",
+        "representation": "iq_samples"
+      },
+      {
+        "consumer": "CMP-03",
+        "id": "DEP-02",
+        "link_type": "data",
+        "producer": "CMP-02",
+        "representation": "psd_frame"
+      },
+      {
+        "consumer": "CMP-04",
+        "id": "DEP-03",
+        "link_type": "data",
+        "producer": "CMP-03",
+        "representation": "classification"
+      },
+      {
+        "consumer": "CMP-05",
+        "id": "DEP-04",
+        "link_type": "data",
+        "producer": "CMP-01",
+        "representation": "sample_status"
+      }
+    ]
+  },
+  "project": "fm-spectrum-sensor",
+  "stage": "Ctx02",
+  "status": "frozen"
+}

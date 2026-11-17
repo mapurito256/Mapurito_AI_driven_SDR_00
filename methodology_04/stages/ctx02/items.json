@@ -1,0 +1,4878 @@
+{
+ "stage": "Ctx02",
+ "items": [
+  {
+   "type": "DEC",
+   "id": "DEC-01",
+   "class": "system-topology",
+   "substage": "02.2",
+   "question": "Which minimal base architecture covers the mandatory REQ?",
+   "reqs": [
+    "REQ-54",
+    "REQ-53",
+    "REQ-71",
+    "REQ-02",
+    "REQ-01"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-54",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "OUT-09",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "REQ-53",
+     "levels": null
+    },
+    {
+     "id": "E4",
+     "kind": "eliminatory",
+     "derives_from": "REQ-71",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 three or more blocks beyond antenna, SDR, host; 2 one or two; 3 none beyond the REQ list"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 adding a block needs redesign; 2 rework of one interface; 3 block can be added at antenna or host port"
+    }
+   ],
+   "criteria_file": "substages/02.2-criteria.md",
+   "criteria_sha256": "72d57eba3f4624da74e9875574fd1860555dfe73cf2c8e743f22303790534994",
+   "alternatives": [
+    {
+     "id": "T1",
+     "summary": "one host with one SDR; antenna and only the RF elements of 02.3",
+     "source": "SOL-03"
+    },
+    {
+     "id": "T2",
+     "summary": "one host with one SDR and a full intermediate RF chain (switch, filter, LNA, attenuator) always present",
+     "source": "SOL-03"
+    },
+    {
+     "id": "T3",
+     "summary": "several nodes with a central collector",
+     "source": "SOL-07"
+    }
+   ],
+   "cells": [
+    {
+     "alternative": "T1",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "HackRF One = HackRF One",
+     "cita": "REQ-54",
+     "reason": "receiver unchanged"
+    },
+    {
+     "alternative": "T1",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "1 node = 1 node",
+     "cita": "OUT-09",
+     "reason": "single node"
+    },
+    {
+     "alternative": "T1",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "components added by T1 = 0 beyond REQ-cited",
+     "cita": "REQ-53",
+     "reason": "adds only elements the REQ list demands"
+    },
+    {
+     "alternative": "T1",
+     "criterion": "E4",
+     "verdict": "pass",
+     "values": "GPS receivers = 0",
+     "cita": "REQ-71",
+     "reason": "none"
+    },
+    {
+     "alternative": "T1",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0 blocks beyond REQ list",
+     "cita": "MVP 2",
+     "reason": "antenna, SDR, host, power, enclosure only"
+    },
+    {
+     "alternative": "T1",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "blocks addable at antenna port",
+     "cita": "MVP 4",
+     "reason": "RF elements can be inserted between antenna and SDR later"
+    },
+    {
+     "alternative": "T2",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "HackRF One = HackRF One",
+     "cita": "REQ-54",
+     "reason": "unchanged"
+    },
+    {
+     "alternative": "T2",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "1 node",
+     "cita": "OUT-09",
+     "reason": "single node"
+    },
+    {
+     "alternative": "T2",
+     "criterion": "E3",
+     "verdict": "fail",
+     "values": "4 elements added (switch, filter, LNA, attenuator) with REQ requiring them = 0 (see DEC-04, DEC-06, DEC-07, DEC-08)",
+     "cita": "REQ-53",
+     "reason": "adds parts no REQ requires"
+    },
+    {
+     "alternative": "T2",
+     "criterion": "E4",
+     "verdict": "pass",
+     "values": "GPS = 0",
+     "cita": "REQ-71",
+     "reason": "none"
+    },
+    {
+     "alternative": "T3",
+     "criterion": "E2",
+     "verdict": "fail",
+     "values": "nodes required = 2 or more > 1",
+     "cita": "OUT-09",
+     "reason": "excluded by Ctx 00 scope"
+    },
+    {
+     "alternative": "T3",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "HackRF One",
+     "cita": "REQ-54",
+     "reason": "unchanged"
+    },
+    {
+     "alternative": "T3",
+     "criterion": "E3",
+     "verdict": "fail",
+     "values": "adds collector and database; REQ citing them = 0",
+     "cita": "OUT-09",
+     "reason": "outside scope"
+    },
+    {
+     "alternative": "T3",
+     "criterion": "E4",
+     "verdict": "pass",
+     "values": "GPS = 0",
+     "cita": "REQ-71",
+     "reason": "none"
+    }
+   ],
+   "robustness": "Ignoring O1 or O2 does not change the result: T2 and T3 already fail eliminatory criteria.",
+   "chosen": "T1",
+   "procedencia": "derivado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-02",
+   "class": "functional-flow",
+   "substage": "02.2",
+   "question": "What is the end-to-end chain as functional blocks?",
+   "reqs": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-09",
+    "REQ-15",
+    "REQ-28",
+    "REQ-31",
+    "REQ-34",
+    "REQ-39",
+    "REQ-41",
+    "REQ-43",
+    "REQ-52",
+    "REQ-54",
+    "REQ-62",
+    "REQ-71",
+    "REQ-73"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-54, REQ-71, OUT-09, REQ-53",
+     "levels": null
+    }
+   ],
+   "alternatives": [],
+   "dominance": "The chain below is the single chain that passes E1-E4 of 02.2-criteria.md; every block cites a REQ in substages/02.2.md; no other block is required by any REQ. Discarded: a chain with a separate collector/database host (OUT-09, REQ-53), a chain with an always-present intermediate RF chain (DEC-01 T2).",
+   "cells": [
+    {
+     "alternative": "chain",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "blocks without a REQ = 0; RF protection moved to beyond-MVP (DEC-05)",
+     "cita": "substages/02.2.md block-to-REQ list",
+     "reason": "each block cites REQ-01/26/57, 09/69, 17/18/21, 03/04/06/07, 15/16, 31/62/73, 34/36..39, 41..46, 28/71"
+    }
+   ],
+   "robustness": "No ordinal criterion is used; the chain would only change if a REQ changed.",
+   "chosen": "antenna -> SDR -> host [acquisition -> spectral estimation -> calibrated channel power -> occupancy decision with validity flags -> screening-report store (disk) and history store (volatile memory only, Q-02-02) -> alerting -> web view]; side inputs: time source, station-assignment reference, site configuration, external calibration references",
+   "procedencia": "derivado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-03",
+   "class": "rf-element",
+   "substage": "02.3",
+   "element": "antenna",
+   "question": "Is antenna needed in the RF path?",
+   "reqs": [
+    "REQ-02",
+    "REQ-04",
+    "REQ-64",
+    "REQ-65",
+    "REQ-66"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-02, REQ-04, REQ-64, REQ-65, REQ-66",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "invariant 6",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "OUT-01..09",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 adds a part and loss/failure point; 2 passive part only; 3 adds nothing"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 cannot be added later without opening enclosure and recalibrating; 2 can be added with recalibration; 3 no change to rest"
+    }
+   ],
+   "criteria_file": "substages/02.3-criteria.md",
+   "criteria_sha256": "251e547940ff92930a239104a88dbde2f32886348817df966c166eb644be4f7b",
+   "alternatives": [
+    {
+     "id": "needed",
+     "summary": "one antenna",
+     "source": "SOL-03"
+    },
+    {
+     "id": "needed-array",
+     "summary": "antenna array",
+     "source": "decision-classes"
+    },
+    {
+     "id": "not-needed",
+     "summary": "no antenna",
+     "source": "decision-classes"
+    }
+   ],
+   "cells": [
+    {
+     "alternative": "needed",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "antennas = 1 >= 1",
+     "cita": "REQ-02",
+     "reason": "received RF needed"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E1",
+     "verdict": "fail",
+     "values": "antennas = 0 < 1",
+     "cita": "REQ-02",
+     "reason": "no input signal"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "catalogue item described by a characteristic card",
+     "cita": "invariant 6 (mvp-criteria.md 'Hardware is bought')",
+     "reason": "no part to manufacture"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "nothing to buy",
+     "cita": "invariant 6",
+     "reason": "no part"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O1",
+     "verdict": "2",
+     "values": "1 passive part",
+     "cita": "MVP 2",
+     "reason": "the antenna is the signal source"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0",
+     "cita": "MVP 2",
+     "reason": "none"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O2",
+     "verdict": "1",
+     "values": "cannot be added after deployment without opening the enclosure and recalibrating",
+     "cita": "MVP 4",
+     "reason": "level 1 per the O2 definition"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "n/a",
+     "cita": "MVP 4",
+     "reason": "n/a"
+    },
+    {
+     "alternative": "needed-array",
+     "criterion": "E3",
+     "verdict": "fail",
+     "values": "array used for direction finding or geolocation",
+     "cita": "OUT-04",
+     "reason": "geolocation is out of scope"
+    },
+    {
+     "alternative": "needed-array",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "n/a",
+     "cita": "REQ-02",
+     "reason": "could receive but adds no required function"
+    }
+   ],
+   "robustness": "Not sensitive: the not-needed alternative fails E1 and the array fails E3.",
+   "chosen": "needed",
+   "needed_reason": "REQ-02 requires evaluating every FM channel from received RF; without an antenna there is no signal. One antenna: no REQ asks for direction or geolocation (OUT-04), so an array fails E3.",
+   "procedencia": "derivado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-04",
+   "class": "rf-element",
+   "substage": "02.3",
+   "element": "switch",
+   "question": "Is switch needed in the RF path?",
+   "reqs": [
+    "REQ-17",
+    "REQ-53",
+    "REQ-58"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-17, REQ-53, REQ-58",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "invariant 6",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "OUT-01..09",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 adds a part and loss/failure point; 2 passive part only; 3 adds nothing"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 cannot be added later without opening enclosure and recalibrating; 2 can be added with recalibration; 3 no change to rest"
+    }
+   ],
+   "criteria_file": "substages/02.3-criteria.md",
+   "criteria_sha256": "251e547940ff92930a239104a88dbde2f32886348817df966c166eb644be4f7b",
+   "alternatives": [
+    {
+     "id": "needed",
+     "summary": "switch present",
+     "source": "decision-classes"
+    },
+    {
+     "id": "not-needed",
+     "summary": "no switch",
+     "source": "decision-classes"
+    }
+   ],
+   "cells": [
+    {
+     "alternative": "needed",
+     "criterion": "E1",
+     "verdict": "fail",
+     "values": "REQ citing a switch = 0",
+     "cita": "REQ-17",
+     "reason": "no REQ requires one"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "REQ-17 met by external reference connected in place of the antenna",
+     "cita": "REQ-17, STK-04",
+     "reason": "calibration against an external traceable source"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "catalogue item described by a characteristic card",
+     "cita": "invariant 6 (mvp-criteria.md 'Hardware is bought')",
+     "reason": "no part to manufacture"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "nothing to buy",
+     "cita": "invariant 6",
+     "reason": "no part"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O1",
+     "verdict": "1",
+     "values": "adds a part and a loss/failure point",
+     "cita": "MVP 2",
+     "reason": "none"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0",
+     "cita": "MVP 2",
+     "reason": "none"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O2",
+     "verdict": "2",
+     "values": "can be added with recalibration",
+     "cita": "MVP 4",
+     "reason": "none"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "n/a",
+     "cita": "MVP 4",
+     "reason": "none"
+    }
+   ],
+   "robustness": "Would not change if O1 were ignored: E1 already fails 'needed'. beyond-MVP: built-in calibration switch.",
+   "chosen": "not-needed",
+   "needed_reason": "No REQ needs an in-node injection path: STK-04 says verification is done 'on the bench or in place' and REQ-53 excludes calibration references from the cost, so references are external. A switch would add a part and a loss in the RF path.",
+   "procedencia": "derivado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-05",
+   "class": "rf-element",
+   "substage": "02.3",
+   "element": "RF protection",
+   "question": "Is RF protection needed in the RF path?",
+   "reqs": [
+    "REQ-48",
+    "REQ-64",
+    "ENV-06"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-48, REQ-64, ENV-06",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "invariant 6",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "OUT-01..09",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 adds a part and loss/failure point; 2 passive part only; 3 adds nothing"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 cannot be added later without opening enclosure and recalibrating; 2 can be added with recalibration; 3 no change to rest"
+    }
+   ],
+   "criteria_file": "substages/02.3-criteria.md",
+   "criteria_sha256": "251e547940ff92930a239104a88dbde2f32886348817df966c166eb644be4f7b",
+   "alternatives": [
+    {
+     "id": "needed",
+     "summary": "RF protection present",
+     "source": "decision-classes"
+    },
+    {
+     "id": "not-needed",
+     "summary": "no RF protection",
+     "source": "decision-classes"
+    }
+   ],
+   "cells": [
+    {
+     "alternative": "needed",
+     "criterion": "E1",
+     "verdict": "fail",
+     "values": "REQ citing a protection element = 0; surge tolerance of the SDR input not stated (SRC-02-01)",
+     "cita": "REQ-48, REQ-64, SRC-02-01",
+     "reason": "a need cannot be demonstrated; the argument rests on judgement only"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "every REQ touching the function is met without it: REQ-48 and REQ-64 state no surge requirement",
+     "cita": "REQ-48, REQ-64",
+     "reason": "no REQ requires protection; the risk is recorded as beyond-MVP"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "catalogue item described by a characteristic card",
+     "cita": "invariant 6 (mvp-criteria.md 'Hardware is bought')",
+     "reason": "no part to manufacture"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "nothing to buy",
+     "cita": "invariant 6",
+     "reason": "no part"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O1",
+     "verdict": "2",
+     "values": "passive part",
+     "cita": "MVP 2",
+     "reason": "one passive part in the RF path"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0",
+     "cita": "MVP 2",
+     "reason": "none"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O2",
+     "verdict": "1",
+     "values": "cannot be added after a failure without recalibration",
+     "cita": "MVP 4",
+     "reason": "n/a"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "n/a",
+     "cita": "MVP 4",
+     "reason": "n/a"
+    }
+   ],
+   "robustness": "If the availability argument were weighed as a need the result would flip to needed; the person may re-add it at V1 (AJUSTAR). Not a REQ-backed element.",
+   "chosen": "not-needed",
+   "needed_reason": "No REQ or LIM cannot be met without it: REQ-48 (availability >= 95 % over 30 days) and REQ-64 (outdoor) do not require a surge element, and SRC-02-01 states no surge or ESD tolerance of the input, so a need cannot be shown. Surge protection goes to beyond-MVP with the trigger 'long or exposed outdoor antenna cable'.",
+   "procedencia": "derivado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-06",
+   "class": "rf-element",
+   "substage": "02.3",
+   "element": "filter",
+   "question": "Is filter needed in the RF path?",
+   "reqs": [
+    "REQ-02",
+    "REQ-24",
+    "ENV-06"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-02, REQ-24, ENV-06",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "invariant 6",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "OUT-01..09",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 adds a part and loss/failure point; 2 passive part only; 3 adds nothing"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 cannot be added later without opening enclosure and recalibrating; 2 can be added with recalibration; 3 no change to rest"
+    }
+   ],
+   "criteria_file": "substages/02.3-criteria.md",
+   "criteria_sha256": "251e547940ff92930a239104a88dbde2f32886348817df966c166eb644be4f7b",
+   "alternatives": [
+    {
+     "id": "needed",
+     "summary": "filter present",
+     "source": "decision-classes"
+    },
+    {
+     "id": "not-needed",
+     "summary": "no filter",
+     "source": "decision-classes"
+    }
+   ],
+   "cells": [
+    {
+     "alternative": "needed",
+     "criterion": "E1",
+     "verdict": "fail",
+     "values": "REQ citing a filter = 0",
+     "cita": "REQ-24",
+     "reason": "no REQ requires one"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "REQ-24 met by detection and flag, not prevention",
+     "cita": "REQ-24",
+     "reason": "no filter needed to meet it"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "catalogue item described by a characteristic card",
+     "cita": "invariant 6 (mvp-criteria.md 'Hardware is bought')",
+     "reason": "no part to manufacture"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "nothing to buy",
+     "cita": "invariant 6",
+     "reason": "no part"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O1",
+     "verdict": "2",
+     "values": "passive part",
+     "cita": "MVP 2",
+     "reason": "passive part with insertion loss"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0",
+     "cita": "MVP 2",
+     "reason": "none"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O2",
+     "verdict": "2",
+     "values": "can be added with recalibration",
+     "cita": "MVP 4",
+     "reason": "none"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "n/a",
+     "cita": "MVP 4",
+     "reason": "none"
+    }
+   ],
+   "robustness": "Ignoring O1 does not change the result because 'needed' fails E1.",
+   "chosen": "not-needed",
+   "needed_reason": "ENV-06 states overload by strong FM transmitters, which a band filter on 88-108 MHz does not remove; out-of-band overload is not stated anywhere. Clipping is detected and flagged by REQ-24 instead of prevented. beyond-MVP: band-pass filter if field overload out of band appears.",
+   "procedencia": "propuesto",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-07",
+   "class": "rf-element",
+   "substage": "02.3",
+   "element": "low-noise amplifier",
+   "question": "Is low-noise amplifier needed in the RF path?",
+   "reqs": [
+    "LIM-06",
+    "LIM-07",
+    "REQ-22",
+    "ENV-06"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "LIM-06, LIM-07, REQ-22, ENV-06",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "invariant 6",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "OUT-01..09",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 adds a part and loss/failure point; 2 passive part only; 3 adds nothing"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 cannot be added later without opening enclosure and recalibrating; 2 can be added with recalibration; 3 no change to rest"
+    }
+   ],
+   "criteria_file": "substages/02.3-criteria.md",
+   "criteria_sha256": "251e547940ff92930a239104a88dbde2f32886348817df966c166eb644be4f7b",
+   "alternatives": [
+    {
+     "id": "needed",
+     "summary": "low-noise amplifier present",
+     "source": "decision-classes"
+    },
+    {
+     "id": "not-needed",
+     "summary": "no low-noise amplifier",
+     "source": "decision-classes"
+    }
+   ],
+   "cells": [
+    {
+     "alternative": "needed",
+     "criterion": "E1",
+     "verdict": "fail",
+     "values": "REQ citing an external LNA = 0",
+     "cita": "LIM-06, LIM-07",
+     "reason": "internal gain 40 dB + 14 dB covers the need"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "SDR internal gain 40 + 14 = 54 dB available",
+     "cita": "LIM-06, LIM-07",
+     "reason": "no external gain required"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "catalogue item described by a characteristic card",
+     "cita": "invariant 6 (mvp-criteria.md 'Hardware is bought')",
+     "reason": "no part to manufacture"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "nothing to buy",
+     "cita": "invariant 6",
+     "reason": "no part"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O1",
+     "verdict": "1",
+     "values": "active part, adds noise figure and failure point and needs power",
+     "cita": "MVP 2",
+     "reason": "none"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0",
+     "cita": "MVP 2",
+     "reason": "none"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O2",
+     "verdict": "1",
+     "values": "cannot be added without opening enclosure and recalibrating",
+     "cita": "MVP 4",
+     "reason": "none"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "n/a",
+     "cita": "MVP 4",
+     "reason": "none"
+    }
+   ],
+   "robustness": "Not sensitive: 'needed' fails E1.",
+   "chosen": "not-needed",
+   "needed_reason": "The SDR already has an LNA stage up to 40 dB (LIM-06) and an RF amplifier of 14 dB (LIM-07); strong signals (ENV-06) make more gain a risk for the 8-bit converter (LIM-04). No REQ asks for more gain.",
+   "procedencia": "derivado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-08",
+   "class": "rf-element",
+   "substage": "02.3",
+   "element": "attenuator",
+   "question": "Is attenuator needed in the RF path?",
+   "reqs": [
+    "LIM-04",
+    "REQ-22",
+    "REQ-24",
+    "ENV-06"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "LIM-04, REQ-22, REQ-24, ENV-06",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "invariant 6",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "OUT-01..09",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 adds a part and loss/failure point; 2 passive part only; 3 adds nothing"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 cannot be added later without opening enclosure and recalibrating; 2 can be added with recalibration; 3 no change to rest"
+    }
+   ],
+   "criteria_file": "substages/02.3-criteria.md",
+   "criteria_sha256": "251e547940ff92930a239104a88dbde2f32886348817df966c166eb644be4f7b",
+   "alternatives": [
+    {
+     "id": "needed",
+     "summary": "attenuator present",
+     "source": "decision-classes"
+    },
+    {
+     "id": "not-needed",
+     "summary": "no attenuator",
+     "source": "decision-classes"
+    }
+   ],
+   "cells": [
+    {
+     "alternative": "needed",
+     "criterion": "E1",
+     "verdict": "fail",
+     "values": "REQ citing an attenuator = 0; no need shown",
+     "cita": "LIM-04, REQ-24",
+     "reason": "no REQ requires external attenuation"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E1",
+     "verdict": "unverified",
+     "values": "REQ-23 requires gain settings recorded; LIM-06 40 dB and LIM-07 14 dB upper edges; lowering to 0 dB not stated in SRC-02-01",
+     "cita": "REQ-23, LIM-06, LIM-07, SRC-02-01 ('Not stated: gain stages')",
+     "reason": "lower reach of the internal gain unverified; decision shown as propuesto"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "catalogue item described by a characteristic card",
+     "cita": "invariant 6 (mvp-criteria.md 'Hardware is bought')",
+     "reason": "no part to manufacture"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "nothing to buy",
+     "cita": "invariant 6",
+     "reason": "no part"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "serves no capability of OUT-01..OUT-09 (no geolocation OUT-04, no collector OUT-09)",
+     "cita": "problem-definition.md section 5",
+     "reason": "none touched"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O1",
+     "verdict": "2",
+     "values": "passive part",
+     "cita": "MVP 2",
+     "reason": "passive part"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0",
+     "cita": "MVP 2",
+     "reason": "none"
+    },
+    {
+     "alternative": "needed",
+     "criterion": "O2",
+     "verdict": "2",
+     "values": "in-line passive part added later with recalibration",
+     "cita": "MVP 4",
+     "reason": "level 2 per O2 definition"
+    },
+    {
+     "alternative": "not-needed",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "n/a",
+     "cita": "MVP 4",
+     "reason": "none"
+    }
+   ],
+   "robustness": "If ENV-06 strong signals were read as a firm requirement the result would flip to needed; the person may overrule at V1.",
+   "chosen": "not-needed",
+   "needed_reason": "The SDR has adjustable gain stages with upper edges 40 dB and 14 dB (LIM-06, LIM-07, REQ-23) but how far they go down is not stated in SRC-02-01, and clipping is flagged (REQ-24); no REQ requires external attenuation. Whether site signals exceed what internal settings can handle is unknown; listed as propuesto, with a fixed external attenuator in beyond-MVP.",
+   "procedencia": "propuesto",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-09",
+   "class": "support-hardware",
+   "substage": "02.3",
+   "element": "frequency reference",
+   "question": "Is an external frequency reference needed for the channel mapping error?",
+   "reqs": [
+    "REQ-50",
+    "REQ-56",
+    "LIM-05",
+    "REQ-75"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-50",
+     "levels": null
+    }
+   ],
+   "criteria_file": "substages/02.3-criteria.md",
+   "criteria_sha256": "251e547940ff92930a239104a88dbde2f32886348817df966c166eb644be4f7b",
+   "alternatives": [
+    {
+     "id": "stock",
+     "summary": "stock receiver crystal",
+     "source": "SOL-10"
+    },
+    {
+     "id": "external",
+     "summary": "external TCXO/GPSDO reference",
+     "source": "SOL-10"
+    }
+   ],
+   "cells": [
+    {
+     "alternative": "stock",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "20 ppm x 100 MHz = 2 kHz <= 5 kHz",
+     "cita": "REQ-50, LIM-05",
+     "reason": "error 2000 Hz is within the 5000 Hz default bound"
+    },
+    {
+     "alternative": "external",
+     "criterion": "E1",
+     "verdict": "unverified",
+     "values": "external reference tolerance not read from any datasheet",
+     "cita": "none",
+     "reason": "not compared; stock passes E1 by derivation"
+    }
+   ],
+   "robustness": "Not sensitive to ordinal criteria: stock passes E1. Caveat: LIM-05 is the tolerance of the stock crystal, not its drift over temperature up to 40 degC; REQ-56 requires the state and correction to be recorded, which Ctx 03 specifies.",
+   "chosen": "stock",
+   "needed_reason": "stock crystal meets REQ-50 by derivation; external reference goes to beyond-MVP",
+   "procedencia": "derivado",
+   "figures": [
+    {
+     "value": 2,
+     "unit": "kHz",
+     "procedencia": "derivado",
+     "cita": "LIM-05, REQ-50",
+     "derivation": "20e-6 x 100e6 Hz = 2000 Hz at 100 MHz"
+    }
+   ],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-10",
+   "class": "support-hardware",
+   "substage": "02.3",
+   "element": "power supply",
+   "question": "Is a mains power supply needed, and what is its input?",
+   "reqs": [
+    "REQ-63",
+    "REQ-72"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-63, REQ-72",
+     "levels": null
+    }
+   ],
+   "alternatives": [],
+   "dominance": "REQ-63 (120 V) and REQ-72 (60 Hz) state that the node operates on mains; the host and SDR need DC; a mains-to-DC supply is the only purchasable element that links them. No alternative (battery, PoE, solar) satisfies the stated mains input and AS-01 states continuous mains supply is guaranteed. Discarded: battery/UPS (AS-01 puts outages out of scope).",
+   "cells": [
+    {
+     "alternative": "mains-to-DC supply",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "input 120 V and 60 Hz = REQ-63 120 V and REQ-72 60 Hz",
+     "cita": "REQ-63, REQ-72",
+     "reason": "only element linking mains to the DC host"
+    }
+   ],
+   "robustness": "No ordinal criteria.",
+   "chosen": "needed",
+   "needed_reason": "REQ-63, REQ-72",
+   "procedencia": "derivado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-11",
+   "class": "support-hardware",
+   "substage": "02.3",
+   "element": "enclosure",
+   "question": "Is an enclosure needed and what exposure severity applies (closes DFR-05)?",
+   "reqs": [
+    "REQ-64",
+    "REQ-65",
+    "REQ-66",
+    "LIM-10"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-65",
+     "levels": null
+    }
+   ],
+   "alternatives": [],
+   "dominance": "REQ-65 states the node is enclosed so that dust and rain do not enter; REQ-64 indoor and outdoor; an enclosure is the only way. Discarded: open mounting (fails REQ-65). Test severity for DFR-05 is proposed as IP65 (dust-tight, protected against water jets, IEC 60529 designation, not yet snapshotted); no REQ gives a level, so the value is propuesto and the person approves it at V2. Thermal check (internal temperature against the board's rated upper limit at 40 degC ambient) is left to Ctx 03; closure criterion in CMP-04.",
+   "cells": [
+    {
+     "alternative": "enclosure",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "dust and rain entering = 0",
+     "cita": "REQ-65",
+     "reason": "only way to keep dust and rain out"
+    }
+   ],
+   "robustness": "Rating is the debatable part: a lower rating would also meet REQ-65 literally; the person decides.",
+   "chosen": "needed",
+   "needed_reason": "REQ-64, REQ-65, REQ-66",
+   "procedencia": "propuesto",
+   "figures": [
+    {
+     "value": "IP65",
+     "unit": "designation",
+     "procedencia": "propuesto",
+     "cita": null,
+     "derivation": "agent choice for DFR-05"
+    }
+   ],
+   "closes": [
+    "DFR-05"
+   ],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-12",
+   "class": "support-hardware",
+   "substage": "02.3",
+   "element": "time source",
+   "question": "Which time source gives UTC without GPS (depends on Q-02-01)?",
+   "reqs": [
+    "REQ-28",
+    "REQ-71"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-71",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "REQ-28",
+     "levels": null
+    }
+   ],
+   "criteria_file": "substages/02.3-criteria.md",
+   "criteria_sha256": "251e547940ff92930a239104a88dbde2f32886348817df966c166eb644be4f7b",
+   "alternatives": [
+    {
+     "id": "net",
+     "summary": "host clock adjusted from a network time source (no fallback clock designed)",
+     "source": "SOL-09"
+    },
+    {
+     "id": "rtc",
+     "summary": "host real-time clock only",
+     "source": "SOL-09"
+    },
+    {
+     "id": "gps",
+     "summary": "GPS PPS or GPSDO",
+     "source": "SOL-09"
+    }
+   ],
+   "cells": [
+    {
+     "alternative": "net",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "GPS = 0",
+     "cita": "REQ-71",
+     "reason": "no GPS"
+    },
+    {
+     "alternative": "net",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "network time source reachable = yes",
+     "cita": "Q-02-01 answer (feedback.md line 5)",
+     "reason": "human answer; resolution <= 1 ms is a format property, accuracy not bounded by REQ-28"
+    },
+    {
+     "alternative": "rtc",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "GPS = 0",
+     "cita": "REQ-71",
+     "reason": "no GPS"
+    },
+    {
+     "alternative": "rtc",
+     "criterion": "E2",
+     "verdict": "unverified",
+     "values": "RTC with external battery not required by any REQ",
+     "cita": "SRC-02-02, REQ-28",
+     "reason": "alternative not chosen; the person chose network time"
+    },
+    {
+     "alternative": "gps",
+     "criterion": "E1",
+     "verdict": "fail",
+     "values": "GPS = 1 > 0",
+     "cita": "REQ-71",
+     "reason": "excluded"
+    }
+   ],
+   "robustness": "The answer to Q-02-01 changes which of net or rtc is chosen; gps is excluded regardless.",
+   "chosen": "net",
+   "recommendation": null,
+   "needed_reason": "REQ-28 needs UTC timestamps with no GPS (REQ-71). Chosen by the person: network time (Q-02-01, feedback.md line 5), so the node keeps its clock adjusted from a network time source. No fallback clock is designed: a fallback on the board's real-time clock needs a backup battery, which no REQ requires, so it is beyond-MVP.",
+   "procedencia": "declarado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-01",
+   "name": "Antenna",
+   "function": "receive FM broadcast signals",
+   "chain_position": "1: air to RF chain",
+   "realization": "acquired-spec",
+   "reqs": [
+    "REQ-02",
+    "REQ-64",
+    "REQ-65",
+    "REQ-66"
+   ],
+   "decided_by": [
+    "DEC-03"
+   ],
+   "characteristics": [
+    {
+     "text": "covers 88 MHz to 108 MHz",
+     "derives_from": "ENV-05 band, REQ-02"
+    },
+    {
+     "text": "suited to outdoor and indoor use, dust and rain tolerant, operates up to 40 degC",
+     "derives_from": "REQ-64, REQ-65, REQ-66"
+    },
+    {
+     "text": "single antenna, no array",
+     "derives_from": "OUT-04"
+    },
+    {
+     "text": "connector mates with the SDR antenna port (from the SDR snapshot)",
+     "derives_from": "REQ-54"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Antenna type, gain, polarization and mounting are fixed at implementation and recorded with the reference plane (REQ-09, REQ-18).",
+   "integration_note": "feeds the SDR antenna port directly",
+   "procedencia": "derivado",
+   "figures": [],
+   "locked_v1": true
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-03",
+   "name": "Power supply",
+   "function": "convert 120 V, 60 Hz mains to the DC needed by host and SDR",
+   "chain_position": "support",
+   "realization": "acquired-spec",
+   "reqs": [
+    "REQ-63",
+    "REQ-72"
+   ],
+   "decided_by": [
+    "DEC-10"
+   ],
+   "characteristics": [
+    {
+     "text": "input 120 V",
+     "derives_from": "REQ-63"
+    },
+    {
+     "text": "input frequency 60 Hz",
+     "derives_from": "REQ-72"
+    },
+    {
+     "text": "output 5 V DC at 5 A, USB-C Power Delivery capable",
+     "derives_from": "SRC-02-02 (board input '5V/5A DC power via USB-C, with Power Delivery support')"
+    }
+   ],
+   "range": "5 V / 5 A at the board input",
+   "closure_criterion": null,
+   "integration_note": "feeds host board; SDR is powered through its link to the host",
+   "procedencia": "declarado",
+   "figures": [
+    {
+     "value": "5 V / 5 A",
+     "unit": "V / A",
+     "procedencia": "declarado",
+     "cita": "SRC-02-02",
+     "derivation": "literal"
+    }
+   ],
+   "locked_v1": true
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-04",
+   "name": "Enclosure",
+   "function": "keep dust and rain out of the node, indoors and outdoors, up to 40 degC",
+   "chain_position": "support",
+   "realization": "acquired-spec",
+   "reqs": [
+    "REQ-64",
+    "REQ-65",
+    "REQ-66",
+    "LIM-10"
+   ],
+   "decided_by": [
+    "DEC-11"
+   ],
+   "characteristics": [
+    {
+     "text": "dust and rain do not enter",
+     "derives_from": "REQ-65"
+    },
+    {
+     "text": "suitable for indoor and outdoor placement",
+     "derives_from": "REQ-64"
+    },
+    {
+     "text": "internal temperature stays inside the board's rated range at 40 degC ambient",
+     "derives_from": "REQ-66, LIM-10"
+    },
+    {
+     "text": "exposure severity IP65 (propuesto, closes DFR-05)",
+     "derives_from": "DEC-11"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Enclosure size, thermal solution and cable entries are chosen at implementation and checked against the board's rated range; the Raspberry Pi 5 upper operating temperature is not stated, so the check needs a source (see CMP-06).",
+   "integration_note": "houses host, SDR and power supply",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-13",
+   "class": "sdr-reference",
+   "substage": "02.4",
+   "question": "Which SDR reference?",
+   "reqs": [
+    "REQ-54",
+    "REQ-02",
+    "LIM-01",
+    "LIM-02",
+    "LIM-03",
+    "LIM-04"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-02, LIM-01, LIM-02",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "REQ-54",
+     "levels": null
+    }
+   ],
+   "criteria_file": "substages/02.4-criteria.md",
+   "criteria_sha256": "337ebffbd3c9bde024b7cfe718fef7c3b60ed38ae2e565e3c47ea53b7f97f7f0",
+   "alternatives": [],
+   "dominance": "HackRF One is mandatory (REQ-54, ENV-08) and passes E1 (1 MHz to 6 GHz covers 88.1-107.9 MHz: SRC-02-01). Any other SDR fails E2 and is not compared; no ordinal criterion distinguishes a single option. Discarded: other SDRs (fail E2, REQ-54).",
+   "cells": [
+    {
+     "alternative": "HackRF One",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "tuning 1-6000 MHz covers 88.1-107.9 MHz",
+     "cita": "SRC-02-01 'operating freq: 1 MHz to 6 GHz'",
+     "reason": "LIM-01 1 MHz <= 88.1 MHz, LIM-02 6000 MHz >= 107.9 MHz"
+    },
+    {
+     "alternative": "HackRF One",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "HackRF One = HackRF One",
+     "cita": "REQ-54",
+     "reason": "mandatory"
+    }
+   ],
+   "robustness": "No ordinal criteria; result fixed by REQ-54.",
+   "chosen": "HackRF One",
+   "procedencia": "declarado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-14",
+   "class": "board-reference",
+   "substage": "02.4",
+   "question": "Which compute-board reference?",
+   "reqs": [
+    "REQ-57",
+    "REQ-66",
+    "LIM-03",
+    "LIM-04",
+    "LIM-10",
+    "REQ-53",
+    "REQ-62",
+    "REQ-63",
+    "REQ-72"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-02, LIM-01, LIM-02",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "REQ-54",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "REQ-57, LIM-03, LIM-04",
+     "levels": null
+    },
+    {
+     "id": "E4",
+     "kind": "eliminatory",
+     "derives_from": "REQ-66, LIM-10",
+     "levels": null
+    },
+    {
+     "id": "E5",
+     "kind": "eliminatory",
+     "derives_from": "REQ-41, REQ-62, REQ-67",
+     "levels": null
+    },
+    {
+     "id": "E6",
+     "kind": "eliminatory",
+     "derives_from": "REQ-62, REQ-73",
+     "levels": null
+    },
+    {
+     "id": "E7",
+     "kind": "eliminatory",
+     "derives_from": "REQ-53",
+     "levels": null
+    },
+    {
+     "id": "E8",
+     "kind": "eliminatory",
+     "derives_from": "REQ-63, REQ-72, REQ-71",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 1",
+     "levels": "1 rate 40-60 MB/s; 2 dedicated controller same rate; 3 USB 3.x port >= 100 MB/s"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "REQ-66",
+     "levels": "1 upper limit = 40 degC; 2 41-59 degC; 3 >= 60 degC"
+    },
+    {
+     "id": "O3",
+     "kind": "ordinal",
+     "derives_from": "MVP criteria 2,3",
+     "levels": "1 needs added parts; 2 one added part; 3 complete product"
+    },
+    {
+     "id": "O4",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 5",
+     "levels": "1 board > 400 USD; 2 150-400 USD; 3 < 150 USD"
+    },
+    {
+     "id": "O5",
+     "kind": "ordinal",
+     "derives_from": "Q-02-01",
+     "levels": "1 no RTC; 2 external battery connector; 3 built in (information only)"
+    }
+   ],
+   "criteria_file": "substages/02.4-criteria.md",
+   "criteria_sha256": "337ebffbd3c9bde024b7cfe718fef7c3b60ed38ae2e565e3c47ea53b7f97f7f0",
+   "alternatives": [
+    {
+     "id": "A",
+     "summary": "HackRF One + Raspberry Pi 5 (8 GB) + RF path of 02.3",
+     "source": "SRC-02-02"
+    },
+    {
+     "id": "B",
+     "summary": "HackRF One + Shuttle Edge PC SPCEL03 barebone (RAM and extended-temperature SSD added) + RF path of 02.3",
+     "source": "SRC-02-03"
+    },
+    {
+     "id": "C",
+     "summary": "HackRF One + AAEON UP Squared 7100 Edge (N97, 8 GB, 64 GB eMMC) + RF path of 02.3",
+     "source": "SRC-02-04"
+    }
+   ],
+   "cells": [
+    {
+     "alternative": "A",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "host ports 2 x USB 3.0 at 5 Gbps = 625 MB/s >= 40 MB/s (5e9/8)",
+     "cita": "SRC-02-02",
+     "reason": "required 20e6 x 2 x 1 B = 40 MB/s; the HackRF link itself is High Speed USB (SRC-02-01); compares port line rate with the 40 MB/s payload; HackRF Hi-Speed link rate itself not sourced (warning W1)"
+    },
+    {
+     "alternative": "B",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "host ports USB 3.2 Gen 2 = 10 Gbit/s = 1250 MB/s >= 40 MB/s (10e9/8)",
+     "cita": "SRC-02-06 with SRC-02-03",
+     "reason": "port generation literal in the datasheet, rate from USB-IF summary; the HackRF link rate itself is not sourced (shown as disagreement with the recheck); compares port line rate with the 40 MB/s payload; HackRF Hi-Speed link rate itself not sourced (warning W1)"
+    },
+    {
+     "alternative": "C",
+     "criterion": "E3",
+     "verdict": "pass",
+     "values": "host ports USB 3.2 Gen 2 = 10 Gbit/s = 1250 MB/s >= 40 MB/s (10e9/8)",
+     "cita": "SRC-02-06 with SRC-02-04",
+     "reason": "port generation literal in the datasheet, rate from USB-IF summary; the HackRF link rate itself is not sourced (shown as disagreement with the recheck); compares port line rate with the 40 MB/s payload; HackRF Hi-Speed link rate itself not sourced (warning W1)"
+    },
+    {
+     "alternative": "A",
+     "criterion": "E4",
+     "verdict": "unverified",
+     "values": "upper limit not stated vs 40 degC",
+     "cita": "SRC-02-02",
+     "reason": "only 'normal ambient temperatures'; no number in any document read"
+    },
+    {
+     "alternative": "B",
+     "criterion": "E4",
+     "verdict": "pass",
+     "values": "upper limit 60 degC >= 40 degC (margin 20 degC)",
+     "cita": "SRC-02-03 row SPCEL03 '-20\u202660 \u00b0C'",
+     "reason": "footnote 2: above 40 degC the RAM and SSD must be extended-temperature (-40...+85 degC)"
+    },
+    {
+     "alternative": "C",
+     "criterion": "E4",
+     "verdict": "unverified",
+     "values": "upper limit 60 degC >= 40 degC only 'with 0.5m/s airflow'",
+     "cita": "SRC-02-04",
+     "reason": "secondary source; sealed enclosure (REQ-65) gives no airflow"
+    },
+    {
+     "alternative": "A",
+     "criterion": "E5",
+     "verdict": "pass",
+     "values": "wired Gigabit Ethernet = 1 >= 1",
+     "cita": "SRC-02-02",
+     "reason": "'Gigabit Ethernet'"
+    },
+    {
+     "alternative": "B",
+     "criterion": "E5",
+     "verdict": "pass",
+     "values": "2 x 2.5G RJ45 >= 1",
+     "cita": "SRC-02-03",
+     "reason": "'2x 2.5G RJ45 LAN-Ports'"
+    },
+    {
+     "alternative": "C",
+     "criterion": "E5",
+     "verdict": "pass",
+     "values": "2 x gigabit RJ45 >= 1",
+     "cita": "SRC-02-04",
+     "reason": "'2x gigabit Ethernet RJ45 ports'"
+    },
+    {
+     "alternative": "A",
+     "criterion": "E6",
+     "verdict": "pass",
+     "values": "microSD slot; PCIe x1 via HAT",
+     "cita": "SRC-02-02",
+     "reason": "persistent storage available"
+    },
+    {
+     "alternative": "B",
+     "criterion": "E6",
+     "verdict": "pass",
+     "values": "M.2 SSD slot, 2.5 in SATA bay",
+     "cita": "SRC-02-03",
+     "reason": "SSD is an added part"
+    },
+    {
+     "alternative": "C",
+     "criterion": "E6",
+     "verdict": "pass",
+     "values": "eMMC 64 GB in sample; M.2 NVMe",
+     "cita": "SRC-02-04",
+     "reason": "storage included"
+    },
+    {
+     "alternative": "A",
+     "criterion": "E7",
+     "verdict": "pass",
+     "values": "349.95 + 80 = 429.95 USD < 3200 USD",
+     "cita": "SRC-02-05, SRC-02-02",
+     "reason": "necessary check; HackRF retail price; other elements unpriced"
+    },
+    {
+     "alternative": "B",
+     "criterion": "E7",
+     "verdict": "pass",
+     "values": "349.95 + 439.95 = 789.90 USD < 3200 USD",
+     "cita": "SRC-02-05",
+     "reason": "lower bound: RAM and SSD not priced"
+    },
+    {
+     "alternative": "C",
+     "criterion": "E7",
+     "verdict": "pass",
+     "values": "349.95 + 352.00 = 701.95 USD < 3200 USD",
+     "cita": "SRC-02-05",
+     "reason": "necessary check"
+    },
+    {
+     "alternative": "A",
+     "criterion": "E8",
+     "verdict": "pass",
+     "values": "DC input 5 V / 5 A via USB-C; GPS = 0",
+     "cita": "SRC-02-02, REQ-71",
+     "reason": "DC leg quoted; GPS leg is absence of a GPS item in the listed features, not a quote (warning W3)"
+    },
+    {
+     "alternative": "B",
+     "criterion": "E8",
+     "verdict": "pass",
+     "values": "DC input 12-24 V (series text) / 12-20 V (table row of SPCEL03); GPS = 0",
+     "cita": "SRC-02-03, REQ-71",
+     "reason": "DC leg quoted; GPS leg is absence of a GPS item in the listed features, not a quote (warning W3)"
+    },
+    {
+     "alternative": "C",
+     "criterion": "E8",
+     "verdict": "pass",
+     "values": "DC input 12 V / 5 A; GPS = 0",
+     "cita": "SRC-02-04, REQ-71",
+     "reason": "DC leg quoted; GPS leg is absence of a GPS item in the listed features, not a quote (warning W3)"
+    },
+    {
+     "alternative": "A",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "USB 3.0 5 Gbps ports >= 100 MB/s (625 MB/s)",
+     "cita": "SRC-02-02",
+     "reason": "level 3"
+    },
+    {
+     "alternative": "B",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "USB 3.2 Gen 2 = 1250 MB/s >= 100 MB/s",
+     "cita": "SRC-02-06",
+     "reason": "level 3"
+    },
+    {
+     "alternative": "C",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "USB 3.2 Gen 2 = 1250 MB/s >= 100 MB/s",
+     "cita": "SRC-02-06",
+     "reason": "level 3"
+    },
+    {
+     "alternative": "A",
+     "criterion": "O2",
+     "verdict": null,
+     "values": "not evaluable (upper limit not stated)",
+     "cita": "SRC-02-02",
+     "reason": "no level: no level without a number"
+    },
+    {
+     "alternative": "B",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "upper limit 60 degC >= 60 degC",
+     "cita": "SRC-02-03",
+     "reason": "level 3"
+    },
+    {
+     "alternative": "C",
+     "criterion": "O2",
+     "verdict": null,
+     "values": "60 degC only with airflow",
+     "cita": "SRC-02-04",
+     "reason": "no level: not evaluated: E4 unverified"
+    },
+    {
+     "alternative": "A",
+     "criterion": "O3",
+     "verdict": "1",
+     "values": "needs microSD or SSD, 5 V/5 A supply, case, cooler to be chosen",
+     "cita": "SRC-02-02",
+     "reason": "added parts"
+    },
+    {
+     "alternative": "B",
+     "criterion": "O3",
+     "verdict": "1",
+     "values": "needs RAM and SSD (extended temperature above 40 degC)",
+     "cita": "SRC-02-03",
+     "reason": "two added parts"
+    },
+    {
+     "alternative": "C",
+     "criterion": "O3",
+     "verdict": "3",
+     "values": "complete with 8 GB and 64 GB eMMC; needs DC supply only",
+     "cita": "SRC-02-04",
+     "reason": "complete product"
+    },
+    {
+     "alternative": "A",
+     "criterion": "O4",
+     "verdict": "3",
+     "values": "board 80 USD < 150 USD",
+     "cita": "SRC-02-02",
+     "reason": "level 3"
+    },
+    {
+     "alternative": "B",
+     "criterion": "O4",
+     "verdict": "1",
+     "values": "board 439.95 USD > 400 USD",
+     "cita": "SRC-02-05",
+     "reason": "level 1"
+    },
+    {
+     "alternative": "C",
+     "criterion": "O4",
+     "verdict": "2",
+     "values": "board 352.00 USD in 150-400 USD",
+     "cita": "SRC-02-04",
+     "reason": "level 2"
+    },
+    {
+     "alternative": "A",
+     "criterion": "O5",
+     "verdict": "2",
+     "values": "RTC powered from external battery",
+     "cita": "SRC-02-02",
+     "reason": "level 2"
+    },
+    {
+     "alternative": "B",
+     "criterion": "O5",
+     "verdict": null,
+     "values": "RTC not stated",
+     "cita": "SRC-02-03",
+     "reason": "no level: not evaluable"
+    },
+    {
+     "alternative": "C",
+     "criterion": "O5",
+     "verdict": "3",
+     "values": "'Misc \u2013 RTC'",
+     "cita": "SRC-02-04",
+     "reason": "battery arrangement not stated"
+    },
+    {
+     "alternative": "A",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "HackRF tuning 1-6000 MHz covers 88.1-107.9 MHz",
+     "cita": "SRC-02-01",
+     "reason": "same SDR in all options (DEC-13)"
+    },
+    {
+     "alternative": "A",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "HackRF One = HackRF One",
+     "cita": "REQ-54",
+     "reason": "same SDR in all options"
+    },
+    {
+     "alternative": "B",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "HackRF tuning 1-6000 MHz covers 88.1-107.9 MHz",
+     "cita": "SRC-02-01",
+     "reason": "same SDR in all options (DEC-13)"
+    },
+    {
+     "alternative": "B",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "HackRF One = HackRF One",
+     "cita": "REQ-54",
+     "reason": "same SDR in all options"
+    },
+    {
+     "alternative": "C",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "HackRF tuning 1-6000 MHz covers 88.1-107.9 MHz",
+     "cita": "SRC-02-01",
+     "reason": "same SDR in all options (DEC-13)"
+    },
+    {
+     "alternative": "C",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "HackRF One = HackRF One",
+     "cita": "REQ-54",
+     "reason": "same SDR in all options"
+    }
+   ],
+   "robustness": "If E4 were ignored the result would flip to A (cheapest, O4 level 3) or C; E4 is eliminatory by REQ-66 and is the debatable one because option A could not be verified, not shown to fail. The person chose A knowing that E4 (upper ambient limit >= 40 degC) is unverified for the Raspberry Pi 5.",
+   "chosen": "A",
+   "recommendation": "B (propuesto): the only option whose every eliminatory cell is pass with a snapshot citation (MVP criterion 1). A is cheaper but its E4 cannot be verified from any document read; the person may accept A with a rating found elsewhere.",
+   "procedencia": "declarado",
+   "figures": [
+    {
+     "value": 40,
+     "unit": "MB/s",
+     "procedencia": "derivado",
+     "cita": "LIM-03, LIM-04",
+     "derivation": "20e6 samples/s x 2 (I,Q) x 1 byte = 40e6 B/s"
+    },
+    {
+     "value": 625,
+     "unit": "MB/s",
+     "procedencia": "derivado",
+     "cita": "SRC-02-02",
+     "derivation": "5e9 bit/s / 8 = 625e6 B/s"
+    },
+    {
+     "value": 789.9,
+     "unit": "USD",
+     "procedencia": "derivado",
+     "cita": "SRC-02-05",
+     "derivation": "349.95 + 439.95"
+    },
+    {
+     "value": 1250,
+     "unit": "MB/s",
+     "procedencia": "derivado",
+     "cita": "SRC-02-06",
+     "derivation": "10e9 bit/s / 8 = 1250e6 B/s"
+    }
+   ],
+   "closes": [],
+   "locked_v1": true,
+   "criteria_notes": "Ordinal level boundaries (60/100 MB/s, 150/400 USD, 41-59 degC) are agent-defined (propuesto), written before comparing.",
+   "human_choice": "Option A chosen by the person (feedback.md line 8) over the agent recommendation B; E4 of A stays unverified and is accepted by the person"
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-05",
+   "name": "SDR receiver",
+   "function": "receive RF and deliver 8-bit I/Q samples to the host",
+   "chain_position": "3: between antenna and host",
+   "realization": "acquired-ref",
+   "reqs": [
+    "REQ-54",
+    "REQ-02",
+    "LIM-01",
+    "LIM-02",
+    "LIM-03",
+    "LIM-04"
+   ],
+   "decided_by": [
+    "DEC-13"
+   ],
+   "reference": {
+    "model": "HackRF One",
+    "snapshot": "SRC-02-01"
+   },
+   "characteristics": [
+    {
+     "text": "tuning 1 MHz to 6 GHz",
+     "derives_from": "SRC-02-01 (LIM-01, LIM-02)"
+    },
+    {
+     "text": "sample rate 2 Msps to 20 Msps, 8-bit I/Q",
+     "derives_from": "SRC-02-01 (LIM-03, LIM-04)"
+    },
+    {
+     "text": "High Speed USB, USB bus power, SMA female 50 ohm",
+     "derives_from": "SRC-02-01"
+    },
+    {
+     "text": "maximum input power -5 dBm",
+     "derives_from": "SRC-02-01"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Gains, sample rate and source parameters are fixed in Ctx 03.",
+   "integration_note": "antenna port fed by CMP-01; USB to the host board",
+   "procedencia": "declarado",
+   "figures": [
+    {
+     "value": -5,
+     "unit": "dBm",
+     "procedencia": "declarado",
+     "cita": "SRC-02-01",
+     "derivation": "literal"
+    }
+   ],
+   "locked_v1": true
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-06",
+   "name": "Compute board",
+   "function": "host: acquisition, DSP, stores, alerting, web view",
+   "chain_position": "4: host",
+   "realization": "acquired-ref",
+   "reqs": [
+    "REQ-57",
+    "REQ-66",
+    "REQ-53",
+    "REQ-62",
+    "REQ-63",
+    "REQ-72",
+    "LIM-10"
+   ],
+   "decided_by": [
+    "DEC-14"
+   ],
+   "reference": {
+    "model": "Raspberry Pi 5 8 GB (chosen by the person, option A)",
+    "snapshot": "SRC-02-02"
+   },
+   "characteristics": [
+    {
+     "text": "2 x USB 3.0 at 5 Gbps and 2 x USB 2.0",
+     "derives_from": "SRC-02-02 (REQ-57)"
+    },
+    {
+     "text": "Gigabit Ethernet",
+     "derives_from": "SRC-02-02 (REQ-41, REQ-62)"
+    },
+    {
+     "text": "microSD slot; PCIe 2.0 x1 for storage via adapter",
+     "derives_from": "SRC-02-02 (REQ-62, REQ-73)"
+    },
+    {
+     "text": "5 V / 5 A DC via USB-C",
+     "derives_from": "SRC-02-02 (REQ-63, REQ-72)"
+    },
+    {
+     "text": "operating temperature upper limit not stated in SRC-02-02; REQ-66 requires 40 degC",
+     "derives_from": "REQ-66, LIM-10"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "RAM size, storage medium, cooling, operating system and runtime are chosen in Ctx 03; the upper operating temperature must be verified against REQ-66 (40 degC ambient) before implementation, because no document read states it.",
+   "integration_note": "USB to CMP-05; 5 V / 5 A from CMP-03; housed in CMP-04",
+   "procedencia": "declarado",
+   "figures": [],
+   "locked_v1": true
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-15",
+   "class": "spectral-estimator",
+   "substage": "02.5",
+   "question": "Which family of spectral estimator gives calibrated channel power?",
+   "reqs": [
+    "REQ-09",
+    "REQ-69",
+    "REQ-42",
+    "REQ-50",
+    "REQ-01",
+    "LIM-08"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-09, REQ-69, REQ-42",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "REQ-31, REQ-22, REQ-67, OUT-03, OUT-09",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "REQ-57, REQ-66",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 three or more extra parts; 2 one or two; 3 none"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 3",
+     "levels": "1 custom core algorithm; 2 standard algorithm with glue; 3 standard component as is"
+    },
+    {
+     "id": "O3",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 redoes downstream blocks; 2 changes one interface; 3 swappable behind same interface"
+    }
+   ],
+   "criteria_file": "substages/02.5-criteria.md",
+   "criteria_sha256": "e32cd3a70646bb6857b0f215ec9da42bfc6dce3be4705da83d71fb02e6f68f79",
+   "alternatives": [
+    {
+     "id": "S1",
+     "summary": "averaged FFT power spectrum (periodogram family), channel power by integrating over each channel bandwidth",
+     "source": "SOL-03"
+    },
+    {
+     "id": "S2",
+     "summary": "per-channel digital filter bank with power detectors",
+     "source": "decision-classes"
+    },
+    {
+     "id": "S3",
+     "summary": "narrowband single-channel tuning, one measurement per channel",
+     "source": "decision-classes"
+    }
+   ],
+   "dominance": null,
+   "cells": [
+    {
+     "alternative": "S1",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "gives a power spectrum with channel markers (REQ-42) and channel power over 256 kHz (REQ-69); bin spacing derived in Ctx 03 for REQ-50",
+     "cita": "REQ-42, REQ-69",
+     "reason": "one spectrum serves views and per-channel integration"
+    },
+    {
+     "alternative": "S2",
+     "criterion": "E1",
+     "verdict": "unverified",
+     "values": "199 channels x filter; no power spectrum for REQ-42 without an extra block",
+     "cita": "REQ-42",
+     "reason": "not shown to meet REQ-42 alone"
+    },
+    {
+     "alternative": "S3",
+     "criterion": "E1",
+     "verdict": "unverified",
+     "values": "199 channels (REQ-02) retuned within a 10 s scan period (REQ-01); retune and settle time not stated",
+     "cita": "REQ-01, REQ-02, SRC-02-01 ('Not stated')",
+     "reason": "cannot be shown to fit; not chosen"
+    },
+    {
+     "alternative": "S1",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "no restricted element",
+     "cita": "REQ-31",
+     "reason": "none"
+    },
+    {
+     "alternative": "S2",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "no restricted element",
+     "cita": "REQ-31",
+     "reason": "none"
+    },
+    {
+     "alternative": "S3",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "no restricted element",
+     "cita": "REQ-31",
+     "reason": "none"
+    },
+    {
+     "alternative": "S1",
+     "criterion": "E3",
+     "verdict": "unverified",
+     "values": "compute load on the Raspberry Pi 5 not shown",
+     "cita": "SRC-02-02",
+     "reason": "no benchmark read; Ctx 03 verifies"
+    },
+    {
+     "alternative": "S2",
+     "criterion": "E3",
+     "verdict": "unverified",
+     "values": "compute load not shown",
+     "cita": "SRC-02-02",
+     "reason": "same"
+    },
+    {
+     "alternative": "S1",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0 extra parts",
+     "cita": "MVP 2",
+     "reason": "one block"
+    },
+    {
+     "alternative": "S2",
+     "criterion": "O1",
+     "verdict": "2",
+     "values": "filter bank plus spectrum block",
+     "cita": "MVP 2",
+     "reason": "extra block"
+    },
+    {
+     "alternative": "S1",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "standard algorithm",
+     "cita": "MVP 3",
+     "reason": "FFT is standard"
+    },
+    {
+     "alternative": "S2",
+     "criterion": "O2",
+     "verdict": "2",
+     "values": "standard with glue",
+     "cita": "MVP 3",
+     "reason": "glue"
+    },
+    {
+     "alternative": "S1",
+     "criterion": "O3",
+     "verdict": "3",
+     "values": "same interface for any estimator",
+     "cita": "MVP 4",
+     "reason": "swappable"
+    },
+    {
+     "alternative": "S2",
+     "criterion": "O3",
+     "verdict": "3",
+     "values": "same",
+     "cita": "MVP 4",
+     "reason": "swappable"
+    },
+    {
+     "alternative": "S3",
+     "criterion": "E3",
+     "verdict": "unverified",
+     "values": "retuning 199 channels on the Raspberry Pi 5 + HackRF not described",
+     "cita": "SRC-02-01 ('Not stated')",
+     "reason": "not chosen"
+    }
+   ],
+   "robustness": "S3 is unverified on E1 and S2 is unverified on E1 where S1 passes; ignoring the ordinal criteria changes nothing.",
+   "chosen": "S1",
+   "procedencia": "propuesto",
+   "figures": [],
+   "closes": [],
+   "locked_v1": false
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-16",
+   "class": "detector",
+   "substage": "02.5",
+   "question": "Which family of detector produces Occupied, Free or Uncertain?",
+   "reqs": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06",
+    "REQ-07",
+    "REQ-08"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-03, REQ-06",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "REQ-31, REQ-22, REQ-67, OUT-03, OUT-09",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "REQ-57, REQ-66",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 three or more extra parts; 2 one or two; 3 none"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 3",
+     "levels": "1 custom core algorithm; 2 standard algorithm with glue; 3 standard component as is"
+    },
+    {
+     "id": "O3",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 redoes downstream blocks; 2 changes one interface; 3 swappable behind same interface"
+    }
+   ],
+   "criteria_file": "substages/02.5-criteria.md",
+   "criteria_sha256": "e32cd3a70646bb6857b0f215ec9da42bfc6dce3be4705da83d71fb02e6f68f79",
+   "alternatives": [
+    {
+     "id": "D1",
+     "summary": "energy detector against a verified noise-floor reference, with an Uncertain band",
+     "source": "SOL-03"
+    },
+    {
+     "id": "D2",
+     "summary": "cyclostationary detection",
+     "source": "SOL-11"
+    },
+    {
+     "id": "D3",
+     "summary": "FM-specific detection by demodulation (pilot or RDS)",
+     "source": "SOL-11"
+    }
+   ],
+   "dominance": null,
+   "cells": [
+    {
+     "alternative": "D1",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "outputs Occupied/Free/Uncertain; Free only with release margin >= 10 dB above verified noise",
+     "cita": "REQ-03, REQ-06, REQ-07",
+     "reason": "detection probability >= 95 % at SNR >= 0 dB is verified in Ctx 03 (AC-04), not shown here"
+    },
+    {
+     "alternative": "D2",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "outputs three states",
+     "cita": "REQ-03",
+     "reason": "SOL-11 names it only as an upgrade path"
+    },
+    {
+     "alternative": "D3",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "outputs three states for FM only",
+     "cita": "REQ-03",
+     "reason": "needs demodulation"
+    },
+    {
+     "alternative": "D1",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "no demodulation",
+     "cita": "OUT-03",
+     "reason": "none"
+    },
+    {
+     "alternative": "D2",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "no demodulation",
+     "cita": "OUT-03",
+     "reason": "none"
+    },
+    {
+     "alternative": "D3",
+     "criterion": "E2",
+     "verdict": "fail",
+     "values": "demodulation of audio-bearing signal",
+     "cita": "OUT-03",
+     "reason": "demodulation/recording of audio is out of scope; RDS demodulation not required by any REQ"
+    },
+    {
+     "alternative": "D1",
+     "criterion": "E3",
+     "verdict": "unverified",
+     "values": "compute load not shown",
+     "cita": "SRC-02-02",
+     "reason": "Ctx 03"
+    },
+    {
+     "alternative": "D2",
+     "criterion": "E3",
+     "verdict": "unverified",
+     "values": "higher compute load, not shown",
+     "cita": "SRC-02-02",
+     "reason": "Ctx 03"
+    },
+    {
+     "alternative": "D1",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0 extra parts",
+     "cita": "MVP 2",
+     "reason": "one block"
+    },
+    {
+     "alternative": "D2",
+     "criterion": "O1",
+     "verdict": "1",
+     "values": "needs cyclic spectral estimator block",
+     "cita": "MVP 2",
+     "reason": "three or more extra parts in the chain"
+    },
+    {
+     "alternative": "D1",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "standard component",
+     "cita": "MVP 3",
+     "reason": "energy detection is standard"
+    },
+    {
+     "alternative": "D2",
+     "criterion": "O2",
+     "verdict": "1",
+     "values": "custom core algorithm",
+     "cita": "MVP 3",
+     "reason": "custom"
+    },
+    {
+     "alternative": "D1",
+     "criterion": "O3",
+     "verdict": "3",
+     "values": "swappable behind the state interface",
+     "cita": "MVP 4",
+     "reason": "upgrade to D2 later"
+    },
+    {
+     "alternative": "D2",
+     "criterion": "O3",
+     "verdict": "3",
+     "values": "swappable",
+     "cita": "MVP 4",
+     "reason": "same"
+    }
+   ],
+   "robustness": "D3 fails E2 and D2 is below D1 on O1 and O2; ignoring O1 and O2 would leave D1 and D2 tied. D2 stays in beyond-MVP as the upgrade path of SOL-11.",
+   "chosen": "D1",
+   "procedencia": "propuesto",
+   "figures": [],
+   "closes": [],
+   "locked_v1": false
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-17",
+   "class": "calibration",
+   "substage": "02.5",
+   "question": "Does a calibration exist, what does it calibrate and when does it run?",
+   "reqs": [
+    "REQ-09",
+    "REQ-10",
+    "REQ-17",
+    "REQ-18",
+    "REQ-19",
+    "REQ-20",
+    "REQ-21",
+    "REQ-38",
+    "REQ-58"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-17",
+     "levels": null
+    }
+   ],
+   "criteria_file": null,
+   "criteria_sha256": null,
+   "alternatives": [],
+   "dominance": "REQ-17 requires an amplitude correction established against a reference source traceable to a national or international standard, REQ-20 a different independent instrument to verify, REQ-19 periodic verification, REQ-21 withholding power when it cannot be demonstrated. A calibration therefore exists: it calibrates received channel power at the receiver reference plane (REQ-09) with the deployed measurement configuration (REQ-58); it runs at commissioning, at every interval of REQ-19 (value DFR-02, Ctx 03), and after any configuration change (REQ-58). Discarded: no calibration (fails REQ-17); calibration by manufacturer data only (not traceable per REQ-17).",
+   "cells": [
+    {
+     "alternative": "on-site-calibration",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "reference traceable to national/international standard = required",
+     "cita": "REQ-17",
+     "reason": "only option that meets it"
+    }
+   ],
+   "robustness": "No ordinal criteria.",
+   "chosen": "on-site-calibration",
+   "procedencia": "derivado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": false
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-18",
+   "class": "sweep-strategy",
+   "substage": "02.5",
+   "question": "What type of channel-visiting strategy covers the band?",
+   "reqs": [
+    "REQ-01",
+    "REQ-02",
+    "LIM-03",
+    "LIM-08",
+    "REQ-69"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-01, REQ-02, LIM-03",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "REQ-31, REQ-22, REQ-67, OUT-03, OUT-09",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "REQ-57, REQ-66",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 three or more extra parts; 2 one or two; 3 none"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 3",
+     "levels": "1 custom core algorithm; 2 standard algorithm with glue; 3 standard component as is"
+    },
+    {
+     "id": "O3",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 redoes downstream blocks; 2 changes one interface; 3 swappable behind same interface"
+    }
+   ],
+   "criteria_file": "substages/02.5-criteria.md",
+   "criteria_sha256": "e32cd3a70646bb6857b0f215ec9da42bfc6dce3be4705da83d71fb02e6f68f79",
+   "alternatives": [
+    {
+     "id": "W1",
+     "summary": "single wideband capture of the whole band",
+     "source": "decision-classes"
+    },
+    {
+     "id": "W2",
+     "summary": "stepped captures of contiguous spans, each processed by the estimator",
+     "source": "decision-classes"
+    },
+    {
+     "id": "W3",
+     "summary": "continuous firmware-driven sweep",
+     "source": "decision-classes"
+    }
+   ],
+   "dominance": null,
+   "cells": [
+    {
+     "alternative": "W1",
+     "criterion": "E1",
+     "verdict": "fail",
+     "values": "span needed = (107.9 MHz + 128 kHz) - (88.1 MHz - 128 kHz) = 20.056 MHz > 20 Msps",
+     "cita": "REQ-02, REQ-69, LIM-03, LIM-08",
+     "reason": "derivation: channel edges plus half of 256 kHz; 20.056 MHz exceeds the 20 Msps sample rate ceiling, so not all channels are covered in one capture"
+    },
+    {
+     "alternative": "W2",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "two or more captures cover 20.056 MHz; number and dwell fixed in Ctx 03 to fit 10 s",
+     "cita": "REQ-01, REQ-02",
+     "reason": "scan period feasibility verified in Ctx 03 (AC-01)"
+    },
+    {
+     "alternative": "W3",
+     "criterion": "E1",
+     "verdict": "unverified",
+     "values": "firmware sweep not described in SRC-02-01",
+     "cita": "SRC-02-01 ('Not stated')",
+     "reason": "no source"
+    },
+    {
+     "alternative": "W1",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "none",
+     "cita": "REQ-22",
+     "reason": "none"
+    },
+    {
+     "alternative": "W2",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "none",
+     "cita": "REQ-22",
+     "reason": "none"
+    },
+    {
+     "alternative": "W3",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "none",
+     "cita": "REQ-22",
+     "reason": "none"
+    },
+    {
+     "alternative": "W2",
+     "criterion": "E3",
+     "verdict": "unverified",
+     "values": "needs retune time of the HackRF, not stated",
+     "cita": "SRC-02-01",
+     "reason": "Ctx 03"
+    },
+    {
+     "alternative": "W2",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0 extra parts",
+     "cita": "MVP 2",
+     "reason": "one scheduler block"
+    },
+    {
+     "alternative": "W2",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "standard",
+     "cita": "MVP 3",
+     "reason": "step loop"
+    },
+    {
+     "alternative": "W2",
+     "criterion": "O3",
+     "verdict": "3",
+     "values": "swappable",
+     "cita": "MVP 4",
+     "reason": "same interface"
+    },
+    {
+     "alternative": "W3",
+     "criterion": "E3",
+     "verdict": "unverified",
+     "values": "firmware sweep on the Raspberry Pi 5 not described",
+     "cita": "SRC-02-01",
+     "reason": "no source; not chosen"
+    }
+   ],
+   "robustness": "W1 fails E1 by derivation; W3 unverified. Only W2 passes without an unverified cell on E1.",
+   "chosen": "W2",
+   "procedencia": "derivado",
+   "figures": [
+    {
+     "value": 20.056,
+     "unit": "MHz",
+     "procedencia": "derivado",
+     "cita": "REQ-02, REQ-69, LIM-08, LIM-03",
+     "derivation": "(107.9e6 + 128e3) - (88.1e6 - 128e3) = 20.056e6 Hz, compared with 20e6 sample/s"
+    }
+   ],
+   "closes": [],
+   "locked_v1": false
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-19",
+   "class": "inter-block-representation",
+   "substage": "02.5",
+   "question": "What representation passes between blocks?",
+   "reqs": [
+    "REQ-12",
+    "REQ-27",
+    "REQ-29",
+    "REQ-30",
+    "REQ-45",
+    "REQ-59"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-12, REQ-29, REQ-30, REQ-59",
+     "levels": null
+    }
+   ],
+   "criteria_file": null,
+   "criteria_sha256": null,
+   "alternatives": [],
+   "dominance": "Downstream of the estimator the chain passes one record per channel per scan: calibrated power (dBm at the reference plane), its uncertainty and basis, validity states and flags (clipping, overflow, dropped frame, calibration state), gain state and calibration identifier, occupancy state with its inputs, and the comparison with the station-assignment reference; plus one health record per scan and the spectrum of the current scan for REQ-42. Raw I/Q stays inside the acquisition and estimation blocks. Discarded: passing raw samples across every block (adds load and no REQ needs raw data downstream).",
+   "cells": [
+    {
+     "alternative": "channel-scan-record",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "every output carries value, uncertainty, limit/absence, comparison; report carries gain state, calibration id and Free inputs",
+     "cita": "REQ-12, REQ-29, REQ-30, REQ-59",
+     "reason": "record fields cover the REQ content; schemas in Ctx 03"
+    }
+   ],
+   "robustness": "No ordinal criteria.",
+   "chosen": "channel-scan-record",
+   "procedencia": "derivado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": false
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-20",
+   "class": "error-handling",
+   "substage": "02.5",
+   "question": "What is the strategy for failures at each boundary?",
+   "reqs": [
+    "REQ-21",
+    "REQ-24",
+    "REQ-25",
+    "REQ-26",
+    "REQ-27",
+    "REQ-37",
+    "REQ-38",
+    "REQ-48"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-21, REQ-24, REQ-25",
+     "levels": null
+    }
+   ],
+   "criteria_file": null,
+   "criteria_sha256": null,
+   "alternatives": [],
+   "dominance": "Failures are made visible and never hidden: at acquisition a receive overflow, dropped frame or full-scale sample flags the affected records, withholds their power values and releases their occupancy as Uncertain (REQ-24, REQ-25, REQ-26); at calibration, a correction that cannot be demonstrated flags and withholds (REQ-21) and raises the alert of REQ-38; a health record per scan feeds the offline alert (REQ-27, REQ-37); a supervisor restarts a stopped process so that availability reaches REQ-48. Discarded: silent retry or interpolation of lost data (contradicts REQ-25 and REQ-14).",
+   "cells": [
+    {
+     "alternative": "flag-withhold-supervise",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "released power values on flagged records = 0",
+     "cita": "REQ-21, REQ-24, REQ-25",
+     "reason": "strategy withholds them; codes, retries and limits in Ctx 03"
+    }
+   ],
+   "robustness": "No ordinal criteria.",
+   "chosen": "flag-withhold-supervise",
+   "procedencia": "derivado",
+   "figures": [],
+   "closes": [],
+   "locked_v1": false
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-21",
+   "class": "storage",
+   "substage": "02.5",
+   "question": "What is stored, at what level and where?",
+   "reqs": [
+    "REQ-31",
+    "REQ-62",
+    "REQ-73",
+    "REQ-18",
+    "REQ-52",
+    "REQ-16",
+    "REQ-70",
+    "REQ-43"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-43, REQ-62, REQ-73",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "REQ-31, REQ-22, REQ-67, OUT-03, OUT-09",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "REQ-57, REQ-66",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 three or more extra parts; 2 one or two; 3 none"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 3",
+     "levels": "1 custom core algorithm; 2 standard algorithm with glue; 3 standard component as is"
+    },
+    {
+     "id": "O3",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 redoes downstream blocks; 2 changes one interface; 3 swappable behind same interface"
+    }
+   ],
+   "criteria_file": "substages/02.5-criteria.md",
+   "criteria_sha256": "e32cd3a70646bb6857b0f215ec9da42bfc6dce3be4705da83d71fb02e6f68f79",
+   "alternatives": [
+    {
+     "id": "ST1",
+     "summary": "time-series database on disk for all records",
+     "source": "SOL-06"
+    },
+    {
+     "id": "ST2",
+     "summary": "volatile in-memory history; screening report and calibration records as files on disk; node configuration as declarative data files",
+     "source": "SOL-06 (rejected part), Q-02-02"
+    },
+    {
+     "id": "ST3",
+     "summary": "in-memory time-series database",
+     "source": "SOL-06"
+    }
+   ],
+   "dominance": null,
+   "cells": [
+    {
+     "alternative": "ST1",
+     "criterion": "E2",
+     "verdict": "fail",
+     "values": "real-time monitoring records saved to disk > 0",
+     "cita": "REQ-31",
+     "reason": "contradicts the restriction and the answer to Q-02-02"
+    },
+    {
+     "alternative": "ST2",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "history only in volatile memory; only the screening report on disk",
+     "cita": "REQ-31, Q-02-02 answer",
+     "reason": "answer of the person (feedback.md line 6)"
+    },
+    {
+     "alternative": "ST3",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "no disk save of real-time records",
+     "cita": "REQ-31",
+     "reason": "memory only"
+    },
+    {
+     "alternative": "ST1",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "history over 24 h available",
+     "cita": "REQ-43",
+     "reason": "would serve views"
+    },
+    {
+     "alternative": "ST2",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "24 h history in memory; report written as results are produced (REQ-73); calibration records retained (REQ-18); configuration as data supports REQ-52",
+     "cita": "REQ-43, REQ-73, REQ-18, REQ-52",
+     "reason": "history lost on restart accepted in Q-02-02"
+    },
+    {
+     "alternative": "ST3",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "24 h in memory",
+     "cita": "REQ-43",
+     "reason": "needs a database process"
+    },
+    {
+     "alternative": "ST2",
+     "criterion": "E3",
+     "verdict": "unverified",
+     "values": "memory needed for 24 h history vs board RAM (option A RAM variant not fixed)",
+     "cita": "SRC-02-02",
+     "reason": "Ctx 03 sizes it"
+    },
+    {
+     "alternative": "ST2",
+     "criterion": "O1",
+     "verdict": "3",
+     "values": "0 extra parts",
+     "cita": "MVP 2",
+     "reason": "files plus in-memory structure"
+    },
+    {
+     "alternative": "ST3",
+     "criterion": "O1",
+     "verdict": "2",
+     "values": "one database process",
+     "cita": "MVP 2",
+     "reason": "extra part"
+    },
+    {
+     "alternative": "ST2",
+     "criterion": "O2",
+     "verdict": "2",
+     "values": "standard with glue",
+     "cita": "MVP 3",
+     "reason": "glue"
+    },
+    {
+     "alternative": "ST3",
+     "criterion": "O2",
+     "verdict": "3",
+     "values": "standard component",
+     "cita": "MVP 3",
+     "reason": "database"
+    },
+    {
+     "alternative": "ST2",
+     "criterion": "O3",
+     "verdict": "3",
+     "values": "swappable",
+     "cita": "MVP 4",
+     "reason": "same"
+    },
+    {
+     "alternative": "ST3",
+     "criterion": "O3",
+     "verdict": "2",
+     "values": "one interface",
+     "cita": "MVP 4",
+     "reason": "query interface"
+    },
+    {
+     "alternative": "ST3",
+     "criterion": "E3",
+     "verdict": "unverified",
+     "values": "memory for 24 h history on the board RAM not shown",
+     "cita": "SRC-02-02",
+     "reason": "Ctx 03"
+    }
+   ],
+   "robustness": "ST1 fails E2 regardless of ordinals; between ST2 and ST3 ignoring O1 would favour ST3 on O2, so O1 (fewest parts) is the debatable criterion.",
+   "chosen": "ST2",
+   "procedencia": "propuesto",
+   "figures": [],
+   "closes": [],
+   "locked_v1": false
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-22",
+   "class": "reporting",
+   "substage": "02.5",
+   "question": "What is reported, to whom, and through what?",
+   "reqs": [
+    "REQ-41",
+    "REQ-42",
+    "REQ-43",
+    "REQ-44",
+    "REQ-46",
+    "REQ-62",
+    "REQ-67",
+    "REQ-34",
+    "REQ-36",
+    "REQ-37",
+    "REQ-38",
+    "REQ-39"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-41, REQ-42, REQ-43, REQ-44, REQ-46",
+     "levels": null
+    },
+    {
+     "id": "E2",
+     "kind": "eliminatory",
+     "derives_from": "REQ-31, REQ-22, REQ-67, OUT-03, OUT-09",
+     "levels": null
+    },
+    {
+     "id": "E3",
+     "kind": "eliminatory",
+     "derives_from": "REQ-57, REQ-66",
+     "levels": null
+    },
+    {
+     "id": "O1",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 2",
+     "levels": "1 three or more extra parts; 2 one or two; 3 none"
+    },
+    {
+     "id": "O2",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 3",
+     "levels": "1 custom core algorithm; 2 standard algorithm with glue; 3 standard component as is"
+    },
+    {
+     "id": "O3",
+     "kind": "ordinal",
+     "derives_from": "MVP criterion 4",
+     "levels": "1 redoes downstream blocks; 2 changes one interface; 3 swappable behind same interface"
+    }
+   ],
+   "criteria_file": "substages/02.5-criteria.md",
+   "criteria_sha256": "e32cd3a70646bb6857b0f215ec9da42bfc6dce3be4705da83d71fb02e6f68f79",
+   "alternatives": [
+    {
+     "id": "RP1",
+     "summary": "stock dashboard product fed by an on-disk time-series database",
+     "source": "SOL-06, SOL-07"
+    },
+    {
+     "id": "RP2",
+     "summary": "lightweight web service on the node: views from the in-memory history, alert presentation, report download, rule-based alert engine, no login",
+     "source": "SOL-03"
+    }
+   ],
+   "dominance": null,
+   "cells": [
+    {
+     "alternative": "RP1",
+     "criterion": "E2",
+     "verdict": "fail",
+     "values": "needs on-disk records (DEC-21 ST1 fails REQ-31)",
+     "cita": "REQ-31",
+     "reason": "depends on a rejected store"
+    },
+    {
+     "alternative": "RP2",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "web views of REQ-41..44, alerts shown (REQ-46), saved report available (REQ-62)",
+     "cita": "REQ-41..44, REQ-46, REQ-62",
+     "reason": "views from the in-memory history"
+    },
+    {
+     "alternative": "RP2",
+     "criterion": "E2",
+     "verdict": "pass",
+     "values": "no role restriction",
+     "cita": "REQ-67",
+     "reason": "no login by design (REQ-67)"
+    },
+    {
+     "alternative": "RP2",
+     "criterion": "E3",
+     "verdict": "unverified",
+     "values": "web serving load on the board not shown",
+     "cita": "SRC-02-02",
+     "reason": "Ctx 03"
+    },
+    {
+     "alternative": "RP2",
+     "criterion": "O1",
+     "verdict": "2",
+     "values": "one web service plus alert engine",
+     "cita": "MVP 2",
+     "reason": "two parts"
+    },
+    {
+     "alternative": "RP2",
+     "criterion": "O2",
+     "verdict": "2",
+     "values": "standard web framework with custom views",
+     "cita": "MVP 3",
+     "reason": "glue"
+    },
+    {
+     "alternative": "RP2",
+     "criterion": "O3",
+     "verdict": "3",
+     "values": "swappable",
+     "cita": "MVP 4",
+     "reason": "same data interface"
+    }
+   ],
+   "robustness": "RP1 is eliminated by DEC-21 regardless of ordinals.",
+   "chosen": "RP2",
+   "procedencia": "propuesto",
+   "figures": [],
+   "closes": [],
+   "locked_v1": false
+  },
+  {
+   "type": "DEC",
+   "id": "DEC-23",
+   "class": "calibration",
+   "substage": "02.5",
+   "question": "How is reproducibility at another site shown (closes DFR-04)?",
+   "reqs": [
+    "REQ-51",
+    "REQ-10",
+    "REQ-04",
+    "REQ-05",
+    "REQ-11"
+   ],
+   "criteria": [
+    {
+     "id": "E1",
+     "kind": "eliminatory",
+     "derives_from": "REQ-51",
+     "levels": null
+    }
+   ],
+   "criteria_file": null,
+   "criteria_sha256": null,
+   "alternatives": [],
+   "dominance": "REQ-51 requires the measurement, the screening and the evidence reports to be reproducible at another site; ASM-07 (confirmed by the person in Ctx 00 round 3) says it is judged by comparing the results of the repeat at another site with the first site quantity by quantity. Procedure type: repeat the same configuration, built from the same characteristic cards, at another site with its own calibration and independent reference. Agreement rule (propuesto, for the person to approve at V2): (1) calibrated power: the two sites' values for a channel agree if their difference is within the combination of their reported uncertainties (REQ-11); (2) occupancy: each site independently meets REQ-04 (>= 95 % detection at SNR >= 0 dB) and REQ-05 (<= 5 % false alarm); (3) reports: both carry all fields of REQ-12. Steps, sample sizes and the choice of coverage factor go to Ctx 03. Discarded: agreement by identical numbers (ignores the stated uncertainty).",
+   "cells": [
+    {
+     "alternative": "two-site-comparison",
+     "criterion": "E1",
+     "verdict": "pass",
+     "values": "quantities compared = quantities of SM-02, SM-03a, SM-03b per ASM-07",
+     "cita": "REQ-51, ASM-07",
+     "reason": "rule anchored in REQ-04, REQ-05, REQ-11"
+    }
+   ],
+   "robustness": "The agreement rule is the debatable part; it is shown for approval at V2.",
+   "chosen": "two-site-comparison",
+   "procedencia": "propuesto",
+   "figures": [],
+   "closes": [
+    "DFR-04"
+   ],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-07",
+   "name": "Acquisition service",
+   "function": "stream I/Q from the SDR in stepped captures, detect and count lost frames, overflow and full-scale samples, record gain settings",
+   "chain_position": "host input",
+   "realization": "software",
+   "reqs": [
+    "REQ-01",
+    "REQ-22",
+    "REQ-23",
+    "REQ-24",
+    "REQ-25",
+    "REQ-26",
+    "REQ-57",
+    "LIM-03"
+   ],
+   "decided_by": [
+    "DEC-18",
+    "DEC-20"
+   ],
+   "characteristics": [
+    {
+     "text": "stream I/Q from the SDR in stepped captures, detect and count lost frames, overflow and full-scale samples, record gain settings",
+     "derives_from": "REQ-01, REQ-22, REQ-23"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "reads CMP-05 over USB; feeds CMP-08",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-08",
+   "name": "Spectral estimation and channel power",
+   "function": "turn I/Q into a power spectrum and integrated channel power, map spectrum to channel frequency",
+   "chain_position": "host processing",
+   "realization": "software",
+   "reqs": [
+    "REQ-02",
+    "REQ-09",
+    "REQ-42",
+    "REQ-50",
+    "REQ-56",
+    "REQ-69"
+   ],
+   "decided_by": [
+    "DEC-15"
+   ],
+   "characteristics": [
+    {
+     "text": "turn I/Q into a power spectrum and integrated channel power, map spectrum to channel frequency",
+     "derives_from": "REQ-02, REQ-09, REQ-42"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "consumes CMP-07; produces uncalibrated channel power and the current spectrum",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-09",
+   "name": "Calibration manager",
+   "function": "hold the amplitude correction, its record, validity and verification state; apply the correction; withhold power values when not demonstrated",
+   "chain_position": "host processing",
+   "realization": "software",
+   "reqs": [
+    "REQ-17",
+    "REQ-18",
+    "REQ-19",
+    "REQ-20",
+    "REQ-21",
+    "REQ-38",
+    "REQ-58"
+   ],
+   "decided_by": [
+    "DEC-17",
+    "DEC-20"
+   ],
+   "characteristics": [
+    {
+     "text": "hold the amplitude correction, its record, validity and verification state; apply the correction; withhold power values when not demonstrated",
+     "derives_from": "REQ-17, REQ-18, REQ-19"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "consumes CMP-08 output; keeps calibration records as files (DEC-21)",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-10",
+   "name": "Occupancy detector",
+   "function": "release Occupied, Free or Uncertain per channel per scan with validity flags, duty cycle and Uncertain fraction",
+   "chain_position": "host processing",
+   "realization": "software",
+   "reqs": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06",
+    "REQ-07",
+    "REQ-08",
+    "REQ-14"
+   ],
+   "decided_by": [
+    "DEC-16",
+    "DEC-20"
+   ],
+   "characteristics": [
+    {
+     "text": "release Occupied, Free or Uncertain per channel per scan with validity flags, duty cycle and Uncertain fraction",
+     "derives_from": "REQ-03, REQ-04, REQ-05"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "consumes calibrated power from CMP-09 and flags from CMP-07",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-11",
+   "name": "Assignment comparator",
+   "function": "compare each released occupancy state with the site station-assignment reference",
+   "chain_position": "host processing",
+   "realization": "software",
+   "reqs": [
+    "REQ-15",
+    "REQ-16"
+   ],
+   "decided_by": [
+    "DEC-19"
+   ],
+   "characteristics": [
+    {
+     "text": "compare each released occupancy state with the site station-assignment reference",
+     "derives_from": "REQ-15, REQ-16"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "consumes CMP-10 and the reference from CMP-17; feeds CMP-12",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-12",
+   "name": "Record builder",
+   "function": "build the channel-scan record and the health record per scan with value, uncertainty, limit or its absence, comparison and provenance fields",
+   "chain_position": "host processing",
+   "realization": "software",
+   "reqs": [
+    "REQ-12",
+    "REQ-13",
+    "REQ-27",
+    "REQ-29",
+    "REQ-30",
+    "REQ-59"
+   ],
+   "decided_by": [
+    "DEC-19"
+   ],
+   "characteristics": [
+    {
+     "text": "build the channel-scan record and the health record per scan with value, uncertainty, limit or its absence, comparison and provenance fields",
+     "derives_from": "REQ-12, REQ-13, REQ-27"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "consumes CMP-09 (calibration data), CMP-10 (released states), CMP-11 (comparison) and the UTC stamp of CMP-18; feeds CMP-13, CMP-14, CMP-15",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-13",
+   "name": "History store (volatile)",
+   "function": "keep recent records in memory for the views and the drift alert; never written to disk",
+   "chain_position": "host storage",
+   "realization": "software",
+   "reqs": [
+    "REQ-31",
+    "REQ-39",
+    "REQ-41",
+    "REQ-43"
+   ],
+   "decided_by": [
+    "DEC-21"
+   ],
+   "characteristics": [
+    {
+     "text": "keep recent records in memory for the views and the drift alert; never written to disk",
+     "derives_from": "REQ-31, REQ-39, REQ-41"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "fed by CMP-12; read by CMP-15 and CMP-16",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-14",
+   "name": "Report writer",
+   "function": "save the screening report to disk as results are produced, with date and time, execution time and location",
+   "chain_position": "host storage",
+   "realization": "software",
+   "reqs": [
+    "REQ-62",
+    "REQ-73",
+    "REQ-31",
+    "REQ-70",
+    "REQ-74"
+   ],
+   "decided_by": [
+    "DEC-21"
+   ],
+   "characteristics": [
+    {
+     "text": "save the screening report to disk as results are produced, with date and time, execution time and location",
+     "derives_from": "REQ-62, REQ-73, REQ-31"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "fed by CMP-12; read by CMP-16 for download",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-15",
+   "name": "Alert engine",
+   "function": "raise channel-silent, unexpected-occupancy, sensor-offline, calibration-not-demonstrated and noise-floor-drift alerts by rules over the records",
+   "chain_position": "host processing",
+   "realization": "software",
+   "reqs": [
+    "REQ-34",
+    "REQ-35",
+    "REQ-36",
+    "REQ-37",
+    "REQ-38",
+    "REQ-39",
+    "REQ-40"
+   ],
+   "decided_by": [
+    "DEC-22"
+   ],
+   "characteristics": [
+    {
+     "text": "raise channel-silent, unexpected-occupancy, sensor-offline, calibration-not-demonstrated and noise-floor-drift alerts by rules over the records",
+     "derives_from": "REQ-34, REQ-35, REQ-36"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "reads CMP-12 and CMP-13; feeds CMP-16 web service",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-16",
+   "name": "Web service",
+   "function": "serve the four web views, present alerts, offer report download, with no access restriction",
+   "chain_position": "host output",
+   "realization": "software",
+   "reqs": [
+    "REQ-41",
+    "REQ-42",
+    "REQ-43",
+    "REQ-44",
+    "REQ-45",
+    "REQ-46",
+    "REQ-67"
+   ],
+   "decided_by": [
+    "DEC-22"
+   ],
+   "characteristics": [
+    {
+     "text": "serve the four web views, present alerts, offer report download, with no access restriction",
+     "derives_from": "REQ-41, REQ-42, REQ-43"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "reads CMP-13, CMP-14, CMP-15",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-17",
+   "name": "Site configuration",
+   "function": "hold node configuration as data: location, station-assignment reference, run time, mapping-error limit, alert settings; lets another node be configured without code changes",
+   "chain_position": "host configuration",
+   "realization": "software",
+   "reqs": [
+    "REQ-16",
+    "REQ-52",
+    "REQ-70",
+    "REQ-74",
+    "REQ-75"
+   ],
+   "decided_by": [
+    "DEC-21"
+   ],
+   "characteristics": [
+    {
+     "text": "hold node configuration as data: location, station-assignment reference, run time, mapping-error limit, alert settings; lets another node be configured without code changes",
+     "derives_from": "REQ-16, REQ-52, REQ-70"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "read by CMP-07, CMP-11, CMP-14, CMP-15",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-18",
+   "name": "Time service",
+   "function": "keep the node clock adjusted from a network time source and stamp each scan in UTC",
+   "chain_position": "host service",
+   "realization": "software",
+   "reqs": [
+    "REQ-28",
+    "REQ-71"
+   ],
+   "decided_by": [
+    "DEC-12"
+   ],
+   "characteristics": [
+    {
+     "text": "keep the node clock adjusted from a network time source and stamp each scan in UTC",
+     "derives_from": "REQ-28, REQ-71"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "stamps CMP-12 records; uses the board network interface",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "CMP",
+   "id": "CMP-19",
+   "name": "Supervisor",
+   "function": "restart a stopped process and publish liveness so that a missing health record can be seen",
+   "chain_position": "host service",
+   "realization": "software",
+   "reqs": [
+    "REQ-48",
+    "REQ-27",
+    "REQ-37"
+   ],
+   "decided_by": [
+    "DEC-20"
+   ],
+   "characteristics": [
+    {
+     "text": "restart a stopped process and publish liveness so that a missing health record can be seen",
+     "derives_from": "REQ-48, REQ-27, REQ-37"
+    }
+   ],
+   "range": "TBD-Ctx03",
+   "closure_criterion": "Parameters, schema and tests are specified in Ctx 03.",
+   "integration_note": "watches CMP-07 (the acquisition process); which other processes it restarts is a Ctx 03 detail",
+   "procedencia": "propuesto",
+   "figures": [],
+   "locked_v1": false
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-01",
+   "from": "CMP-05",
+   "to": "CMP-07",
+   "reason": "USB I/Q stream from the SDR",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-02",
+   "from": "CMP-06",
+   "to": "CMP-07",
+   "reason": "host board runs the acquisition service",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-03",
+   "from": "CMP-03",
+   "to": "CMP-06",
+   "reason": "power supply feeds the board",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-04",
+   "from": "CMP-04",
+   "to": "CMP-06",
+   "reason": "enclosure houses the board",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-05",
+   "from": "CMP-01",
+   "to": "CMP-05",
+   "reason": "antenna feeds the SDR port",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-06",
+   "from": "CMP-07",
+   "to": "CMP-08",
+   "reason": "I/Q samples and frame-loss flags",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-07",
+   "from": "CMP-08",
+   "to": "CMP-09",
+   "reason": "uncalibrated channel power",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-08",
+   "from": "CMP-09",
+   "to": "CMP-10",
+   "reason": "calibrated power and calibration state",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-09",
+   "from": "CMP-17",
+   "to": "CMP-11",
+   "reason": "station-assignment reference",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-10",
+   "from": "CMP-10",
+   "to": "CMP-11",
+   "reason": "released occupancy states",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-11",
+   "from": "CMP-09",
+   "to": "CMP-12",
+   "reason": "calibration record id and uncertainty",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-12",
+   "from": "CMP-11",
+   "to": "CMP-12",
+   "reason": "comparison results",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-13",
+   "from": "CMP-18",
+   "to": "CMP-12",
+   "reason": "UTC stamp",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-14",
+   "from": "CMP-12",
+   "to": "CMP-13",
+   "reason": "records for history",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-15",
+   "from": "CMP-12",
+   "to": "CMP-14",
+   "reason": "records for the screening report",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-16",
+   "from": "CMP-17",
+   "to": "CMP-14",
+   "reason": "location and run time",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-17",
+   "from": "CMP-12",
+   "to": "CMP-15",
+   "reason": "records for rules",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-18",
+   "from": "CMP-13",
+   "to": "CMP-15",
+   "reason": "history for drift rule",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-19",
+   "from": "CMP-13",
+   "to": "CMP-16",
+   "reason": "history for views",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-20",
+   "from": "CMP-14",
+   "to": "CMP-16",
+   "reason": "report for download",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-21",
+   "from": "CMP-15",
+   "to": "CMP-16",
+   "reason": "alerts for view",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-22",
+   "from": "CMP-07",
+   "to": "CMP-19",
+   "reason": "process under supervision",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-23",
+   "from": "CMP-06",
+   "to": "CMP-18",
+   "reason": "network interface and clock of the board",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-24",
+   "from": "CMP-07",
+   "to": "CMP-10",
+   "reason": "frame-loss, overflow and clipping flags",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-25",
+   "from": "CMP-17",
+   "to": "CMP-07",
+   "reason": "capture settings from node configuration",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-26",
+   "from": "CMP-17",
+   "to": "CMP-15",
+   "reason": "alert settings from node configuration",
+   "procedencia": "derivado"
+  },
+  {
+   "type": "DEP",
+   "id": "DEP-27",
+   "from": "CMP-10",
+   "to": "CMP-12",
+   "reason": "released occupancy states enter the record",
+   "procedencia": "derivado"
+  }
+ ],
+ "dispositions": [
+  {
+   "upstream_id": "LIM-01",
+   "disposition": "architectural",
+   "reason": "tuning range lower edge >= 1 MHz: SDR must tune down to 88.1 MHz"
+  },
+  {
+   "upstream_id": "LIM-02",
+   "disposition": "architectural",
+   "reason": "tuning range upper edge <= 6000 MHz: SDR covers up to 107.9 MHz"
+  },
+  {
+   "upstream_id": "LIM-03",
+   "disposition": "architectural",
+   "reason": "supported sample rate <= 20 Msps: bounds the sweep and host throughput"
+  },
+  {
+   "upstream_id": "LIM-04",
+   "disposition": "architectural",
+   "reason": "converter resolution <= 8 count: limits dynamic range, drives the gain plan and clipping handling"
+  },
+  {
+   "upstream_id": "LIM-05",
+   "disposition": "architectural",
+   "reason": "stock crystal tolerance <= 20 ppm: drives the frequency-reference element"
+  },
+  {
+   "upstream_id": "LIM-06",
+   "disposition": "detail-for-Ctx03",
+   "reason": "LNA gain upper edge <= 40 dB: a gain value for Ctx 03"
+  },
+  {
+   "upstream_id": "LIM-07",
+   "disposition": "detail-for-Ctx03",
+   "reason": "RF amplifier gain <= 14 dB: a gain value for Ctx 03"
+  },
+  {
+   "upstream_id": "LIM-08",
+   "disposition": "detail-for-Ctx03",
+   "reason": "necessary bandwidth <= 256 kHz: integration bandwidth value for Ctx 03"
+  },
+  {
+   "upstream_id": "LIM-09",
+   "disposition": "not-architectural",
+   "reason": "slow variation <= 10 dB over a day: environment fact, no component changes"
+  },
+  {
+   "upstream_id": "LIM-10",
+   "disposition": "architectural",
+   "reason": "ambient temperature <= 40 degC: enclosure thermal and board operating range"
+  },
+  {
+   "upstream_id": "REQ-01",
+   "disposition": "architectural",
+   "reason": "scan period <= 10 s fixes sweep strategy and sample-rate/host budget"
+  },
+  {
+   "upstream_id": "REQ-02",
+   "disposition": "architectural",
+   "reason": "every channel 88.1-107.9 MHz: sweep coverage and SDR tuning"
+  },
+  {
+   "upstream_id": "REQ-03",
+   "disposition": "architectural",
+   "reason": "occupancy state Occupied/Free/Uncertain: detector output"
+  },
+  {
+   "upstream_id": "REQ-04",
+   "disposition": "architectural",
+   "reason": "detection >= 95 % at SNR >= 0 dB: detector family"
+  },
+  {
+   "upstream_id": "REQ-05",
+   "disposition": "detail-for-Ctx03",
+   "reason": "false alarm <= 5 %: threshold tuning"
+  },
+  {
+   "upstream_id": "REQ-06",
+   "disposition": "architectural",
+   "reason": "Free only with margin >= 10 dB above verified noise: noise verification in flow"
+  },
+  {
+   "upstream_id": "REQ-07",
+   "disposition": "detail-for-Ctx03",
+   "reason": "Uncertain when not releasable: rule logic"
+  },
+  {
+   "upstream_id": "REQ-08",
+   "disposition": "architectural",
+   "reason": "duty cycle and Uncertain fraction per interval: reporting/storage"
+  },
+  {
+   "upstream_id": "REQ-09",
+   "disposition": "architectural",
+   "reason": "calibrated channel power in dBm at reference plane: calibration and estimator"
+  },
+  {
+   "upstream_id": "REQ-10",
+   "disposition": "detail-for-Ctx03",
+   "reason": "absolute error <= 3 dB: calibration procedure and verification"
+  },
+  {
+   "upstream_id": "REQ-11",
+   "disposition": "detail-for-Ctx03",
+   "reason": "uncertainty half-width with basis: values and method"
+  },
+  {
+   "upstream_id": "REQ-12",
+   "disposition": "architectural",
+   "reason": "every output with value, uncertainty, limit, comparison: reporting representation"
+  },
+  {
+   "upstream_id": "REQ-13",
+   "disposition": "detail-for-Ctx03",
+   "reason": "record absence of limit: rule logic"
+  },
+  {
+   "upstream_id": "REQ-14",
+   "disposition": "detail-for-Ctx03",
+   "reason": "no conversion of indeterminate states: rule logic"
+  },
+  {
+   "upstream_id": "REQ-15",
+   "disposition": "architectural",
+   "reason": "compare with station-assignment reference: data input and comparison block"
+  },
+  {
+   "upstream_id": "REQ-16",
+   "disposition": "architectural",
+   "reason": "accept site-specific station-assignment reference: interface"
+  },
+  {
+   "upstream_id": "REQ-17",
+   "disposition": "architectural",
+   "reason": "correction against traceable reference: calibration and reference-source card"
+  },
+  {
+   "upstream_id": "REQ-18",
+   "disposition": "architectural",
+   "reason": "retain calibration records: storage"
+  },
+  {
+   "upstream_id": "REQ-19",
+   "disposition": "detail-for-Ctx03",
+   "reason": "periodic verification interval (DFR-02): value in configuration"
+  },
+  {
+   "upstream_id": "REQ-20",
+   "disposition": "architectural",
+   "reason": "verification reference independent of calibration reference: second reference instrument card"
+  },
+  {
+   "upstream_id": "REQ-21",
+   "disposition": "architectural",
+   "reason": "flag and withhold power when correction not demonstrated: error handling"
+  },
+  {
+   "upstream_id": "REQ-22",
+   "disposition": "detail-for-Ctx03",
+   "reason": "no AGC: configuration of fixed gains"
+  },
+  {
+   "upstream_id": "REQ-23",
+   "disposition": "detail-for-Ctx03",
+   "reason": "record gain settings per acquisition: record content"
+  },
+  {
+   "upstream_id": "REQ-24",
+   "disposition": "architectural",
+   "reason": "clipping flag and withholding: error handling at the capture boundary"
+  },
+  {
+   "upstream_id": "REQ-25",
+   "disposition": "architectural",
+   "reason": "overflow/dropped frame handling: error handling"
+  },
+  {
+   "upstream_id": "REQ-26",
+   "disposition": "architectural",
+   "reason": "detect and count lost frames: acquisition-stream block"
+  },
+  {
+   "upstream_id": "REQ-27",
+   "disposition": "architectural",
+   "reason": "health record per scan: reporting"
+  },
+  {
+   "upstream_id": "REQ-28",
+   "disposition": "architectural",
+   "reason": "UTC timestamp <= 1 ms with no GPS (REQ-71): time source"
+  },
+  {
+   "upstream_id": "REQ-29",
+   "disposition": "detail-for-Ctx03",
+   "reason": "report content gain state and calibration id: schema"
+  },
+  {
+   "upstream_id": "REQ-30",
+   "disposition": "detail-for-Ctx03",
+   "reason": "report content inputs of Free state: schema"
+  },
+  {
+   "upstream_id": "REQ-31",
+   "disposition": "architectural",
+   "reason": "no real-time monitoring records saved to disk: storage constraint"
+  },
+  {
+   "upstream_id": "REQ-32",
+   "disposition": "detail-for-Ctx03",
+   "reason": "label screening evidence: text of outputs"
+  },
+  {
+   "upstream_id": "REQ-33",
+   "disposition": "not-architectural",
+   "reason": "must not establish compliance: prohibition checked on texts, no component"
+  },
+  {
+   "upstream_id": "REQ-34",
+   "disposition": "architectural",
+   "reason": "channel-silent alert: alerting block"
+  },
+  {
+   "upstream_id": "REQ-35",
+   "disposition": "detail-for-Ctx03",
+   "reason": "Uncertain not counted toward silence: rule logic"
+  },
+  {
+   "upstream_id": "REQ-36",
+   "disposition": "architectural",
+   "reason": "unexpected-occupancy alert: alerting block"
+  },
+  {
+   "upstream_id": "REQ-37",
+   "disposition": "architectural",
+   "reason": "sensor-offline alert from missing health records: alerting block"
+  },
+  {
+   "upstream_id": "REQ-38",
+   "disposition": "architectural",
+   "reason": "calibration-not-demonstrated alert: alerting block"
+  },
+  {
+   "upstream_id": "REQ-39",
+   "disposition": "detail-for-Ctx03",
+   "reason": "noise-floor drift alert > 6 dB/24 h: rule value"
+  },
+  {
+   "upstream_id": "REQ-40",
+   "disposition": "detail-for-Ctx03",
+   "reason": "no power alert without limit: rule logic"
+  },
+  {
+   "upstream_id": "REQ-41",
+   "disposition": "architectural",
+   "reason": "web view channel power vs frequency/time: web component"
+  },
+  {
+   "upstream_id": "REQ-42",
+   "disposition": "architectural",
+   "reason": "web view current spectrum with markers: web component"
+  },
+  {
+   "upstream_id": "REQ-43",
+   "disposition": "architectural",
+   "reason": "web view 24 h power and duty cycle: web component"
+  },
+  {
+   "upstream_id": "REQ-44",
+   "disposition": "architectural",
+   "reason": "web view node status: web component"
+  },
+  {
+   "upstream_id": "REQ-45",
+   "disposition": "detail-for-Ctx03",
+   "reason": "draw only released outputs: view logic"
+  },
+  {
+   "upstream_id": "REQ-46",
+   "disposition": "architectural",
+   "reason": "present alerts in web view: web component"
+  },
+  {
+   "upstream_id": "REQ-47",
+   "disposition": "not-architectural",
+   "reason": "umbrella delivery of evidence, realized by REQ-41..46 and REQ-62"
+  },
+  {
+   "upstream_id": "REQ-48",
+   "disposition": "architectural",
+   "reason": "availability >= 95 % over 30 days: supervision/restart, reliable board and power"
+  },
+  {
+   "upstream_id": "REQ-49",
+   "disposition": "not-architectural",
+   "reason": "definition of available state, a measurement rule"
+  },
+  {
+   "upstream_id": "REQ-50",
+   "disposition": "architectural",
+   "reason": "channel mapping error <= 5 kHz at 100 MHz: frequency reference"
+  },
+  {
+   "upstream_id": "REQ-51",
+   "disposition": "architectural",
+   "reason": "reproducible at another site (DFR-04): closed by a Ctx 02 decision"
+  },
+  {
+   "upstream_id": "REQ-52",
+   "disposition": "architectural",
+   "reason": "add node without rewriting code: configuration-driven software architecture"
+  },
+  {
+   "upstream_id": "REQ-53",
+   "disposition": "architectural",
+   "reason": "cost <= 3200 USD: hardware option ranking"
+  },
+  {
+   "upstream_id": "REQ-54",
+   "disposition": "architectural",
+   "reason": "HackRF One mandatory: SDR reference fixed"
+  },
+  {
+   "upstream_id": "REQ-55",
+   "disposition": "detail-for-Ctx03",
+   "reason": "characterize dynamic range and compression: procedure for Ctx 03"
+  },
+  {
+   "upstream_id": "REQ-56",
+   "disposition": "architectural",
+   "reason": "record frequency reference state and correction: frequency-reference element and storage"
+  },
+  {
+   "upstream_id": "REQ-57",
+   "disposition": "architectural",
+   "reason": "sustain sample rate without overflow: host/USB capability"
+  },
+  {
+   "upstream_id": "REQ-58",
+   "disposition": "detail-for-Ctx03",
+   "reason": "measurement config equals calibration config: procedure rule"
+  },
+  {
+   "upstream_id": "REQ-59",
+   "disposition": "detail-for-Ctx03",
+   "reason": "saved report content for Free channels: schema"
+  },
+  {
+   "upstream_id": "REQ-60",
+   "disposition": "detail-for-Ctx03",
+   "reason": "validation record content: Ctx 03 verification"
+  },
+  {
+   "upstream_id": "REQ-61",
+   "disposition": "detail-for-Ctx03",
+   "reason": "72 h field validation: verification procedure"
+  },
+  {
+   "upstream_id": "REQ-62",
+   "disposition": "architectural",
+   "reason": "save screening report to disk: storage and reporting"
+  },
+  {
+   "upstream_id": "REQ-63",
+   "disposition": "architectural",
+   "reason": "operate on 120 V mains: power supply card"
+  },
+  {
+   "upstream_id": "REQ-64",
+   "disposition": "architectural",
+   "reason": "indoors and outdoors: enclosure/support hardware"
+  },
+  {
+   "upstream_id": "REQ-65",
+   "disposition": "architectural",
+   "reason": "dust and rain do not enter: enclosure (DFR-05)"
+  },
+  {
+   "upstream_id": "REQ-66",
+   "disposition": "architectural",
+   "reason": "operate up to 40 degC: enclosure thermal and board range"
+  },
+  {
+   "upstream_id": "REQ-67",
+   "disposition": "architectural",
+   "reason": "all users access web view and reports, no role restriction: access design"
+  },
+  {
+   "upstream_id": "REQ-69",
+   "disposition": "detail-for-Ctx03",
+   "reason": "integrate over 256 kHz: value for Ctx 03"
+  },
+  {
+   "upstream_id": "REQ-70",
+   "disposition": "detail-for-Ctx03",
+   "reason": "user enters location info: configuration field"
+  },
+  {
+   "upstream_id": "REQ-71",
+   "disposition": "architectural",
+   "reason": "no GPS receiver: time source decision"
+  },
+  {
+   "upstream_id": "REQ-72",
+   "disposition": "architectural",
+   "reason": "60 Hz mains: power supply card"
+  },
+  {
+   "upstream_id": "REQ-73",
+   "disposition": "architectural",
+   "reason": "save results as produced during a run: storage strategy"
+  },
+  {
+   "upstream_id": "REQ-74",
+   "disposition": "detail-for-Ctx03",
+   "reason": "configurable record time, minimum 10 min: parameter"
+  },
+  {
+   "upstream_id": "REQ-75",
+   "disposition": "detail-for-Ctx03",
+   "reason": "adjustable mapping-error limit up to 20 kHz: parameter"
+  }
+ ],
+ "dfr": [
+  {
+   "dfr_id": "DFR-01",
+   "etapa_responsable": "implementation",
+   "action": "travels-intact"
+  },
+  {
+   "dfr_id": "DFR-02",
+   "etapa_responsable": "implementation",
+   "action": "travels-intact"
+  },
+  {
+   "dfr_id": "DFR-03",
+   "etapa_responsable": "implementation",
+   "action": "travels-intact"
+  },
+  {
+   "dfr_id": "DFR-04",
+   "etapa_responsable": "Ctx02",
+   "action": "DEC-23"
+  },
+  {
+   "dfr_id": "DFR-05",
+   "etapa_responsable": "Ctx02",
+   "action": "DEC-11"
+  }
+ ],
+ "beyond_mvp": [
+  {
+   "text": "built-in calibration switch / injection port",
+   "reason": "REQ-17 met by external reference; STK-04 bench or in place (DEC-04)"
+  },
+  {
+   "text": "band-pass filter 88-108 MHz",
+   "reason": "no REQ; ENV-06 overload is in-band; add if out-of-band overload appears (DEC-06)"
+  },
+  {
+   "text": "external low-noise amplifier",
+   "reason": "SDR internal gain suffices (DEC-07)"
+  },
+  {
+   "text": "fixed external attenuator",
+   "reason": "internal gain reducible; add if clipping persists near transmitters (DEC-08)"
+  },
+  {
+   "text": "external TCXO/GPSDO frequency reference",
+   "reason": "stock crystal meets REQ-50 by derivation (DEC-09); GPSDO needs GPS (REQ-71)"
+  },
+  {
+   "text": "antenna array",
+   "reason": "direction finding / geolocation is OUT-04 (DEC-03)"
+  },
+  {
+   "text": "cyclostationary detection and RDS station identification",
+   "reason": "SOL-11 upgrade path; no REQ requires them"
+  },
+  {
+   "text": "battery or UPS",
+   "reason": "AS-01: power outages outside scope"
+  },
+  {
+   "text": "board with a documented wider operating temperature range",
+   "reason": "no REQ requires it beyond REQ-66; the chosen board's upper limit is unverified (E4) and is verified in Ctx 03 (CMP-06 closure criterion); a different board is the remedy if it fails"
+  },
+  {
+   "text": "RF surge/ESD protection element at the antenna port",
+   "reason": "no REQ requires it; surge tolerance of the SDR input not stated in SRC-02-01 (DEC-05); trigger: long or exposed outdoor antenna cable"
+  },
+  {
+   "text": "real-time-clock fallback with backup battery",
+   "reason": "person chose network time (Q-02-01); no REQ requires a fallback clock; the board's RTC needs an external battery (SRC-02-02)"
+  },
+  {
+   "text": "stock dashboard product with on-disk time-series database",
+   "reason": "conflicts with REQ-31 (DEC-21, DEC-22)"
+  },
+  {
+   "text": "firmware-driven continuous sweep",
+   "reason": "unverified in SRC-02-01; stepped captures meet REQ-02 (DEC-18)"
+  }
+ ],
+ "blind_review": [
+  {
+   "upstream_id": "LIM-01",
+   "proposed": "not-architectural",
+   "agrees": false
+  },
+  {
+   "upstream_id": "LIM-02",
+   "proposed": "not-architectural",
+   "agrees": false
+  },
+  {
+   "upstream_id": "LIM-03",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "LIM-04",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "LIM-05",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "LIM-06",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "LIM-07",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "LIM-08",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "LIM-09",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "LIM-10",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-01",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-02",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-03",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-04",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-05",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-06",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-07",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-08",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-09",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-10",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-11",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-12",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-13",
+   "proposed": "not-architectural",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-14",
+   "proposed": "not-architectural",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-15",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-16",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-17",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-18",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-19",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-20",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-21",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-22",
+   "proposed": "architectural",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-23",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-24",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-25",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-26",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-27",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-28",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-29",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-30",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-31",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-32",
+   "proposed": "not-architectural",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-33",
+   "proposed": "not-architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-34",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-35",
+   "proposed": "not-architectural",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-36",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-37",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-38",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-39",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-40",
+   "proposed": "not-architectural",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-41",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-42",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-43",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-44",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-45",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-46",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-47",
+   "proposed": "not-architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-48",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-49",
+   "proposed": "not-architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-50",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-51",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-52",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-53",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-54",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-55",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-56",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-57",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-58",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-59",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-60",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-61",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-62",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-63",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-64",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-65",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-66",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-67",
+   "proposed": "not-architectural",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-69",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-70",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-71",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-72",
+   "proposed": "architectural",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-73",
+   "proposed": "detail-for-Ctx03",
+   "agrees": false
+  },
+  {
+   "upstream_id": "REQ-74",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  },
+  {
+   "upstream_id": "REQ-75",
+   "proposed": "detail-for-Ctx03",
+   "agrees": true
+  }
+ ],
+ "plan": [
+  "CMP-01",
+  "CMP-03",
+  "CMP-04",
+  "CMP-17",
+  "CMP-05",
+  "CMP-06",
+  "CMP-18",
+  "CMP-07",
+  "CMP-19",
+  "CMP-08",
+  "CMP-09",
+  "CMP-10",
+  "CMP-11",
+  "CMP-12",
+  "CMP-14",
+  "CMP-13",
+  "CMP-15",
+  "CMP-16"
+ ],
+ "candidates_from_ctx00": [
+  {
+   "id": "SOL-01",
+   "text": "SDR approach to the receiver",
+   "source": "SRC-11",
+   "status": "candidate-not-decision"
+  },
+  {
+   "id": "SOL-02",
+   "text": "HackRF One as receiver (mandatory, ENV-08); its gain chain and starting gains remain suggestions",
+   "source": "SRC-11",
+   "status": "candidate-not-decision"
+  },
+  {
+   "id": "SOL-03",
+   "text": "Chain antenna - HackRF - GNU Radio DSP - writer - time-series DB - web dashboard",
+   "source": "STM-147",
+   "status": "candidate-not-decision"
+  },
+  {
+   "id": "SOL-04",
+   "text": "GNU Radio flowgraph streaming over ZMQ",
+   "source": "STM-274",
+   "status": "candidate-not-decision"
+  },
+  {
+   "id": "SOL-05",
+   "text": "Small Python writer service",
+   "source": "STM-446",
+   "status": "candidate-not-decision"
+  },
+  {
+   "id": "SOL-06",
+   "text": "InfluxDB 2.x default store; PostgreSQL/TimescaleDB alternative",
+   "source": "STM-432",
+   "status": "candidate-not-decision"
+  },
+  {
+   "id": "SOL-07",
+   "text": "MQTT/TLS to central collector (outside scope, OUT-09)",
+   "source": "STM-150",
+   "status": "candidate-not-decision"
+  },
+  {
+   "id": "SOL-08",
+   "text": "docker-compose deployment per node",
+   "source": "STM-488",
+   "status": "candidate-not-decision"
+  },
+  {
+   "id": "SOL-09",
+   "text": "NTP/Chrony; GPS PPS or GPSDO (GPS excluded by REQ-71)",
+   "source": "STM-486",
+   "status": "candidate-not-decision"
+  },
+  {
+   "id": "SOL-10",
+   "text": "TCXO, GPSDO or equivalent disciplined frequency reference",
+   "source": "STM-248",
+   "status": "candidate-not-decision"
+  },
+  {
+   "id": "SOL-11",
+   "text": "Cyclostationary detection upgrade; optional RDS demodulation",
+   "source": "STM-385",
+   "status": "candidate-not-decision"
+  }
+ ]
+}
